@@ -10,8 +10,12 @@
 \addbibresource{references.bib}
 % Put \chapterreferences at the end of a chapter to list the sources cited in it.
 % A chapter with no citations prints nothing.
+\newbool{chapterhascitations}
+\AtEveryCite{\global\booltrue{chapterhascitations}}
 \newcommand{\chapterreferences}{%
-  \printbibliography[segment=\therefsegment, heading=subbibliography, title={References}]}
+  \ifbool{chapterhascitations}{%
+    \printbibliography[segment=\therefsegment, heading=subbibliography, title={References}]}{}%
+  \global\boolfalse{chapterhascitations}}
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{amssymb}
@@ -47,6 +51,21 @@
 \usepackage{colortbl}
 \usepackage{braket}
 \usepackage{quantikz}
+% Circuit gates used with quantikz
+% \pgate{R_Z}{\pi/2}: gate with its parameters underneath
+% \diaggate{a}{b}: gate showing the matrix diag(a, b)
+% \unitarybox, \querybox: light and dark five-wire boxes for query circuits
+\newcommand{\pgate}[2]{\gate{\renewcommand{\arraystretch}{0.65}\begin{array}{@{}c@{}}#1\\\scriptstyle(#2)\end{array}}}
+\newcommand{\diaggate}[2]{\gate{\begin{bmatrix}#1&0\\0&#2\end{bmatrix}}}
+\newcommand{\unitarybox}[1]{\gate[5,style={fill=black!12}][0.85cm]{#1}}
+\newcommand{\querybox}[1]{\gate[5,style={fill=black!65},label style=white][0.7cm]{#1}}
+% \circuitline{scale}{quantikz code}: one line of a long circuit. The line is written to the
+% PDF at once as a form object, because long circuits would otherwise exhaust TeX's memory.
+\newsavebox{\circuitlinebox}
+\newcommand{\circuitline}[2]{%
+    \sbox{\circuitlinebox}{#2}%
+    \immediate\pdfxform\circuitlinebox
+    \scalebox{#1}{\pdfrefxform\pdflastxform}}
 \usepackage{circuitikz}
 \usepackage{algorithm}
 \usepackage{algpseudocode}

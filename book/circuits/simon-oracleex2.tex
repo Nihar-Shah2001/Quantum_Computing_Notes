@@ -1,0 +1,40 @@
+\circuitline{0.79}{%
+\begin{quantikz}[row sep={0.75cm,between origins}, column sep=0.25cm]
+    \lstick{$q\_in_0$} & \gate{X} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \gate{X} & \\
+    \lstick{$q\_in_1$} & \gate{X} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & & & \\
+    \lstick{$q\_in_2$} & \gate{X} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \gate{X} & & \ctrl{1} & \ctrl{1} & \ctrl{1} & & & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \gate{X} & \\
+    \lstick{$q\_in_3$} & \gate{X} & \ctrl{1} & \ctrl{2} & \ctrl{3} & \ctrl{4} & \gate{X} & & \ctrl{4} & \gate{X} & & \ctrl{1} & \ctrl{2} & \ctrl{3} & \gate{X} & & \ctrl{1} & \ctrl{2} & \ctrl{4} & \gate{X} & \gate{X} & & \\
+    \lstick{$q\_out_0$} & & \targ{} & & & & & & & & & \targ{} & & & & & \targ{} & & & & & & \\
+    \lstick{$q\_out_1$} & & & \targ{} & & & & & & & & & \targ{} & & & & & \targ{} & & & & & \\
+    \lstick{$q\_out_2$} & & & & \targ{} & & & & & & & & & \targ{} & & & & & & & & & \\
+    \lstick{$q\_out_3$} & & & & & \targ{} & & & \targ{} & & & & & & & & & & \targ{} & & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{0.79}{%
+\begin{quantikz}[row sep={0.75cm,between origins}, column sep=0.25cm]
+    \lstick{$q\_in_0$} & \gate{X} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \ctrl{1} & \gate{X} & \ctrl{1} & & & \ctrl{1} & \ctrl{1} & \ctrl{1} & \ctrl{1} & & & \\
+    \lstick{$q\_in_1$} & & \ctrl{1} & \ctrl{1} & & & \ctrl{1} & \ctrl{1} & & & \ctrl{1} & \ctrl{1} & \gate{X} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \\
+    \lstick{$q\_in_2$} & & \ctrl{1} & \ctrl{1} & \gate{X} & & \ctrl{1} & \ctrl{1} & & & \ctrl{1} & \ctrl{1} & \gate{X} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & & \\
+    \lstick{$q\_in_3$} & & \ctrl{2} & \ctrl{4} & \gate{X} & & \ctrl{1} & \ctrl{3} & \gate{X} & & \ctrl{1} & \ctrl{4} & \gate{X} & \ctrl{4} & \gate{X} & & \ctrl{1} & \ctrl{2} & \ctrl{3} & \ctrl{4} & \gate{X} & & \\
+    \lstick{$q\_out_0$} & & & & & & \targ{} & & & & \targ{} & & & & & & \targ{} & & & & & & \\
+    \lstick{$q\_out_1$} & & \targ{} & & & & & & & & & & & & & & & \targ{} & & & & & \\
+    \lstick{$q\_out_2$} & & & & & & & \targ{} & & & & & & & & & & & \targ{} & & & & \\
+    \lstick{$q\_out_3$} & & & \targ{} & & & & & & & & \targ{} & & \targ{} & & & & & & \targ{} & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{0.79}{%
+\begin{quantikz}[row sep={0.75cm,between origins}, column sep=0.25cm]
+    \lstick{$q\_in_0$} & \ctrl{1} & \ctrl{1} & \ctrl{1} & & & \ctrl{1} & \ctrl{1} & \ctrl{1} & & \ctrl{1} & \ctrl{1} & & & & \ctrl{1} & \ctrl{1} & & \ctrl{1} & \ctrl{1} & \\
+    \lstick{$q\_in_1$} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \ctrl{1} & \ctrl{1} & & & & \ctrl{1} & \ctrl{1} & & \ctrl{1} & \ctrl{1} & \\
+    \lstick{$q\_in_2$} & \ctrl{1} & \ctrl{1} & \ctrl{1} & & & \ctrl{1} & \ctrl{1} & \ctrl{1} & \gate{X} & \ctrl{1} & \ctrl{1} & \gate{X} & \gate{X} & \gate{X} & \ctrl{1} & \ctrl{1} & & \ctrl{1} & \ctrl{1} & \\
+    \lstick{$q\_in_3$} & \ctrl{1} & \ctrl{2} & \ctrl{4} & \gate{X} & & \ctrl{1} & \ctrl{2} & \ctrl{3} & \gate{X} & \ctrl{2} & \ctrl{4} & \gate{X} & \gate{X} & & \ctrl{1} & \ctrl{4} & \gate{X} & \ctrl{1} & \ctrl{3} & \\
+    \lstick{$q\_out_0$} & \targ{} & & & & & \targ{} & & & & & & & & & \targ{} & & & \targ{} & & \\
+    \lstick{$q\_out_1$} & & \targ{} & & & & & \targ{} & & & \targ{} & & & & & & & & & & \\
+    \lstick{$q\_out_2$} & & & & & & & & \targ{} & & & & & & & & & & & \targ{} & \\
+    \lstick{$q\_out_3$} & & & \targ{} & & & & & & & & \targ{} & & & & & \targ{} & & & &
+\end{quantikz}
+}

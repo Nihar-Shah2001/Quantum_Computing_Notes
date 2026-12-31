@@ -241,7 +241,9 @@ circuit.draw(output='mpl')#.savefig('../images/pauli-i.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:pauli-i}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/pauli-i.png}
+    \begin{quantikz}
+        \lstick{$q$} & \gate{I} &
+    \end{quantikz}
     \caption{Pauli-I Gate}
     \label{fig:pauli-i}
 \end{figure}
@@ -310,7 +312,9 @@ circuit.draw(output='mpl')#.savefig('../images/pauli-x.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:pauli-x}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/pauli-x.png}
+    \begin{quantikz}
+        \lstick{$q$} & \gate{X} &
+    \end{quantikz}
     \caption{Pauli-X Gate}
     \label{fig:pauli-x}
 \end{figure}
@@ -389,7 +393,9 @@ circuit.draw(output='mpl')#.savefig('../images/pauli-x.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:pauli-y}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/pauli-y.png}
+    \begin{quantikz}
+        \lstick{$q$} & \gate{Y} &
+    \end{quantikz}
     \caption{Pauli-Y Gate}
     \label{fig:pauli-y}
 \end{figure}
@@ -471,7 +477,9 @@ circuit.draw(output='mpl')#.savefig('../images/pauli-z.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:pauli-z}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/pauli-z.png}
+    \begin{quantikz}
+        \lstick{$q$} & \gate{Z} &
+    \end{quantikz}
     \caption{Pauli-Z Gate}
     \label{fig:pauli-z}
 \end{figure}
@@ -788,7 +796,9 @@ circuit.draw(output='mpl')#.savefig('../images/hadamard.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:hadamard}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/hadamard.png}
+    \begin{quantikz}
+        \lstick{$q$} & \gate{H} &
+    \end{quantikz}
     \caption{Hadamard Gate}
     \label{fig:hadamard}
 \end{figure}
@@ -958,7 +968,9 @@ circuit.draw(output='mpl')#.savefig('../images/s-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:s}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/s-gate.png}
+    \begin{quantikz}
+        \lstick{$q$} & \gate{S} &
+    \end{quantikz}
     \caption{S Gate}
     \label{fig:s}
 \end{figure}
@@ -1032,7 +1044,9 @@ circuit.draw(output='mpl')#.savefig('../images/sdag-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:s-dagger}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/sdag-gate.png}
+    \begin{quantikz}
+        \lstick{$q$} & \gate{S^\dagger} &
+    \end{quantikz}
     \caption{$S^{\dagger}$ Gate}
     \label{fig:s-dagger}
 \end{figure}
@@ -1109,7 +1123,9 @@ circuit.draw(output='mpl')#.savefig('../images/sdag-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:t}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/t-gate.png}
+    \begin{quantikz}
+        \lstick{$q$} & \gate{T} &
+    \end{quantikz}
     \caption{T Gate}
     \label{fig:t}
 \end{figure}
@@ -1183,7 +1199,9 @@ circuit.draw(output='mpl')#.savefig('../images/tdag-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:t-dagger}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/tdag-gate.png}
+    \begin{quantikz}
+        \lstick{$q$} & \gate{T^\dagger} &
+    \end{quantikz}
     \caption{$T^{\dagger}$ Gate}
     \label{fig:t-dagger}
 \end{figure}
@@ -1368,7 +1386,9 @@ circuit.draw(output='mpl')#.savefig('../images/rx-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:rx}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/rx-gate.png}
+    \begin{quantikz}
+        \lstick{$q$} & \pgate{R_X}{\pi/2} &
+    \end{quantikz}
     \caption{$R_X$ Gate}
     \label{fig:rx}
 \end{figure}
@@ -1400,7 +1420,9 @@ circuit.draw(output='mpl')#.savefig('../images/ry-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:ry}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/ry-gate.png}
+    \begin{quantikz}
+        \lstick{$q$} & \pgate{R_Y}{\pi/2} &
+    \end{quantikz}
     \caption{$R_Y$ Gate}
     \label{fig:ry}
 \end{figure}
@@ -1433,7 +1455,9 @@ circuit.draw(output='mpl')#.savefig('../images/rz-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:rz}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/rz-gate.png}
+    \begin{quantikz}
+        \lstick{$q$} & \pgate{R_Z}{\pi/2} &
+    \end{quantikz}
     \caption{$R_Z$ Gate}
     \label{fig:rz}
 \end{figure}
@@ -1493,7 +1517,9 @@ circuit.draw(output='mpl')#.savefig('../images/u3-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:u3}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/u3-gate.png}
+    \begin{quantikz}
+        \lstick{$q$} & \pgate{U}{\pi/2,\,\pi/2,\,\pi/2} &
+    \end{quantikz}
     \caption{$U_3$ Gate}
     \label{fig:u3}
 \end{figure}
@@ -1904,7 +1930,10 @@ circuit.draw(output='mpl')#.savefig('../images/cnot-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:cnot}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/cnot-gate.png}
+    \begin{quantikz}
+        \lstick{$q_0$} & \ctrl{1} & \\
+        \lstick{$q_1$} & \targ{} &
+    \end{quantikz}
     \caption{CNOT Gate}
     \label{fig:cnot}
 \end{figure}
@@ -1997,7 +2026,10 @@ circuit.draw(output='mpl')#.savefig('../images/cy-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:cy}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/cy-gate.png}
+    \begin{quantikz}
+        \lstick{$q_0$} & \ctrl{1} & \\
+        \lstick{$q_1$} & \gate{Y} &
+    \end{quantikz}
     \caption{CY Gate}
     \label{fig:cy}
 \end{figure}
@@ -2092,7 +2124,10 @@ circuit.draw(output='mpl')#.savefig('../images/CZ-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:cz}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/CZ-gate.png}
+    \begin{quantikz}
+        \lstick{$q_0$} & \ctrl{1} & \\
+        \lstick{$q_1$} & \control{} &
+    \end{quantikz}
     \caption{CZ Gate}
     \label{fig:cz}
 \end{figure}
@@ -2184,7 +2219,10 @@ circuit.draw(output='mpl')#.savefig('../images/ch-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:ch}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/ch-gate.png}
+    \begin{quantikz}
+        \lstick{$q_0$} & \ctrl{1} & \\
+        \lstick{$q_1$} & \gate{H} &
+    \end{quantikz}
     \caption{CH Gate}
     \label{fig:ch}
 \end{figure}
@@ -2271,7 +2309,10 @@ Action of CH on general two - qubit $\ket{\psi} = \alpha\ket{00}+\beta\ket{01}+\
 \end{importantnote}
 \begin{figure}
         \centering
-        \includegraphics[width=0.25\linewidth]{Images/cu.png}
+        \begin{quantikz}
+            & \ctrl{1} & \\
+            & \gate{U} &
+        \end{quantikz}
         \caption{Controlled-$U$ operation. The top line is the control qubit, and the bottom line is the target qubit. If the control qubit is set then $U$ is applied to the target, otherwise it is left alone.}
         \label{fig:cu}
     \end{figure}
@@ -2279,12 +2320,18 @@ Action of CH on general two - qubit $\ket{\psi} = \alpha\ket{00}+\beta\ket{01}+\
     \textbf{(Matrix representation of multi-qubit gates)}What is the $4\times 4$ unitary matrix for the circuit.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.25\linewidth]{Images/chexamp.png}
+    \begin{quantikz}
+        \lstick{$x_2$} & \gate{H} & \\
+        \lstick{$x_1$} & &
+    \end{quantikz}
 \end{figure}
 in the computational basis? What is the unitary matrix for the circuit
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.25\linewidth]{Images/chexamp2.png}
+    \begin{quantikz}
+        \lstick{$x_2$} & & \\
+        \lstick{$x_1$} & \gate{H} &
+    \end{quantikz}
 \end{figure}
     in the computational basis?
 Depending upon how the input bits are written as $x_1x_2$ or $x_2x_1$, we can write the matrix in different ways. Say as given in the question we first write $x_1$ and then $x_2$ then the following is the answer:\\
@@ -2308,7 +2355,15 @@ H_1 \otimes I_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix
     Recall that, $HZH=X$. Hence, to obtain a CNOT gate from a single controlled $Z$ gate, we can conjugate the target qubit with Hadamard gates:
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.5\linewidth]{Images/cnot-z.png}
+        \begin{quantikz}
+            \lstick{$c$} & & \ctrl{1} & & \\
+            \lstick{$t$} & \gate{H} & \gate{Z} & \gate{H} &
+        \end{quantikz}
+        $=$
+        \begin{quantikz}
+            \lstick{$c$} & \ctrl{1} & \\
+            \lstick{$t$} & \targ{} &
+        \end{quantikz}
     \end{figure}
     we can verify this via matrix multiplication, using the result from the previous example:
     \begin{align*}
@@ -2321,7 +2376,15 @@ H_1 \otimes I_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix
     Show that
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.5\linewidth]{Images/czzc.png}
+        \begin{quantikz}
+            & \ctrl{1} & \\
+            & \gate{Z} &
+        \end{quantikz}
+        $=$
+        \begin{quantikz}
+            & \gate{Z} & \\
+            & \ctrl{-1} &
+        \end{quantikz}
     \end{figure}
 
     Recall that, we can write a controlled-$U$ operation as $CZ\ket{b_1}\ket{b_2} = \ket{b_1}\otimes Z^{b_1}\ket{b_2} = (-1)^{b_1 \cdot b_2} \ket{b_1}\ket{b_2}$ for computational basis states $b_1,b_2\in \{0,1\}$.
@@ -2356,7 +2419,15 @@ H_1 \otimes I_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix
     \textbf{(CNOT basis transformations)} Unlike ideal classical gates ideal quantum gates do not have (as electrical engineers say)`high impedance' inputs. In fact, the role of `control' and `target' are arbitrary -they depend on what basis you think of a devices as operating in. We have described how CNOT behaves with respect to the computational basis, and in this description the state of the control qubit is not changed. However, if we work in a different basis then the control qubit does change: we will show that its phase is flipped depending on the state of the target qubit! Show that
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.5\linewidth]{Images/exampimg.png}
+        \begin{quantikz}
+            & \gate{H} & \ctrl{1} & \gate{H} & \\
+            & \gate{H} & \targ{} & \gate{H} &
+        \end{quantikz}
+        $=$
+        \begin{quantikz}
+            & \targ{} & \\
+            & \ctrl{-1} &
+        \end{quantikz}
     \end{figure}
     using the identity from the previous example that $CX=(I_1\otimes H_2)(CZ_{12})(I_1\otimes H_2)$, and $CZ_{12}=CZ_{21}$, we get,
     \begin{align*}
@@ -2410,7 +2481,10 @@ circuit.draw(output='mpl')#.savefig('../images/swap-gate.png') #Draw the circuit
 The circuit symbol is as shown in figure \ref{fig:swap}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/swap-gate.png}
+    \begin{quantikz}[row sep={0.9cm,between origins}]
+        \lstick{$q_0$} & \swap{1} & \\
+        \lstick{$q_1$} & \targX{} &
+    \end{quantikz}
     \caption{SWAP Gate}
     \label{fig:swap}
 \end{figure}
@@ -2460,14 +2534,20 @@ Action of SWAP on general two - qubit $\ket{\psi} = \alpha\ket{00}+\beta\ket{01}
 SWAP Gate can also be formed using CNOT gates as follows:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/swap-gatemeth1.png}
+    \begin{quantikz}
+        \lstick{$q_0$} & \targ{} & \ctrl{1} & \targ{} & \\
+        \lstick{$q_1$} & \ctrl{-1} & \targ{} & \ctrl{-1} &
+    \end{quantikz}
     \caption{SWAP Gate using CNOT Gates}
     \label{fig:swap-cnot1}
 \end{figure}
 Or using CNOT gates as follows:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/swap-gatemeth2.png}
+    \begin{quantikz}
+        \lstick{$q_0$} & \ctrl{1} & \targ{} & \ctrl{1} & \\
+        \lstick{$q_1$} & \targ{} & \ctrl{-1} & \targ{} &
+    \end{quantikz}
     \caption{SWAP Gate using CNOT Gates}
     \label{fig:swap-cnot2}
 \end{figure}
@@ -2520,7 +2600,11 @@ circuit.draw(output='mpl')#.savefig('../images/ccx-gate.png')
 The circuit symbol is as shown in figure \ref{fig:toffoli}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/ccx-gate.png}
+    \begin{quantikz}
+        \lstick{$q_0$} & \ctrl{1} & \\
+        \lstick{$q_1$} & \ctrl{1} & \\
+        \lstick{$q_2$} & \targ{} &
+    \end{quantikz}
     \caption{Toffoli Gate}
     \label{fig:toffoli}
 \end{figure}
@@ -2633,7 +2717,11 @@ circuit.draw(output='mpl')#.savefig('../images/cswap-gate.png')
 The circuit symbol is as shown in figure \ref{fig:fredkin}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/cswap-gate.png}
+    \begin{quantikz}[row sep={0.9cm,between origins}]
+        \lstick{$q_0$} & \ctrl{1} & \\
+        \lstick{$q_1$} & \swap{1} & \\
+        \lstick{$q_2$} & \targX{} &
+    \end{quantikz}
     \caption{Fredkin Gate}
     \label{fig:fredkin}
 \end{figure}
@@ -2707,7 +2795,11 @@ Action of CSWAP on general three - qubit $\ket{\psi} = \alpha\ket{000}+\beta\ket
 We can construct Fredkin gate using CNOT and Toffoli gate as shown in the figure \ref{fig:fredkin-cnot1}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.3\textwidth]{Images/cswap-gatemeth1.png}
+    \begin{quantikz}
+        \lstick{$q_0$} & & \ctrl{1} & & \\
+        \lstick{$q_1$} & \targ{} & \ctrl{1} & \targ{} & \\
+        \lstick{$q_2$} & \ctrl{-1} & \targ{} & \ctrl{-1} &
+    \end{quantikz}
     \caption{Fredkin Gate using CNOT and Toffoli Gates}
     \label{fig:fredkin-cnot1}
 \end{figure}
@@ -2793,7 +2885,15 @@ The first step will be to apply the phase shift exp($\iota\alpha$) on the target
 \]
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/uncontrolu.png}
+    \begin{quantikz}
+        & \ctrl{1} & \\
+        & \diaggate{e^{i\alpha}}{e^{i\alpha}} &
+    \end{quantikz}
+    $=$
+    \begin{quantikz}
+        & \diaggate{1}{e^{i\alpha}} & \\
+        & &
+    \end{quantikz}
     \caption{Controlled phase shift gate and an equivalent circuit for two qubits}
     \label{fig:unicontrolu}
 \end{figure}
@@ -2801,7 +2901,15 @@ The first step will be to apply the phase shift exp($\iota\alpha$) on the target
 We can now complete the construction of the controlled-U operation, as shown in figure \ref{fig:univcontrlledu}. to understand why this circuit works, recall that $U$ may be written in the form $U=e^{\iota\alpha}AXBXC$, where $A,B$ and $C$ are single qubit operations such that $ABC=I$. Suppose that the control qubit is set. then the operation $e^{\iota\alpha}AXBXC=U$ is applied to the second qubit. If, on the other hand, the control qubit is not set, then the operation $ABC=I$ is applied to the second qubit; that is, no change is made. That is, the circuit implements the controlled-$U$ operation.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/univcontrolledu.png}
+    \begin{quantikz}
+        & \ctrl{1} & \\
+        & \gate{U} &
+    \end{quantikz}
+    $=$
+    \begin{quantikz}
+        & & \ctrl{1} & & \ctrl{1} & \diaggate{1}{e^{i\alpha}} & \\
+        & \gate{C} & \targ{} & \gate{B} & \targ{} & \gate{A} &
+    \end{quantikz}
     \caption{Circuit implementing the controlled-U operation for single qubit $U$. $\alpha,A,B$ and $C$ satisfy $U=exp(\iota\alpha) AXBXC, ABC=I$}
     \label{fig:univcontrlledu}
 \end{figure}
@@ -2812,14 +2920,32 @@ C^n(U)\ket{x_1x_2\ldots x_n} \ket{\psi} = \ket{x_1x_2\ldots x_n}\ket{\psi}
 where $x_1x_2,\ldots x_n$ in the exponent of $U$ means the product of the bits $x_1,x_2,\ldots,x_n$. That is, the operator $U$ is applied to the last $k$ qubits if the first $n$ qubits are equal to one, and otherwise, nothing is done. Such conditional operations are so useful that we introduce a special circuit notation for them, illustrated in figure \ref{fig:multicontrolu}. For the following we assume that $k=1$, for simplicity. larger $k$ can be dealt with using essentially the same methods, however for $k\geq 2$ there is the added complication that we don't know how to perform arbitrary operations on $k$ qubits.
 \begin{figure}
     \centering
-    \includegraphics[width=0.25\linewidth]{Images/multicontrolu.png}
+    \begin{quantikz}
+        \lstick[4]{$n=4$} & \ctrl{1} & \\
+        & \ctrl{1} & \\
+        & \ctrl{1} & \\
+        & \ctrl{1} & \\
+        \lstick[3]{$k=3$} & \gate[3]{U} & \\
+        & & \\
+        & &
+    \end{quantikz}
     \caption{Sample circuit representation for the $C^n(U)$ operation, where $U$ is a unitary operator on $k$ qubits, for $n=4$ and $k=3$.}
     \label{fig:multicontrolu}
 \end{figure}
 Suppose $U$ is a single qubit unitary operator, and $V$ is a unitary operator chosen so that $V^2=U$. Then the operation $C^2(U)$ may be implemented using the circuit shown in figure \ref{fig:controlv}.
 \begin{figure}
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/controlv.png}
+    \begin{quantikz}
+        & \ctrl{1} & \\
+        & \ctrl{1} & \\
+        & \gate{U} &
+    \end{quantikz}
+    $=$
+    \begin{quantikz}
+        & & \ctrl{1} & & \ctrl{1} & \ctrl{2} & \\
+        & \ctrl{1} & \targ{} & \ctrl{1} & \targ{} & & \\
+        & \gate{V} & & \gate{V^\dagger} & & \gate{V} &
+    \end{quantikz}
     \caption{Circuit for the $C^2(U)$ gate. $V$ is any unitary operator satisfying $V^2=U$. The special case $V\equiv (1-\iota)(I+\iota X)/2$ corresponds to the Toffoli gate.}
     \label{fig:controlv}
 \end{figure}
@@ -2841,22 +2967,46 @@ Suppose $U$ is a single qubit unitary operator, and $V$ is a unitary operator ch
     Firstly, we apply the circuit if figure \ref{fig:multicontrolu} to the circuit in figure \ref{fig:controlv} which gives,
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=1\linewidth]{Images/c2uimpl.png}
+        \scalebox{0.99}{%
+        \begin{quantikz}[column sep=0.3cm]
+            & & & & & & \ctrl{1} & & & & & \ctrl{1} & & \ctrl{2} & & \ctrl{2} & \phase{\alpha} & \\
+            & & \ctrl{1} & & \ctrl{1} & \phase{\alpha} & \targ{} & \phase{-\alpha} & \ctrl{1} & & \ctrl{1} & \targ{} & & & & & & \\
+            & \gate{C} & \targ{} & \gate{B} & \targ{} & \gate{A} & & \gate{A^\dagger} & \targ{} & \gate{B^\dagger} & \targ{} & \gate{C^\dagger} & \gate{C} & \targ{} & \gate{B} & \targ{} & \gate{A} &
+        \end{quantikz}
+        }
     \end{figure}
     We move the 6th CNOT left from the 4th one, which involves adding CNOTs after the 4th and 5th CNOTs from first to third qubit, which is due to,
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.5\linewidth]{Images/c2uimpl2.png}
+        \begin{quantikz}
+            & & \ctrl{1} & \\
+            & \ctrl{1} & \targ{} & \\
+            & \targ{} & &
+        \end{quantikz}
+        $=$
+        \begin{quantikz}
+            & \ctrl{1} & & \ctrl{2} & \\
+            & \targ{} & \ctrl{1} & & \\
+            & & \targ{} & \targ{} &
+        \end{quantikz}
     \end{figure}
     and can be checked by consider all the possible inputs. We also see that $AA^{\dagger}=CC^{\dagger}=I$. Hence, we get the following circuit.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=1\linewidth]{Images/c2uimpl3.png}
+        \begin{quantikz}[column sep=0.3cm]
+            & & & & & \phase{\alpha}\gategroup[2,steps=4,style={dashed,inner xsep=2pt,inner ysep=6pt}]{} & \ctrl{1} & & \ctrl{1} & & \ctrl{2} & & & \ctrl{2} & \ctrl{2} & & \ctrl{2} & & \\
+            & & \ctrl{1} & & \ctrl{1} & \phase{\alpha} & \targ{} & \phase{-\alpha} & \targ{} & \ctrl{1} & & & \ctrl{1} & & & & & & \\
+            & \gate{C} & \targ{} & \gate{B} & \targ{} & & & & & \targ{} & \targ{} & \gate{B^\dagger} & \targ{} & \targ{} & \targ{} & \gate{B} & \targ{} & \gate{A} &
+        \end{quantikz}
     \end{figure}
     The dashed is diagonal hence commutes with the rest of the components therefore can be moved to the end for convenience.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=1\linewidth]{Images/c2uimpl4.png}
+        \begin{quantikz}[column sep=0.3cm]
+            & & & & & & \ctrl{2} & & & \ctrl{2} & \ctrl{2} & & \ctrl{2} & & \phase{\alpha} & \ctrl{1} & & \ctrl{1} & \\
+            & & \ctrl{1} & & \ctrl{1} & \ctrl{1} & & & \ctrl{1} & & & & & & \phase{\alpha} & \targ{} & \phase{-\alpha} & \targ{} & \\
+            & \gate{C} & \targ{} & \gate{B} & \targ{} & \targ{} & \targ{} & \gate{B^\dagger} & \targ{} & \targ{} & \targ{} & \gate{B} & \targ{} & \gate{A} & & & & &
+        \end{quantikz}
     \end{figure}
     CNOTs 2 and 3, 6 and 7 cancel each other, hence we are left with the circuit 
     This has $8$ single qubit gates and $6$ CNOTs as desired. The circuit performs the operation, $AXBXB^{\dagger}XBXC=(VC^{\dagger})B^{\dagger}(A^{\dagger}V)=V^2 = U$. Therefore, the circuit performs the $C^2(U)$ operation.
@@ -2869,14 +3019,36 @@ Construct a $C^1(U)$ gate for $U=R_x(\theta)$ and $U=R_y(\theta)$, using only CN
 The familiar Toffoli gate is an especially important special case of $C^2(U)$ operation , the case $C^2(X)$. Defining $V(1-\iota)(I_\iota X)/2$ and noting that $V^2=X$, we see that figure \ref{fig:c2utoff} gives an implementation of the Toffoli gate in terms of one and two qubit operations. From a classical viewpoint this is a remarkable result. Recall that one and two bit classical reversible gates are not sufficient to implement the Toffoli gate, or more generally, universal computation. By contrast, in the quantum case we see that one and two qubit reversible gates are sufficient to implement the Toffoli gate, and will eventually prove that they suffice for universal computation. 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/c2Utoffoli.png}
+    \begin{quantikz}
+        & \ctrl{1} & \\
+        & \ctrl{1} & \\
+        & \gate{U} &
+    \end{quantikz}
+    $=$
+    \begin{quantikz}
+        & & \ctrl{1} & & \ctrl{1} & \ctrl{2} & \\
+        & \ctrl{1} & \targ{} & \ctrl{1} & \targ{} & & \\
+        & \gate{V} & & \gate{V^\dagger} & & \gate{V} &
+    \end{quantikz}
     \caption{Circuit for the $C^2(U)$ gate. $V$ is any unitary operator satisfying $ V^2=U$. The special case $V=(1-\iota)(I+\iota X)/2$ corresponds to the Toffoli gate.}
     \label{fig:c2utoff}
 \end{figure}
 Ultimately we will show that any unitary operation can be composed into an arbitrary good approximation from just the Hadamard, phase, controlled-NOT and $\pi/8$ gates. Because of the great usefulness of the Toffoli gate it is interesting to see how it can be built from just this gate set. Figure \ref{fig:toffdecomp} illustrates a simple circuit for the Toffoli gate made up of just Hadamard, phase, controlled-NOT and $pi/8$ gates.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{Images/toffoli_decomp.png}
+    \scalebox{0.99}{%
+    \begin{quantikz}
+        & \ctrl{1} & \\
+        & \ctrl{1} & \\
+        & \targ{} &
+    \end{quantikz}
+    $=$
+    \begin{quantikz}[column sep=0.3cm]
+        & & & & \ctrl{2} & & & & \ctrl{2} & & \ctrl{1} & & \ctrl{1} & \gate{T} & \\
+        & & \ctrl{1} & & & & \ctrl{1} & & & \gate{T^\dagger} & \targ{} & \gate{T^\dagger} & \targ{} & \gate{S} & \\
+        & \gate{H} & \targ{} & \gate{T^\dagger} & \targ{} & \gate{T} & \targ{} & \gate{T^\dagger} & \targ{} & \gate{T} & \gate{H} & & & &
+    \end{quantikz}
+    }
     \caption{Implementation of the Toffoli gate using Hadamard, phase, controlled-NOT and $\pi/8$ gates}
     \label{fig:toffdecomp}
 \end{figure}
@@ -2884,28 +3056,72 @@ Ultimately we will show that any unitary operation can be composed into an arbit
 How may we implement $C^n(U)$ gates using our existing repertoire of gates where $U$ is an arbitrary single qubit unitary operation? A particularly simple circuit for achieving this task is illustrated in figure \ref{fig:controlnu}. The circuit divides up into three stages and makes use of a small number $(n-1)$ working qubits, which all start and end in the state $\ket{0}$. Suppose the control qubits are in the computational basis state $\ket{c_1,c_2,\ldots,c_n}$. The first stage of the circuit is to reversible ANd all the control bits $c_1,\ldots,c_n$ together to produce the product $c)1\cdot c_2 \ldots c_n$. To do this, the first gate in the circuit ANDs $c_1$ and $c_2$ together, using a Toffoli gate, changing the state of the first work qubit to $\ket{c_1\cdot c_2}$. The next Toffoli gate ANDs $c_3$ with the product $c_1 \cdot c_2$, changing the state of the second work qubit to $\ket{c_1\cdot c_2 \cdot c_3}$. We continue applying Toffoli gates in this fashion, until the final work qubit is in the state $\ket{c_1 \cdot c_2\ldots c_n}$. Next, a $U$ operation on the target qubit is performed, conditional on the final work qubit being set to one. That is, $U$ is applied if and only if all of $c_1$ through $c_n$ are set. Finally, the last part of the circuit just reverses the steps of the first stage, returning all the work qubits to their initial state, $\ket{0}$. The combined result, therefore, is to apply the unitary operator $U$ to the target qubit, if and only if all the control bits $c_1$ through $c_n$ are set, as desired.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{Images/controlnu.png}
+    \begin{quantikz}[row sep={0.6cm,between origins}, execute at end picture={
+            \draw[decorate,decoration={brace,mirror,amplitude=5pt}] ([xshift=-1cm]\tikzcdmatrixname-1-1.north west) -- node[left=8pt] {control qubits} ([xshift=-1cm]\tikzcdmatrixname-5-1.south west);
+            \draw[decorate,decoration={brace,mirror,amplitude=5pt}] ([xshift=-1cm]\tikzcdmatrixname-6-1.north west) -- node[left=8pt] {work qubits} ([xshift=-1cm]\tikzcdmatrixname-9-1.south west);
+        }]
+        \lstick{$\ket{c_1}$} & \ctrl{1} & & & & & & & & \ctrl{1} & \\
+        \lstick{$\ket{c_2}$} & \ctrl{4} & & & & & & & & \ctrl{4} & \\
+        \lstick{$\ket{c_3}$} & & \ctrl{3} & & & & & & \ctrl{3} & & \\
+        \lstick{$\ket{c_4}$} & & & \ctrl{3} & & & & \ctrl{3} & & & \\
+        \lstick{$\ket{c_5}$} & & & & \ctrl{3} & & \ctrl{3} & & & & \\
+        \lstick{$\ket{0}$} & \targ{} & \ctrl{1} & & & & & & \ctrl{1} & \targ{} & \\
+        \lstick{$\ket{0}$} & & \targ{} & \ctrl{1} & & & & \ctrl{1} & \targ{} & & \\
+        \lstick{$\ket{0}$} & & & \targ{} & \ctrl{1} & & \ctrl{1} & \targ{} & & & \\
+        \lstick{$\ket{0}$} & & & & \targ{} & \ctrl{1} & \targ{} & & & & \\
+        \lstick{target qubit} & & & & & \gate{U} & & & & &
+    \end{quantikz}
     \caption{Network implementing the $C^n(U)$ operation for the case, $n=5$}
     \label{fig:controlnu}
 \end{figure}
 In the controlled gates we have been considering, conditional dynamics on the target qubit occurs if the control bits are set to one. Of course, there is nothing special about one, and it is often useful to consider dynamics which occurs conditional on the control bits being set to zero. For instance, suppose we wish to implement a two qubit gate in which the second (`target') qubit is flipped, conditional on the first (`control') qubit being set to zero. In figure \ref{fig:controldecomp} we introduce a circuit notation for this gate, together with an equivalent circuit in terms of the gates we have already introduced. Generically we shall use the open circle notation to indicate condition on the qubit being set to zero, while a closed circle indicates conditioning on the qubit being set to one.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{Images/controlxdecomp.png}
+    \begin{quantikz}
+        & \octrl{1} & \\
+        & \targ{} &
+    \end{quantikz}
+    $=$
+    \begin{quantikz}
+        & \gate{X} & \ctrl{1} & \gate{X} & \\
+        & & \targ{} & &
+    \end{quantikz}
     \caption{Controlled operation with a NOT gate being performed on the second qubit, conditional on the first qubit being set to zero}
     \label{fig:controldecomp}
 \end{figure}
 A more elaborate example of this connection, involving three control qubits, is illustrated in figure \ref{fig:cuequiv}. The operation $U$ is applied to the target qubit if the first and third qubits are set to zero, and the second qubit is set to one. It is easy to verify by inspection that the circuit on the right hand side of the figure implements the desired operation. More generally, it is easy to move between circuits which condition on qubits being set to one and circuit which condition on qubits being set to zero, by insertion of $X$ gates in appropriate locations, as illustrated in figure \ref{fig:cuequiv}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{Images/cuequiv.png}
+    \begin{quantikz}
+        & \octrl{1} & \\
+        & \ctrl{1} & \\
+        & \octrl{1} & \\
+        & \gate{U} &
+    \end{quantikz}
+    $=$
+    \begin{quantikz}
+        & \gate{X} & \ctrl{1} & \gate{X} & \\
+        & & \ctrl{1} & & \\
+        & \gate{X} & \ctrl{1} & \gate{X} & \\
+        & & \gate{U} & &
+    \end{quantikz}
     \caption{Controlled-$U$ operation and its equivalent in terms of circuit elements we already know how to implement. The fourth qubit has $U$ applied if the first and third qubits are set to zero, and the second qubit is set to one.}
     \label{fig:cuequiv}
 \end{figure}
 Another convention which sometimes is useful is to allow the controlled-NOT gates to have multiple targets as shown in figure \ref{fig:multitargetcnot}. This natural notation means that when the control qubit is $1$, then all the qubits marked with a $\oplus$ are flipped, and otherwise nothing happens. It is convenient to use, for example, in construction classical functions such as permutations, or in encodes and decodes for quantum error-correction circuits, as we shall later see.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/multiplegatescontrollednot.png}
+    \begin{quantikz}
+        & \ctrl{2} & \\
+        & \targ{} & \\
+        & \targ{} &
+    \end{quantikz}
+    $=$
+    \begin{quantikz}
+        & \ctrl{1} & \ctrl{2} & \\
+        & \targ{} & & \\
+        & & \targ{} &
+    \end{quantikz}
     \caption{Controlled-NOT gate with multiple targets}
     \label{fig:multitargetcnot}
 \end{figure}
@@ -3064,7 +3280,11 @@ Notice that $U$ acts non-trivially only on the states $\ket{000}$ and $\ket{111}
 From this we read off the required circuit, shown in figure \ref{fig:circimple2level}. The first two gates shuffle the states so that $\ket{000}$ gets swapped with $\ket{011}$. Next, the operation $\tilde{U}$ is applied to the first qubit of the states $\ket{011}$ and $\ket{111}$, conditional on the second and third qubits being in the state $\ket{11}$. Finally, we unshuffle the states, ensuring that $\ket{011}$ gest swapped back with the state $\ket{000}$.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/circuitimp2level.png}
+    \begin{quantikz}
+        \lstick{$A$} & \octrl{1} & \octrl{1} & \gate{\tilde{U}} & \octrl{1} & \octrl{1} & \\
+        \lstick{$B$} & \octrl{1} & \targ{} & \ctrl{-1} & \targ{} & \octrl{1} & \\
+        \lstick{$C$} & \targ{} & \ctrl{-1} & \ctrl{-1} & \ctrl{-1} & \targ{} &
+    \end{quantikz}
     \caption{Circuit implementing the two-level unitary operation defined}
     \label{fig:circimple2level}
 \end{figure}
@@ -3148,7 +3368,9 @@ That is, there are states of $n$ qubits which take $\Omega(2^n\log (1/\epsilon)/
 A final element used in quantum circuits, almost implicitly sometimes, is measurement. In out circuits, we shall denote a projective measurement in the computational basis using a `meter' symbol as illustrated in figure \ref{fig:meassym}. In the theory of quantum circuits it is conventional to not use any special symbols to denote more general measurements, because, they can always be represented by unitary transformation with ancilla bits followed by projective measurements.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/meassym.png}
+    \begin{quantikz}
+        \lstick{$\ket{\psi}$} & \meter{}
+    \end{quantikz}
     \caption{Symbol for projective measurement on a single qubit. In this circuit nothing further is done with the measurement results, bit in more general quantum circuits  it si possible to change later parts of the quantum circuit, conditional on measurement outcomes in earlier parts of the circuit. Such a usage of classical information is depicted using wires drawn with double lines (not shown here)}
     \label{fig:meassym}
 \end{figure}
@@ -3162,7 +3384,11 @@ There are two important principles that is worth bearing in mind about quantum c
 Often, quantum measurements are performed as an intermediate step in a quantum circuit, and the measurement results are used to conditionally control subsequent quantum gates. That is the case, for example, in the teleportation circuit of figure \ref{fig:teleportation}. However, such measurements can always be moved to the end of the circuit. Figure \ref{fig:qctele} illustrates how this may be done by replacing all the classical conditional operations by corresponding quantum conditional operations, (Of course, some of the interpretation of this circuit as performing `teleportation' is lost, because no classical information is transmitted from Alice to Bob, but it is clear that the overall action of the two quantum circuit is the same, which is the key point.)
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/qcteleport.png}
+    \begin{quantikz}
+        \lstick{$\ket{\psi}$} & \ctrl{1} & \gate{H} & \ctrl{2} & \meter{} & \\
+        \lstick[2]{$\ket{\beta_{00}}$} & \targ{} & \ctrl{1} & & \meter{} & \\
+        & & \gate{X} & \gate{Z} & & \rstick{$\ket{\psi}$}
+    \end{quantikz}
     \caption{Quantum teleportation circuit in which measurements are done at the end, instead of in the middle of the circuit. The top two qubits belong to Alice, and the bottom one to Bob.}
     \label{fig:qctele}
 \end{figure}

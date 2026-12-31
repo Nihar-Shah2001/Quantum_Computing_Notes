@@ -139,7 +139,13 @@ The factoring example is conceptually interesting but not practical: there are c
 We now study the corresponding circuit as shown in the figure \ref{fig:reflect_about_b} which performs this transformation.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{Images/reflect_about_b.png}
+    \begin{quantikz}[row sep={0.7cm,between origins}]
+        \lstick[4]{$\ket{x}$} & \gategroup[5,steps=9,style={dashed,inner ysep=6pt}]{} & & & & \gate[5][1.4cm]{B_f} & & & & & \rstick[4]{$(-1)^{f(x)}\ket{x}$} \\
+        & & & & & & & & & & \\
+        \setwiretype{n} & & & \vdots & & & & \vdots & & & \\
+        & & & & & & & & & & \\
+        \setwiretype{n} & & \lstick{$\ket{0}$} & \targ{}\setwiretype{q} & \gate{H} & & \gate{H} & \targ{} & \rstick{$\ket{0}$} & \setwiretype{n} &
+    \end{quantikz}
     \caption{Reflection about B circuit}
     \label{fig:reflect_about_b}
 \end{figure}
@@ -224,14 +230,24 @@ Z_{OR}(x)=\begin{cases}
 for all $x \in \{0,1\}^n$. Note that $Z_{OR}=-Z_0=2\ket{0^n}\bra{0^n}-I$. Note that this does not depend on function $f$ and thus requires no queries. To implement this on a quantum circuit we convert the classical implementation of a n-bit OR boolean circuit. To perform the conditional phase shift operation $2\ket{0^n}\bra{0^n}-I$, we can implement the following circuit up to an unimportant global phase factor \ref{fig:genformcondp}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/grov_condphase.png}
+    \begin{quantikz}
+        & \gate{X} & \ctrl{1} & \gate{X} & \\
+        & \gate{X} & \ctrl{2} & \gate{X} & \\
+        \setwiretype{n} & \vdots &  & \vdots & \\
+        & \gate{X} & \gate{Z} & \gate{X} &
+    \end{quantikz}
     \caption{General form of the operator $I-2\ket{0^n}\bra{0^n}$}
     \label{fig:genformcondp}
 \end{figure}
 Note that in this circuit the output on the input of $\ket{0^n}$ is $-\ket{0^n}$ and $\ket{x}$ where $x\neq 0^n$ is $\ket{x}$ which is opposite e of what we wanted. Thus, the given circuit in figure \ref{fig:genformcondp} implements the $-(2\ket{0^n}\bra{0^n}-I)=I-2\ket{0^n}\bra{0^n}$. But since this only affects the global phase factor and just negates the amplitudes, it does not change the probabilities. Also, we implement this operation $k$ times, in case if $k$ is even, the minus sign will vanish. In the case when $k$ is odd and there will be a minus sign, still, the resulting state would just have negative amplitudes but sine upon measurement the probabilities would not be affected and remain the same and also the result remains the same as global phase factor does not make any difference to the measurement. Thus, the complete conditional phase shift operator is as in figure \ref{fig:cond_phase}:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/condphaseshift.png}
+    \begin{quantikz}
+        & \gate{H} & \gate{X} & \ctrl{1} & \gate{X} & \gate{H} & \\
+        & \gate{H} & \gate{X} & \ctrl{2} & \gate{X} & \gate{H} & \\
+        \setwiretype{n} & \vdots & \vdots &  & \vdots & \vdots & \\
+        & \gate{H} & \gate{X} & \gate{Z} & \gate{X} & \gate{H} &
+    \end{quantikz}
     \caption{General conditional phase shift operator implementation $I-2\ket{h}\bra{h}$}
     \label{fig:cond_phase}
 \end{figure}
@@ -429,7 +445,13 @@ We take $k=\lfloor \frac{\pi}{4}\sqrt{N}\rfloor$ for the case assuming $a=1$.
 Note that Measurement in the standard basis may reveal one of the candidate solutions based on the number of times we iterate the for loop. The Grover's circuit corresponding to above implementation is as shown in the figure \ref{fig:grover_circuit}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.9\linewidth]{Images/grovercircuit.png}
+    \begin{quantikz}[execute at end picture={
+            \draw[decorate,decoration={brace,amplitude=5pt}] ([yshift=0.35cm]\tikzcdmatrixname-1-5.north west) -- node[above=5pt] {\small Diffusion operator $(-D)$} ([yshift=0.35cm]\tikzcdmatrixname-1-7.north east);
+            \draw[decorate,decoration={brace,amplitude=5pt}] ([yshift=1.25cm]\tikzcdmatrixname-1-4.north west) -- node[above=5pt] {\small Grover operator $(G=-DZ_f)$} ([yshift=1.25cm]\tikzcdmatrixname-1-7.north east);
+        }]
+        \lstick{$\ket{0}$} & \qwbundle{n} & \gate{H^{\otimes n}} & \gate[2]{Z_f}\gategroup[2,steps=4,style={dashed,inner xsep=4pt,inner ysep=8pt},label style={label position=below,anchor=north,yshift=-0.2cm}]{Repeat $O(\sqrt{N})$ times} & \gate{H^{\otimes n}} & \gate{Z_{\mathrm{OR}}\,(=-Z_0)} & \gate{H^{\otimes n}} & \meter{} \\
+        \lstick{$\ket{0}$} & \qwbundle{a} & & & & & & \rstick{$\ket{0}$}
+    \end{quantikz}
     \caption{Grover's Circuit}
     \label{fig:grover_circuit}
 \end{figure}
@@ -536,14 +558,40 @@ thus upon performing measurements we would get the required search strings $x=\k
     \textbf{(Quantum search: a two-bit example)} Here is an example illustrating how the quantum search algorithm works on a search space of size $N=4$. The oracle, for which $f(x)=0$ for all except $x=x_0$, in which case $f(x_0)=1$, can be taken to be one of the four circuits
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/grov_examp.png}
+    \begin{quantikz}
+        & \octrl{1} & \\
+        & \octrl{1} & \\
+        & \targ{} &
+    \end{quantikz}
+    \qquad
+    \begin{quantikz}
+        & \octrl{1} & \\
+        & \ctrl{1} & \\
+        & \targ{} &
+    \end{quantikz}
+    \qquad
+    \begin{quantikz}
+        & \ctrl{1} & \\
+        & \octrl{1} & \\
+        & \targ{} &
+    \end{quantikz}
+    \qquad
+    \begin{quantikz}
+        & \ctrl{1} & \\
+        & \ctrl{1} & \\
+        & \targ{} &
+    \end{quantikz}
 \end{figure}
     corresponding to $x_0=0,1,2$ or $3$ from left to right, where the top two qubits carry the query $x$, and the bottom qubit carries the oracle's response. The quantum circuit which performs the initial Hadamard transform and a single Grover iteration $G$ is
 
     Initially, the top qubits are prepared in the state $\ket{0}$, and the bottom one as $\ket{1}$. The gates in the dotted box perform the conditional phase shift operation $\ket{00}\bra{00}-I$. How many times must we repeat $G$ to obtain $x_0$? Using $M=1$, we find that less than one iteration is required. It turns out that because $\theta=\pi/3$, only exactly one iteration is required to perfectly obtain, $x_0$ in this special case. In the geometric picture of figure \ref{fig:groverfig}, our initial state $\ket{\psi}=(\ket{00}+\ket{01}+\ket{10}+\ket{11})/\sqrt{2}$ is $30$ degree from $\ket{B}$, and a single rotation by $60$ degree moves $\ket{\psi}$ to $\ket{A}$. You can confirm for yourself directly, using the oracle only once. In contrast, a classical computer, or a classical circuit - trying to differentiate between the four oracles would require on average $2.25$ oracle queries!
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.75\linewidth]{Images/grover_example.png}
+        \begin{quantikz}
+            & \gate{H} & \gate[3]{\text{oracle}} & \gate{H} & \gate{X}\gategroup[2,steps=5,style={dotted,inner sep=4pt}]{} & & \ctrl{1} & & \gate{X} & \gate{H} & \\
+            & \gate{H} & & \gate{H} & \gate{X} & \gate{H} & \targ{} & \gate{H} & \gate{X} & \gate{H} & \\
+            & \gate{H} & & & & & & & & \gate{H} &
+        \end{quantikz}
     \end{figure}
 \end{example}
 \section{Complexity Analysis}\label{sec:Complexity Analysis_Grover}Here we answer why the number of times to iterate is $\lfloor \frac{\pi}{4}\sqrt{N} \rfloor$ and thus the time complexity of the Grover's algorithm is $\mathcal{O}(\sqrt{N})$. Recall, that after k iterations of applying operator $G$ on $\ket{X}$, the state $\ket{X}$ is:
@@ -717,7 +765,11 @@ In the case where it isn't known whether $a\geq N/2$, another approach can be us
     The following circuit can be used:
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.75\linewidth]{Images/oracleop.png}
+        \begin{quantikz}
+            \lstick{$\ket{q}$} & & \ctrl{1} & & \ctrl{1} & \\
+            \lstick{$\ket{-}$} & & \gate{Z} & \gate[2]{O} & \gate{Z} & \\
+            \lstick{$\ket{x}$} & \qwbundle{n} & & & &
+        \end{quantikz}
         \caption{Circuit for oracle $O'$}
         \label{fig:oracleop}
     \end{figure}
@@ -782,7 +834,13 @@ In this section we will prove that grover's algorithm is optimal in terms of the
         \item Assume that the function is always queried in the phase (as occurs with Grover's algorithm). To determine $x$ we are allowed to apply an oracle $Z_f$ which gives a phase shift of $-1$ to the solution and leaves all other states invariant, $Z_f=I-2\ket{x}\bra{x}$.
         \begin{figure}[ht]
             \centering
-            \includegraphics[width=0.5\linewidth]{Images/groveropt.png}
+            \begin{quantikz}[row sep={0.2cm,between origins}, column sep=0.25cm]
+                \lstick[5]{$\ket{x}$} & \querybox{f} & \rstick[5]{$(-1)^{f(x)}\ket{x}$} \\
+                & & \\
+                & & \\
+                & & \\
+                & &
+            \end{quantikz}
         \end{figure}
         \item Assume that the algorithm uses only $n$ qubits. That is, no ancilla qubits are used.
     \end{enumerate}
@@ -791,7 +849,13 @@ In this section we will prove that grover's algorithm is optimal in terms of the
     Under our assumptions, any quantum algorithm that makes $k$ queries in a circuit is of the form \ref{fig:kquery}.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.75\linewidth]{Images/kquery.png}
+        \begin{quantikz}[row sep={0.2cm,between origins}, column sep=0.25cm]
+            \lstick[5]{$\ket{0^n}$} & \unitarybox{U_0} & \querybox{f} & \unitarybox{U_1} & \querybox{f} & \unitarybox{U_2} & \querybox{f} & \unitarybox{U_{k-1}} & \querybox{f} & \unitarybox{U_k} & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & &
+        \end{quantikz}
         \caption{Form of a $k$ query quantum circuit}
         \label{fig:kquery}
     \end{figure}
@@ -808,7 +872,13 @@ In this section we will prove that grover's algorithm is optimal in terms of the
     Assume that we have some $k$-query algorithm, specified by $U_0,U_1,\ldots, U_k$. Suppose that we insert one of the function $f_r$ into the query gate.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/kquerycirc.png}
+    \begin{quantikz}[row sep={0.2cm,between origins}, column sep=0.25cm]
+        \lstick[5]{$\ket{0^n}$} & \unitarybox{U_0} & \querybox{f_r} & \unitarybox{U_1} & \querybox{f_r} & \unitarybox{U_2} & \querybox{f_r} & \unitarybox{U_{k-1}} & \querybox{f_r} & \unitarybox{U_k} & \rstick[5]{$\ket{\psi_k^r}$} \\
+        & & & & & & & & & & \\
+        & & & & & & & & & & \\
+        & & & & & & & & & & \\
+        & & & & & & & & & &
+    \end{quantikz}
     \caption{Quantum circuit making $k$ queries to the function $f_r$}
     \label{fig:kquerycirc}
 \end{figure}
@@ -819,7 +889,13 @@ In this section we will prove that grover's algorithm is optimal in terms of the
     That is, $\ket{\psi_k^r}$ is the state that results when the sequence of operations $U_0,f_r,U_1,f_r\ldots,U_k$ is carried out. Now consider the exact same algorithm, run with identity operation in each query gate as shown in figure \ref{fig:kqeryIcirc} instead of the oracle.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.75\linewidth]{Images/kqueryIcirc.png}
+        \begin{quantikz}[row sep={0.2cm,between origins}, column sep=0.25cm]
+            \lstick[5]{$\ket{0^n}$} & \unitarybox{U_0} & \querybox{I} & \unitarybox{U_1} & \querybox{I} & \unitarybox{U_2} & \querybox{I} & \unitarybox{U_{k-1}} & \querybox{I} & \unitarybox{U_k} & \rstick[5]{$\ket{\psi_0^r}$} \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & &
+        \end{quantikz}
         \caption{Quantum circuit with $I$ substituted for the $k$ queries}
         \label{fig:kqeryIcirc}
     \end{figure}
@@ -838,7 +914,43 @@ In this section we will prove that grover's algorithm is optimal in terms of the
     Now let's consider the quantum circuits in figures \ref{fig:kquerycirc} and\ref{fig:kqeryIcirc}, along with some intermediate circuits as shown in figure \ref{fig:kqueryinterm}.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.75\linewidth]{Images/kqueryinterm.png}
+        \begin{quantikz}[row sep={0.2cm,between origins}, column sep=0.25cm]
+            \lstick[5]{$\ket{0^n}$} & \unitarybox{U_0} & \querybox{f_r} & \unitarybox{U_1} & \querybox{f_r} & \unitarybox{U_2} & \querybox{f_r} & \unitarybox{U_{k-1}} & \querybox{f_r} & \unitarybox{U_k} & \rstick[5]{$\ket{\psi_k^r}$} \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & &
+        \end{quantikz}
+
+        \vspace{0.3cm}
+        \begin{quantikz}[row sep={0.2cm,between origins}, column sep=0.25cm]
+            \lstick[5]{$\ket{0^n}$} & \unitarybox{U_0} & \querybox{I} & \unitarybox{U_1} & \querybox{f_r} & \unitarybox{U_2} & \querybox{f_r} & \unitarybox{U_{k-1}} & \querybox{f_r} & \unitarybox{U_k} & \rstick[5]{$\ket{\psi_{k-1}^r}$} \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & &
+        \end{quantikz}
+
+        \vspace{0.3cm}
+        \begin{quantikz}[execute at end picture={
+                \draw[decorate,decoration={brace,mirror,amplitude=5pt}] ([yshift=-0.2cm]\tikzcdmatrixname-5-3.south west) -- node[below=5pt] {\small $2$ blanks} ([yshift=-0.2cm]\tikzcdmatrixname-5-5.south east);
+                \draw[decorate,decoration={brace,mirror,amplitude=5pt}] ([yshift=-0.2cm]\tikzcdmatrixname-5-7.south west) -- node[below=5pt] {\small $k-2$ queries} ([yshift=-0.2cm]\tikzcdmatrixname-5-9.south east);
+            }, row sep={0.2cm,between origins}, column sep=0.25cm]
+            \lstick[5]{$\ket{0^n}$} & \unitarybox{U_0} & \querybox{I} & \unitarybox{U_1} & \querybox{I} & \unitarybox{U_2} & \querybox{f_r} & \unitarybox{U_{k-1}} & \querybox{f_r} & \unitarybox{U_k} & \rstick[5]{$\ket{\psi_{k-2}^r}$} \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & &
+        \end{quantikz}
+
+        \vspace{0.3cm}
+        \begin{quantikz}[row sep={0.2cm,between origins}, column sep=0.25cm]
+            \lstick[5]{$\ket{0^n}$} & \unitarybox{U_0} & \querybox{I} & \unitarybox{U_1} & \querybox{I} & \unitarybox{U_2} & \querybox{I} & \unitarybox{U_{k-1}} & \querybox{I} & \unitarybox{U_k} & \rstick[5]{$\ket{\psi_0^r}$} \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & & \\
+            & & & & & & & & & &
+        \end{quantikz}
         \caption{Quantum circuits with $i$ blanks, followed by $k-i$ queries to $f_r$ (for $i \in \{0,1,\ldots,r\}$}
         \label{fig:kqueryinterm}
     \end{figure}
@@ -886,7 +998,24 @@ In this section we will prove that grover's algorithm is optimal in terms of the
     next, we'll upper bound each term $\|\ket{\psi_i^r}-\ket{\psi_{i-1}^r}\|$. To understand the Euclidean distance between $\ket{\psi_i^r}$ and $\ket{\psi_{i-1}^r}$, let's look at the circuits that produce them.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/circuitqueryopt.png}
+    \begin{quantikz}[row sep={0.2cm,between origins}, column sep=0.25cm, execute at end picture={
+            \draw[decorate,decoration={brace,amplitude=5pt}] ([yshift=0.4cm]\tikzcdmatrixname-1-2.north west) -- node[above=5pt] {\small same unitary} ([yshift=0.4cm]\tikzcdmatrixname-1-6.north east);
+            \draw[decorate,decoration={brace,amplitude=5pt}] ([yshift=0.4cm]\tikzcdmatrixname-1-8.north west) -- node[above=5pt] {\small same unitary} ([yshift=0.4cm]\tikzcdmatrixname-1-10.north east);
+        }]
+        \lstick[5]{$\ket{0^n}$} & \unitarybox{U_0} & \querybox{I} & \unitarybox{U_1} & \querybox{I} & \unitarybox{U_{k-i}}\slice{1} & \querybox{f_r}\slice{2} & \unitarybox{U_{k-1}} & \querybox{f_r} & \unitarybox{U_k} & \rstick[5]{$\ket{\psi_i^r}$} \\
+        & & & & & & & & & & \\
+        & & & & & & & & & & \\
+        & & & & & & & & & & \\
+        & & & & & & & & & & \\
+        \setwiretype{n} & & & & & & & & & & \\
+        \setwiretype{n} & & & & & & & & & & \\
+        \setwiretype{n} & & & & & & & & & & \\
+        \lstick[5]{$\ket{0^n}$} & \unitarybox{U_0} & \querybox{I} & \unitarybox{U_1} & \querybox{I} & \unitarybox{U_{k-i}} & \querybox{I} & \unitarybox{U_{k-1}} & \querybox{f_r} & \unitarybox{U_k} & \rstick[5]{$\ket{\psi_{i-1}^r}$} \\
+        & & & & & & & & & & \\
+        & & & & & & & & & & \\
+        & & & & & & & & & & \\
+        & & & & & & & & & &
+    \end{quantikz}
     \caption{Circuit with $k-i$ blanks and $i$ queries (top) and $k-i+1$ blanks and $i-1$ queries (bottom)}
     \label{fig:circuitqueryopt}
 \end{figure}
@@ -984,7 +1113,22 @@ we see that the corresponding eigen values are $e^{\iota \theta}$ and $e^{\iota 
 The phase estimation circuit used for quantum counting is as shown in figure \ref{fig:quantumcount}. The function of the circuit is to estimate $\theta$ to $m$ bits of accuracy, with a probability of success at least $1-\epsilon$. The first register contains $t=m+\lceil \log \left(2+1/2\epsilon\right) \rceil$ qubits, as per the phase estimation algorithm, and the second register contains $n+1$ qubits, enough to implement the Grover iteration on the augmented search space. The state of the second register is initialized to an equal superposition of all possible inputs $\sum_x\ket{x}$ by a Hadamard transform. As we saw this state is a superposition of the eigenstates $\ket{a}$ and $\ket{b}$, so the circuit gives us an estimate for $\theta$ or $2\pi-\theta$ accurate to within $|\Delta \theta|\leq 2^{-m}$, with probability at least $1-\epsilon$ with the same level of accuracy, so effectively the phase estimation algorithm determines $\theta$ to an accuracy of $2^{-m}$ with probability $1-\epsilon$.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/quantumcounting.png}
+    \scalebox{0.99}{%
+    \begin{quantikz}[row sep={0.6cm,between origins}, execute at end picture={
+            \draw[decorate,decoration={brace,mirror,amplitude=5pt}] ([xshift=-1cm]\tikzcdmatrixname-1-1.north west) -- node[left=8pt] {\shortstack{Register 1\\$t$ qubits}} ([xshift=-1cm]\tikzcdmatrixname-3-1.south west);
+            \draw[decorate,decoration={brace,mirror,amplitude=5pt}] ([xshift=-1cm]\tikzcdmatrixname-4-1.north west) -- node[left=8pt] {\shortstack{Register 2\\$n+1$ qubits}} ([xshift=-1cm]\tikzcdmatrixname-9-1.south west);
+        }]
+        \lstick{$\ket{0}$} & \gate[3]{H^{\otimes t}} & & & \ \ldots\ & \ctrl{3} & \gate[3]{FT^\dagger} & \\
+        \lstick{$\ket{0}$} & & & \ctrl{2} & \ \ldots\ & & & \\
+        \lstick{$\ket{0}$} & & \ctrl{1} & & \ \ldots\ & & & \\[0.3cm]
+        \lstick{$\ket{0}$} & \gate[6]{H^{\otimes n+1}} & \gate[6]{G^{2^{0}}} & \gate[6]{G^{2^{1}}} & \ \ldots\ & \gate[6]{G^{2^{t-1}}} & & \\
+        \lstick{$\ket{0}$} & & & & \ \ldots\ & & & \\
+        \lstick{$\ket{0}$} & & & & \ \ldots\ & & & \\
+        \lstick{$\ket{0}$} & & & & \ \ldots\ & & & \\
+        \lstick{$\ket{0}$} & & & & \ \ldots\ & & & \\
+        \lstick{$\ket{0}$} & & & & \ \ldots\ & & &
+    \end{quantikz}
+    }
     \caption{Circuit for performing approximate quantum counting on a quantum computer}
     \label{fig:quantumcount}
 \end{figure}
@@ -1056,7 +1200,10 @@ So, the amplitude estimation method achieves quadratic speedup in the total comp
     \textbf{(Amplitude estimation to accelerate hadamard test)} Consider the circuit for the Hadamard test to estimate $Re\bra{\psi}U\ket{\psi}$. Let the initial state $\ket{\psi}$ be prepared by a unitary $U_{\psi}$, then the following combined circuit \ref{fig:acc_hadtest}.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=1\linewidth]{Images/Acc_hadamardtest.png}
+        \begin{quantikz}
+            \lstick{$\ket{0}$} & \gate{H} & & \ctrl{1} & \gate{H} & \meter{} \\
+            \lstick{$\ket{0^n}$} & \qwbundle{} & \gate{U_\psi} & \gate{U} & &
+        \end{quantikz}
         \caption{Accelerated Hadamard Test}
         \label{fig:acc_hadtest}
     \end{figure}
@@ -1315,7 +1462,11 @@ oracle.draw(output="mpl", style="iqp")
 This output is as shown in the following figure \ref{fig:grover_tut_markedstates}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/grover_tut_markedstates.png}
+    \begin{quantikz}[row sep={0.85cm,between origins}]
+        \lstick{$q_0$} & & \ctrl{1} & \gate{X} & \ctrl{1} & \gate{X} & \\
+        \lstick{$q_1$} & & \ctrl{1} & \gate{X} & \ctrl{1} & \gate{X} & \\
+        \lstick{$q_2$} & \gate{X} & \control{} & \gate{X} & \control{} & &
+    \end{quantikz}
     \caption{Specific Grover's Instance}
     \label{fig:grover_tut_markedstates}
 \end{figure}
@@ -1328,7 +1479,14 @@ grover_op.decompose().draw(output="mpl", style="iqp")
 This outputs as shown in the figure \ref{fig:grover_op}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.6\linewidth]{Images/grover_op.png}
+    {\small Global phase: $\pi$}
+
+    \vspace{0.1cm}
+    \begin{quantikz}[row sep={0.85cm,between origins}]
+        \lstick{$\mathit{state}_0$} & & \ctrl{1} & \gate{X} & \ctrl{1} & \gate{X} & \gate{H} & \gate{X} & \ctrl{1} & \gate{X} & \gate{H} & & \\
+        \lstick{$\mathit{state}_1$} & & \ctrl{1} & \gate{X} & \ctrl{1} & \gate{X} & \gate{H} & \gate{X} & \ctrl{1} & \gate{X} & \gate{H} & & \\
+        \lstick{$\mathit{state}_2$} & \gate{X} & \control{} & \gate{X} & \control{} & \gate{H} & \gate{X} & \gate{H} & \targ{} & \gate{H} & \gate{X} & \gate{H} &
+    \end{quantikz}
     \caption{Grover Operator}
     \label{fig:grover_op}
 \end{figure}
@@ -1353,7 +1511,12 @@ qc.draw(output="mpl", style="iqp")
 This output the following figure \ref{fig:grover circuit}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.6\linewidth]{Images/grover_circuit.png}
+    \begin{quantikz}[row sep={0.85cm,between origins}]
+        \lstick{$q_0$} & \gate{H} & \gate[3][1.2cm]{Q}\gateinput{0} \slice[style=black]{} & \meter{} \wire[d][3]["0"{right,pos=0.86}]{c} & & & \\
+        \lstick{$q_1$} & \gate{H} & \gateinput{1} & & \meter{} \wire[d][2]["1"{right,pos=0.79}]{c} & & \\
+        \lstick{$q_2$} & \gate{H} & \gateinput{2} & & & \meter{} \wire[d][1]["2"{right,pos=0.58}]{c} & \\
+        \lstick{$\text{meas}$} \setwiretype{c} & \qwbundle{3} & & & & &
+    \end{quantikz}
     \caption{Full Grover Circuit}
     \label{fig:grover circuit}
 \end{figure}
@@ -1370,7 +1533,7 @@ circuit_isa.draw(output="mpl", idle_wires=False, style="iqp")
 This outputs the following \ref{fig:grover_step2_optimize}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.6\linewidth]{Images/grover_step2_optimize.png}
+    \input{circuits/grover-step2-optimize}
     \caption{Optimized Circuit}
     \label{fig:grover_step2_optimize}
 \end{figure}

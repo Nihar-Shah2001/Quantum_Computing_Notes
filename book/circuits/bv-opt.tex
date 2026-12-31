@@ -1,0 +1,25 @@
+{\small Global phase: $\pi/2$}
+
+\vspace{0.1cm}
+\circuitline{0.79}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_2 \mapsto 74$} & & \meter{} \wire[d][5]["2"{right,pos=0.92}]{c} & & & & & & & & & & \\
+    \lstick{$q_0 \mapsto 111$} & \pgate{R_Z}{\pi/2} & & \gate{\sqrt{X}} & \pgate{R_Z}{-0.425} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-2} & \gate{\sqrt{X}} & \\
+    \lstick{$q_1 \mapsto 121$} & \pgate{R_Z}{\pi/2} & & \gate{\sqrt{X}} & & & & & & & & \gate[2]{\text{ECR}}\gateinput{0} & \\
+    \lstick{$q_4 \mapsto 122$} & \gate{X} & & & & & & \gateinput{0} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & \gateinput{1} & \\
+    \lstick{$q_3 \mapsto 123$} & \pgate{R_Z}{\pi/2} & & \gate{\sqrt{X}} & & & & & & & & & \\
+    \lstick{$c$} \setwiretype{c} & \qwbundle{4} & & & & & & & & & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{0.79}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_2 \mapsto 74$} & & & & & & & & & & & \\
+    \lstick{$q_0 \mapsto 111$} & \pgate{R_Z}{-\pi/2} & & \meter{} \wire[d][4]["0"{right,pos=0.90}]{c} & & & & & & & & \\
+    \lstick{$q_1 \mapsto 121$} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & & \pgate{R_Z}{-\pi/2} & & \meter{} \wire[d][3]["1"{right,pos=0.86}]{c} & & & & & \\
+    \lstick{$q_4 \mapsto 122$} & \pgate{R_Z}{-\pi} & \gate{\sqrt{X}} & & \pgate{R_Z}{-\pi} & \gate[2]{\text{ECR}}\gateinput{1} & & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & & \\
+    \lstick{$q_3 \mapsto 123$} & & & & & \gateinput{0} & & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & \meter{} \wire[d][1]["3"{right,pos=0.58}]{c} & \\
+    \lstick{$c$} \setwiretype{c} & & & & & & & & & & &
+\end{quantikz}
+}

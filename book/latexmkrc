@@ -1,0 +1,2 @@
+# The quantikz circuits use most of TeX's default memory; give the build some headroom.
+$ENV{'extra_mem_bot'} = 5000000;

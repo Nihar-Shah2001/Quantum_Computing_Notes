@@ -1,0 +1,81 @@
+{\small Global phase: $3\pi/2$}
+
+\vspace{0.1cm}
+\circuitline{0.51}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_2 \mapsto 12$} & \gate{X} & & & & & \gate[2]{\text{ECR}}\gateinput{0} & \pgate{R_Z}{1.52} & \gate{\sqrt{X}} & \pgate{R_Z}{-1.62} & \gate{\sqrt{X}} & \pgate{R_Z}{-0.784} & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{-3.08} & \gate{\sqrt{X}} & \pgate{R_Z}{-2.35} & \gate{\sqrt{X}} & \pgate{R_Z}{-0.0915} & \\
+    \lstick{$q_1 \mapsto 13$} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-0.318} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & \gateinput{1} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-2.28} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & & & & & & & \\
+    \lstick{$q_0 \mapsto 17$} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{0.315} & & & & & & & & & \gateinput{0} & \pgate{R_Z}{2.98} & \gate{\sqrt{X}} & & & & \\
+    \lstick{$\text{meas}$} \setwiretype{c} & \qwbundle{3} & & & & & & & & & & & & & & & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{0.51}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_2 \mapsto 12$} & \gate[2]{\text{ECR}}\gateinput{0} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{3\pi/4} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & \gate[3]{\text{ECR}}\gateinput{1} & \gate{\sqrt{X}} & \pgate{R_Z}{-1.09} & \gate[2]{\text{ECR}}\gateinput{0} & & & & \\
+    \lstick{$q_1 \mapsto 13$} & \gateinput{1} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{2.74} & & & & & & & & & & \gateinput{1} & \pgate{R_Z}{-\pi} & \gate{\sqrt{X}} & \pgate{R_Z}{3\pi/4} & \\
+    \lstick{$q_0 \mapsto 17$} & & & & & & & \gateinput{0} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & \gateinput{0} & \pgate{R_Z}{-3\pi/4} & & & & & & \\
+    \lstick{$\text{meas}$} \setwiretype{c} & & & & & & & & & & & & & & & & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{0.51}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_2 \mapsto 12$} & & \gate[2]{\text{ECR}}\gateinput{0} & \pgate{R_Z}{-3\pi/4} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{-\pi/2} & & & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{-\pi} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi} & \\
+    \lstick{$q_1 \mapsto 13$} & \gate{\sqrt{X}} & \gateinput{1} & \pgate{R_Z}{-2.64} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & & & & & & & & & & & & & \\
+    \lstick{$q_0 \mapsto 17$} & & & & & & \gateinput{0} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi} & \gateinput{0} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & \gateinput{0} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & & \\
+    \lstick{$\text{meas}$} \setwiretype{c} & & & & & & & & & & & & & & & & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{0.51}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_2 \mapsto 12$} & \gate[2]{\text{ECR}}\gateinput{0} & \pgate{R_Z}{-0.113} & \gate{\sqrt{X}} & \pgate{R_Z}{-1.46} & \gate{\sqrt{X}} & \pgate{R_Z}{0.779} & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{0.157} & \gate{\sqrt{X}} & \pgate{R_Z}{-0.798} & \gate{\sqrt{X}} & \pgate{R_Z}{-2.92} & \gate[2]{\text{ECR}}\gateinput{0} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{3\pi/4} & \gate{\sqrt{X}} & \\
+    \lstick{$q_1 \mapsto 13$} & \gateinput{1} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-1.46} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & & & & & & & \gateinput{1} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{2.74} & & \\
+    \lstick{$q_0 \mapsto 17$} & & & & & & & \gateinput{0} & \pgate{R_Z}{3.13} & \gate{\sqrt{X}} & & & & & & & & & \\
+    \lstick{$\text{meas}$} \setwiretype{c} & & & & & & & & & & & & & & & & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{0.51}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_2 \mapsto 12$} & \pgate{R_Z}{\pi/2} & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{-\pi} & \gate{\sqrt{X}} & \pgate{R_Z}{-1.58} & \gate[2]{\text{ECR}}\gateinput{0} & & & & & \gate[2]{\text{ECR}}\gateinput{0} & \pgate{R_Z}{-3\pi/4} & \gate{\sqrt{X}} & \\
+    \lstick{$q_1 \mapsto 13$} & & & & & & & & & & \gateinput{1} & \pgate{R_Z}{-\pi} & \gate{\sqrt{X}} & \pgate{R_Z}{3\pi/4} & \gate{\sqrt{X}} & \gateinput{1} & \gate{\sqrt{X}} & \pgate{R_Z}{-0.503} & \\
+    \lstick{$q_0 \mapsto 17$} & & \gateinput{0} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & \gateinput{0} & \pgate{R_Z}{-\pi/4} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & & & & & & & & & \\
+    \lstick{$\text{meas}$} \setwiretype{c} & & & & & & & & & & & & & & & & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{0.51}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_2 \mapsto 12$} & \pgate{R_Z}{-\pi} & & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{-\pi/2} & & & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{-\pi} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi} & \gate[2]{\text{ECR}}\gateinput{0} & \pgate{R_Z}{-0.113} & \gate{\sqrt{X}} & \\
+    \lstick{$q_1 \mapsto 13$} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & & & & & & & & & & & & & \gateinput{1} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \\
+    \lstick{$q_0 \mapsto 17$} & & & \gateinput{0} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi} & \gateinput{0} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & \gateinput{0} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & & & & & \\
+    \lstick{$\text{meas}$} \setwiretype{c} & & & & & & & & & & & & & & & & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{0.51}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_2 \mapsto 12$} & \pgate{R_Z}{-1.46} & \gate{\sqrt{X}} & \pgate{R_Z}{0.779} & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{0.157} & \gate{\sqrt{X}} & \pgate{R_Z}{-0.798} & \gate{\sqrt{X}} & \pgate{R_Z}{-2.92} & \gate[2]{\text{ECR}}\gateinput{0} & \pgate{R_Z}{-\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{3\pi/4} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & \gate[3]{\text{ECR}}\gateinput{1} & \pgate{R_Z}{-\pi/2} & \\
+    \lstick{$q_1 \mapsto 13$} & \pgate{R_Z}{-1.46} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & & & & & & & \gateinput{1} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-1.17} & \gate{\sqrt{X}} & & & & \\
+    \lstick{$q_0 \mapsto 17$} & & & & \gateinput{0} & \pgate{R_Z}{-0.338} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi} & & & & & & & & & \gateinput{0} & \pgate{R_Z}{\pi/2} & \\
+    \lstick{$\text{meas}$} \setwiretype{c} & & & & & & & & & & & & & & & & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{0.51}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_2 \mapsto 12$} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & \gate[3]{\text{ECR}}\gateinput{1} & \gate{\sqrt{X}} & \pgate{R_Z}{2.8} & \gate[2]{\text{ECR}}\gateinput{0} & \gate{X} & \pgate{R_Z}{-\pi/4} & & \gate[2]{\text{ECR}}\gateinput{0} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} \slice[style=black]{} & \meter{} \wire[d][3]["0"{right,pos=0.86}]{c} & & & \\
+    \lstick{$q_1 \mapsto 13$} & & & & & & \gateinput{1} & \pgate{R_Z}{3\pi/4} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi} & \gateinput{1} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & & \meter{} \wire[d][2]["1"{right,pos=0.79}]{c} & & \\
+    \lstick{$q_0 \mapsto 17$} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & \gateinput{0} & \pgate{R_Z}{-3\pi/4} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & & & & & & & & & & \meter{} \wire[d][1]["2"{right,pos=0.58}]{c} & \\
+    \lstick{$\text{meas}$} \setwiretype{c} & & & & & & & & & & & & & & & & &
+\end{quantikz}
+}

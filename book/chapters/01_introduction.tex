@@ -629,7 +629,7 @@ B if they are larger than just one qubit. The general definition of the tensor p
     \[
     \ket{\psi_1}\otimes \ket{\psi_2}  = \begin{pmatrix} \alpha_1 \\ \vdots \\ \alpha_d \end{pmatrix} \otimes \ket{\psi_2} = \begin{pmatrix} \alpha_1\ket{\psi_2} \\ \vdots \\ \alpha_d\ket{\psi_2} \end{pmatrix}
     \]
-    and $\ket{\psi_1}\otimes \ket{\psi_2}$ lies in the state space $\mathbb{C^{d_1}} \otimes \mathbb{C}^{d_2}$.
+    and $\ket{\psi_1}\otimes \ket{\psi_2}$ lies in the state space $\mathbb{C}^{d_1} \otimes \mathbb{C}^{d_2}$.
 \end{definition}
 The following is simplified (or rather, lazy) notation are commonly used in Quantum Information:
 Omitting the tensor product symbol: $\ket{\psi}_A \otimes \ket{\psi}_B  =\ket{\psi}_A\ket{\psi}_B$. Writing classical bit as a string: $\ket{0}_A\otimes \ket{0}_B=\ket{0}_A\ket{0}_B=\ket{))}_{AB}$. Combing several identical states: $\ket{\psi}_1\otimes \ket{\psi}_2\ldots\otimes \ket{\psi}_n=\ket{\psi}^{\otimes n}$.
@@ -1386,7 +1386,9 @@ circuit.draw()
 Output:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\textwidth]{Images/circuit_exp.png}
+    \begin{quantikz}
+        \lstick{$q$} & \gate{H} & \gate{T} & \gate{H} & \gate{T} & \gate{Z} &
+    \end{quantikz}
     \caption{Quantum Circuit}
 \end{figure}
 The operations are applied sequentially, starting on the left and ending on the right in the figure. Let us first initialize a starting quantum state vector and then evolve that state according to the sequence of operations.

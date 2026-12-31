@@ -59,7 +59,14 @@ You need a TeX distribution (TeX Live or MacTeX) with `latexmk`:
 ```sh
 cd book
 latexmk -pdf main.tex
+python3 check_warnings.py
 ```
+
+`check_warnings.py` fails if the build logged any LaTeX, package or BibTeX warning, and CI runs it on every
+build. Overfull and underfull boxes are only counted; pass `--boxes` to list them and fail on them too.
+
+Quantum circuits are drawn in LaTeX with [quantikz](https://ctan.org/pkg/quantikz), so they are edited in the
+chapter source. Circuits too long for one line are in `book/circuits/`.
 
 In VS Code, install the LaTeX Workshop extension, open `book/main.tex` and press ⌘⌥B (Ctrl+Alt+B on Windows and Linux).
 
@@ -68,10 +75,13 @@ In VS Code, install the LaTeX Workshop extension, open `book/main.tex` and press
 ```
 book/
   main.tex            root file: parts, chapter order, appendices
-  preamble.tex        packages, colours, theorem environments
+  preamble.tex        packages, colours, theorem environments, circuit gates
+  latexmkrc           gives TeX extra memory for the circuits
   frontmatter/        title page, acknowledgements, preface
   chapters/           one file per chapter
+  circuits/           long transpiled circuits, input by the chapters
   appendices/         A: linear algebra, B: classical computation, C: Qiskit
+  check_warnings.py   fails if the last build logged any warning
   Images/             figures
   references.bib
 notebooks/            companion Qiskit notebooks, numbered by chapter

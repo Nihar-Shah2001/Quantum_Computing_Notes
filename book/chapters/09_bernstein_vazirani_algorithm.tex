@@ -247,7 +247,14 @@ The circuit, along with the corresponding oracle implementing the function, is s
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=\linewidth]{Images/bernstien-vazirani.png}
+    \begin{quantikz}[row sep={0.85cm,between origins}]
+        \lstick{$q_0$} & \gate{H} & & \gate[5][1.8cm]{\text{oracle}}\gateinput{0} & \gate{H} & \meter{} \wire[d][5]["0"{right,pos=0.92}]{c} & & & & \\
+        \lstick{$q_1$} & \gate{H} & & \gateinput{1} & \gate{H} & & \meter{} \wire[d][4]["1"{right,pos=0.90}]{c} & & & \\
+        \lstick{$q_2$} & \gate{H} & & \gateinput{2} & \gate{H} & & & \meter{} \wire[d][3]["2"{right,pos=0.86}]{c} & & \\
+        \lstick{$q_3$} & \gate{H} & & \gateinput{3} & \gate{H} & & & & \meter{} \wire[d][2]["3"{right,pos=0.79}]{c} & \\
+        \lstick{$q_4$} & \gate{X} & \gate{H} & \gateinput{4} & \gate{H} & & & & & \\
+        \lstick{$c$} \setwiretype{c} & \qwbundle{4} & & & & & & & &
+    \end{quantikz}
     \caption{Bernstein-Vazirani circuit}
     \label{fig:bernstein_vazirani}
 \end{figure}
@@ -268,7 +275,7 @@ circuit_isa_qc.draw(output="mpl",idle_wires=False,style="iqp")
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=\linewidth]{Images/bv_opt.png}
+    \input{circuits/bv-opt}
     \caption{Bernstein-Vazirani transpiled circuit}
     \label{fig:bv_opt}
 \end{figure}

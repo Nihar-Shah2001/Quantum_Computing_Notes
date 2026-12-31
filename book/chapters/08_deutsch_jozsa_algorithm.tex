@@ -542,14 +542,28 @@ The circuit along with the corresponding oracle implementing the function is sho
     \centering
     \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Images/deutsch_const_0.png}
+        \scalebox{0.63}{%
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \gate{H} & & \gate[3][1.8cm]{\text{Oracle}}\gateinput{0} & \gate{H} & \meter{} \wire[d][3]["0"{right,pos=0.86}]{c} & & \\
+            \lstick{$q_1$} & \gate{H} & & \gateinput{1} & \gate{H} & & \meter{} \wire[d][2]["1"{right,pos=0.79}]{c} & \\
+            \lstick{$q_2$} & \gate{X} & \gate{H} & \gateinput{2} & \gate{H} & & & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & &
+        \end{quantikz}
+        }
         \caption{$f = f_1$ (Constant)}
         \label{fig:deutsch_jozsa_f1}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Images/deutsch_const_1.png}
+        \scalebox{0.63}{%
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \gate{H} & & \gate[3][1.8cm]{\text{Oracle}}\gateinput{0} & \gate{H} & \meter{} \wire[d][3]["0"{right,pos=0.86}]{c} & & \\
+            \lstick{$q_1$} & \gate{H} & & \gateinput{1} & \gate{H} & & \meter{} \wire[d][2]["1"{right,pos=0.79}]{c} & \\
+            \lstick{$q_2$} & \gate{X} & \gate{H} & \gateinput{2} & \gate{H} & & & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & &
+        \end{quantikz}
+        }
         \caption{$f = f_2$ (Constant)}
         \label{fig:deutsch_jozsa_f2}
     \end{subfigure}
@@ -558,14 +572,28 @@ The circuit along with the corresponding oracle implementing the function is sho
     
     \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Images/deutsch_jozsa_bal_0.png}
+        \scalebox{0.74}{%
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \gate{H} & \slice[style=black]{} & \ctrl{2} \slice[style=black]{} & \gate{H} & \meter{} \wire[d][3]["0"{right,pos=0.86}]{c} & & \\
+            \lstick{$q_1$} & \gate{H} & & & \gate{H} & & \meter{} \wire[d][2]["1"{right,pos=0.79}]{c} & \\
+            \lstick{$q_2$} & \gate{X} & \gate{H} & \targ{} & & & & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & &
+        \end{quantikz}
+        }
         \caption{$f = f_3$ (Balanced)}
         \label{fig:deutsch_jozsa_f3}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Images/deutsch_jozsa_bal_1.png}
+        \scalebox{0.54}{%
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \gate{H} & \slice[style=black]{} & & \ctrl{2} & & \slice[style=black]{} & \gate{H} & \meter{} \wire[d][3]["0"{right,pos=0.86}]{c} & & \\
+            \lstick{$q_1$} & \gate{H} & & \gate{X} & & \ctrl{1} & \gate{X} & \gate{H} & & \meter{} \wire[d][2]["1"{right,pos=0.79}]{c} & \\
+            \lstick{$q_2$} & \gate{X} & \gate{H} & & \targ{} & \targ{} & & & & & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & & & & &
+        \end{quantikz}
+        }
         \caption{$f = f_4$ (Balanced)}
         \label{fig:deutsch_jozsa_f4}
     \end{subfigure}
@@ -591,14 +619,26 @@ circuit_isa_const_0.draw(output="mpl")
     \centering
     \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Images/deutsch_const_opt_0.png}
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & & \meter{} \wire[d][3]["0"{right,pos=0.86}]{c} & & \\
+            \lstick{$q_1$} & & & \meter{} \wire[d][2]["1"{right,pos=0.79}]{c} & \\
+            \lstick{$q_2$} & \gate{X} & & & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & &
+        \end{quantikz}
         \caption{$f = f_1$ (Constant)}
         \label{fig:deutsch_const_opt_f1}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Images/deutsch_const_opt_1.png}
+        \scalebox{0.56}{%
+        \begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+            \lstick{$q_0$} & \pgate{U_2}{0, 0} & \ctrl{1} & & \ctrl{1} & \gate{X} & \ctrl{1} & & \ctrl{1} & \gate{H} & \meter{} \wire[d][3]["0"{right,pos=0.86}]{c} & & \\
+            \lstick{$q_1$} & \pgate{U_2}{0, 0} & \ctrl{1} & \gate{X} & \ctrl{1} & \gate{X} & \ctrl{1} & \gate{X} & \ctrl{1} & \gate{H} & & \meter{} \wire[d][2]["1"{right,pos=0.79}]{c} & \\
+            \lstick{$q_2$} & \pgate{U_2}{-\pi, -\pi} & \targ{} & & \targ{} & & \targ{} & & \targ{} & \gate{H} & & & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & & & & & & &
+        \end{quantikz}
+        }
         \caption{$f = f_2$ (Constant)}
         \label{fig:deutsch_const_opt_f2}
     \end{subfigure}
@@ -607,14 +647,14 @@ circuit_isa_const_0.draw(output="mpl")
     
     \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Images/deutsch_jozsa_bal_opt_0.png}
+        \input{circuits/deutsch-jozsa-bal-opt-0}
         \caption{$f = f_3$ (Balanced)}
         \label{fig:deutsch_jozsa_bal_opt_0}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Images/deutsch_jozsa_bal_opt_1.png}
+        \input{circuits/deutsch-jozsa-bal-opt-1}
         \caption{$f = f_4$ (Balanced)}
         \label{fig:deutsch_jozsa_bal_opt_1}
     \end{subfigure}

@@ -1,0 +1,24 @@
+\circuitline{1.00}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_0$} & \pgate{U_2}{0, 0} & \ctrl{1} & & \ctrl{1} & \ctrl{1} & & \ctrl{1} & \ctrl{1} & & \ctrl{1} & \gate{X} & \ctrl{1} & \\
+    \lstick{$q_1$} & \pgate{U_2}{0, 0} & \ctrl{1} & & \ctrl{1} & \ctrl{1} & \gate{X} & \ctrl{1} & \ctrl{1} & & \ctrl{1} & \gate{X} & \ctrl{1} & \\
+    \lstick{$q_2$} & \pgate{U_2}{0, 0} & \ctrl{2} & \gate{X} & \ctrl{1} & \ctrl{3} & \gate{X} & \ctrl{1} & \ctrl{3} & \gate{X} & \ctrl{2} & \gate{X} & \ctrl{1} & \\
+    \lstick{$q_3$} & & & & \targ{} & & & \targ{} & & & & & \targ{} & \\
+    \lstick{$q_4$} & & \targ{} & & & & & & & & \targ{} & & & \\
+    \lstick{$q_5$} & & & & & \targ{} & & & \targ{} & & & & & \\
+    \lstick{$c$} \setwiretype{c} & \qwbundle{3} & & & & & & & & & & & &
+\end{quantikz}
+}
+
+\vspace{0.1cm}
+\circuitline{1.00}{%
+\begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+    \lstick{$q_0$} & \ctrl{1} & & \ctrl{1} & & \ctrl{1} & & \ctrl{1} & \ctrl{1} & \gate{H} & \meter{} \wire[d][6]["0"{right,pos=0.93}]{c} & & & \\
+    \lstick{$q_1$} & \ctrl{1} & & \ctrl{1} & \gate{X} & \ctrl{1} & & \ctrl{1} & \ctrl{1} & \gate{H} & & \meter{} \wire[d][5]["1"{right,pos=0.92}]{c} & & \\
+    \lstick{$q_2$} & \ctrl{2} & \gate{X} & \ctrl{3} & \gate{X} & \ctrl{3} & \gate{X} & \ctrl{1} & \ctrl{2} & \gate{H} & & & \meter{} \wire[d][4]["2"{right,pos=0.90}]{c} & \\
+    \lstick{$q_3$} & & & & & & & \targ{} & & & & & & \\
+    \lstick{$q_4$} & \targ{} & & & & & & & \targ{} & & & & & \\
+    \lstick{$q_5$} & & & \targ{} & & \targ{} & & & & & & & & \\
+    \lstick{$c$} \setwiretype{c} & & & & & & & & & & & & &
+\end{quantikz}
+}

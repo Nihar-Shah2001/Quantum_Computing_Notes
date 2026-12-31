@@ -121,7 +121,7 @@ And here's again is the property that Shor's function has:
     \end{align*}
     Therefore, $f(a_1,a_2)=f(b_1,b_2)$ if and only if $f(a_1,a_2)-(b_1,b_2)$ is a multiple of $(r,1)$.
 \end{proof}
-\subsection{The Simon mod $m$ problem}
+\subsection{The Simon mod \texorpdfstring{$m$}{m} problem}
 We've established that Shor's function satisfies a variant of Simon's property where the domain of the function is changed from $\{0,1\}^n=(\mathbb{Z}_2)^n$ to $(\mathbb{Z}_{p-1})^2$.
 
 Now, what we're going to do is digress from DLP to investigate the generalization of Simon's problem, where the modulus is changed from $2$ to $m$. We'll first find an efficient quantum black-box algorithm for the Simon mod $m$ problem, where we are given a function
@@ -149,7 +149,7 @@ U_f(\ket{a_1}\ket{a_2}\ldots\ket{a_n}\ket{b})=\ket{a_1}\ket{a_2}\ldots\ket{a_n}\
 where the $\oplus$ operation denotes bit-wise XOR (recall our assumption that $T=\{0,1\}^k$).
 \end{definition}
 We use the following notation for $f$-queries.
-\begin{figure}[h]
+\begin{figure}[ht]
     \centering
     \begin{quantikz}
         \lstick{$\ket{a_1}$} & \gate[4]{U_f} & \rstick{$\ket{a_1}$}\\
@@ -172,7 +172,7 @@ How do we solve
  Notice all the one-qubit Hadamard gates in the simon's circuit. Come to think of it, the Hadamard gate has been a very prominent part of every quantum algorithm and communication protocol that we've seen so far. For Simon mod $m$, the registers are not binary. A unitary operation on an $m$-dimensional register is an $m \times m$ matrix. it turns out that the hadamard transform has a natural $m$-dimensional generalization, the Fourier transform $F_m$, which will be explained in the later chapters.
 
  The algorithm for the Simon mod $m$ problem will be based on a quatnum circuit similar to the one in figure~\ref{fig:simon_circ}, but with Fourier transforms in place of hadamard transforms.
- \begin{figure}[h]
+ \begin{figure}[ht]
      \centering
      \begin{quantikz}
          \lstick{$\ket{0}$} & \gate{QFT_m} & \gate[4]{U_f} & \gate{QFT_m^{\dagger}} & \meter{}\\
@@ -186,7 +186,7 @@ How do we solve
  (In the $m=2$ case, since $H^{\dagger}=H$, the distinction between $QFT_1$ and $QFT_1^{\dagger}$ didn't matter.) 
 
  What's the output of this circuit? We'll analyze this for the case, where $d=2$, which is the following circuit:
- \begin{figure}[h] 
+ \begin{figure}[ht] 
      \centering
 \begin{quantikz}[slice all]
     \lstick{$\ket{0}$} & \gate{QFT_m} & \gate[3]{U_f} & \gate{QFT_m^{\dagger}} & \meter{}\\

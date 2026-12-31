@@ -4,7 +4,10 @@
 
 \frontmatter
 
+% The title page has no page anchor: it would clash with the first roman page
+\hypersetup{pageanchor=false}
 \input{frontmatter/titlepage}
+\hypersetup{pageanchor=true}
 
 \input{frontmatter/acknowledgements}
 \input{frontmatter/preface}
@@ -29,7 +32,6 @@
 \include{chapters/14_order_finding}
 \include{chapters/15_shor_algorithm}
 \include{chapters/16_grover_search_algorithm}
-\input{drafts/part2_advanced}
 \appendix  % Start the appendices
 
 \include{appendices/A_linear_algebra_and_calculus}

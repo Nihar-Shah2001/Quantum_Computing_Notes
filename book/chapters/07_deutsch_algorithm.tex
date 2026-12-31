@@ -69,7 +69,10 @@ Therefore, even with reversible classical queries, one query is not sufficient. 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1\linewidth]{Images/Deutsch_classical.png}
+    \begin{quantikz}
+        \lstick{$0$} & \gate{f} \wire[d][1]{q} & \gate{\text{NOT}} & \gate{f} \wire[d][1]{q} & \rstick{$1$} \\
+        \lstick{$1$} & \targ{} & & \targ{} & \rstick{$f(0) \oplus f(1)$}
+    \end{quantikz}
     \caption{Classical Deutsch Circuit}
     \label{fig:classical_deutsch}
 \end{figure}
@@ -611,28 +614,52 @@ qc_4.draw("mpl")
         \centering
         \begin{subfigure}[b]{0.45\linewidth}
             \centering
-            \includegraphics[width=1\linewidth]{Images/deutsch_f1.png}
+            \scalebox{0.86}{%
+            \begin{quantikz}[row sep={0.85cm,between origins}]
+                \lstick{$q_0$} & \gate{H} & \slice[style=black]{} & \gate{I} \slice[style=black]{} & \gate{H} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & \\
+                \lstick{$q_1$} & \gate{X} & \gate{H} & \gate{I} & & & \\
+                \lstick{$c$} \setwiretype{c} & \qwbundle{1} & & & & &
+            \end{quantikz}
+            }
             \caption{$f = f_1$}
             \label{fig:deutsch_f1}
         \end{subfigure}
         \hfill
         \begin{subfigure}[b]{0.45\linewidth}
             \centering
-            \includegraphics[width=1\linewidth]{Images/deutsch_f2.png}
+            \scalebox{0.84}{%
+            \begin{quantikz}[row sep={0.85cm,between origins}]
+                \lstick{$q_0$} & \gate{H} & \slice[style=black]{} & \gate{I} \slice[style=black]{} & \gate{H} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & \\
+                \lstick{$q_1$} & \gate{X} & \gate{H} & \gate{X} & & & \\
+                \lstick{$c$} \setwiretype{c} & \qwbundle{1} & & & & &
+            \end{quantikz}
+            }
             \caption{$f = f_2$}
             \label{fig:deutsch_f2}
         \end{subfigure}
         \vspace{0.5cm}
         \begin{subfigure}[b]{0.45\linewidth}
             \centering
-            \includegraphics[width=1\linewidth]{Images/deutsch_f3.png}
+            \scalebox{0.88}{%
+            \begin{quantikz}[row sep={0.85cm,between origins}]
+                \lstick{$q_0$} & \gate{H} & \slice[style=black]{} & \ctrl{1} \slice[style=black]{} & \gate{H} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & \\
+                \lstick{$q_1$} & \gate{X} & \gate{H} & \targ{} & & & \\
+                \lstick{$c$} \setwiretype{c} & \qwbundle{1} & & & & &
+            \end{quantikz}
+            }
             \caption{$f = f_3$}
             \label{fig:deutsch_f3}
         \end{subfigure}
         \hfill
         \begin{subfigure}[b]{0.45\linewidth}
             \centering
-            \includegraphics[width=1\linewidth]{Images/deutsch_f4.png}
+            \scalebox{0.76}{%
+            \begin{quantikz}[row sep={0.85cm,between origins}]
+                \lstick{$q_0$} & \gate{H} & \slice[style=black]{} & \ctrl{1} & \slice[style=black]{} & \gate{H} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & \\
+                \lstick{$q_1$} & \gate{X} & \gate{H} & \targ{} & \gate{X} & & & \\
+                \lstick{$c$} \setwiretype{c} & \qwbundle{1} & & & & & &
+            \end{quantikz}
+            }
             \caption{$f = f_4$}
             \label{fig:deutsch_f4}
         \end{subfigure}
@@ -656,30 +683,48 @@ circuit_isa_4.draw(output="mpl")
 The circuits after optimization are as shown in figure~\ref{fig:opt_deutsch_circuit}.
    \begin{figure}[ht]
     \centering
-    \begin{subfigure}[b]{0.6\linewidth}
+    \begin{subfigure}[b]{0.48\linewidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/opt_deutsch_f1.png}
+        {\small Global phase: $\pi/4$}
+
+        \vspace{0.1cm}
+        \scalebox{0.58}{%
+        \begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+            \lstick{$q_0 \mapsto 6$} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} \slice[style=black]{} & \slice[style=black]{} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & \\
+            \lstick{$q_1 \mapsto 21$} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & & & & & & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{1} & & & & & & & &
+        \end{quantikz}
+        }
         \caption{$f = f_1$}
         \label{fig:opt_deutsch_f1}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[b]{0.6\linewidth}
+    \begin{subfigure}[b]{0.48\linewidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/opt_deutsch_f2.png}
+        {\small Global phase: $\pi/4$}
+
+        \vspace{0.1cm}
+        \scalebox{0.55}{%
+        \begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+            \lstick{$q_0 \mapsto 6$} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} \slice[style=black]{} & \slice[style=black]{} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{\pi/2} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & \\
+            \lstick{$q_1 \mapsto 21$} & \pgate{R_Z}{\pi/2} & \gate{\sqrt{X}} & \pgate{R_Z}{-\pi/2} & \gate{X} & & & & & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{1} & & & & & & & &
+        \end{quantikz}
+        }
         \caption{$f = f_2$}
         \label{fig:opt_deutsch_f2}
     \end{subfigure}
     \vspace{0.5cm}
-    \begin{subfigure}[b]{0.6\linewidth}
+    \begin{subfigure}[b]{0.48\linewidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/opt_deutsch_f3.png}
+        \input{circuits/opt-deutsch-f3}
         \caption{$f = f_3$}
         \label{fig:opt_deutsch_f3}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[b]{0.6\textwidth}
+    \begin{subfigure}[b]{0.48\textwidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/opt_deutsch_f4.png}
+        \input{circuits/opt-deutsch-f4}
         \caption{$f = f_4$}
         \label{fig:opt_deutsch_f4}
     \end{subfigure}    

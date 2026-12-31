@@ -69,7 +69,10 @@ The (real) Hadamard test is a quantum algorithm that computes the real part of t
 The circuit is as shown in the figure \ref{Hadamardtest}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.6\textwidth]{Images/hadamardtest.png}
+    \begin{quantikz}
+        \lstick{$\ket{0}$} & \gate{H} & \ctrl{1} & \gate{H} & \meter{} \\
+        \lstick{$\ket{\psi}$} & \qwbundle{} & \gate{U} & &
+    \end{quantikz}
     \caption{Hadamard Test}
     \label{Hadamardtest}
 \end{figure}
@@ -117,7 +120,10 @@ To obtain the imaginary part we can use the circuit as shown in the figure \ref{
 the (imaginary) Hadamard test.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.6\textwidth]{Images/hadamardtest1.png}
+    \begin{quantikz}
+        \lstick{$\ket{0}$} & \gate{H} & \gate{S^\dagger} & \ctrl{1} & \gate{H} & \meter{} \\
+        \lstick{$\ket{\psi}$} & \qwbundle{} & & \gate{U} & &
+    \end{quantikz}
     \caption{Hadamard Test}
     \label{Hadamardtest1}
 \end{figure}
@@ -143,7 +149,11 @@ It is an application of the Hadamard test called the swap test, which is used to
 $\braket{\phi|\psi}$. The quantum circuit for the swap test is as shown in the figure \ref{fig:swaptest}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.6\textwidth]{Images/swaptest.png}
+    \begin{quantikz}[row sep={0.9cm,between origins}]
+        \lstick{$\ket{0}$} & \gate{H} & \ctrl{1} & \gate{H} & \meter{} \\
+        \lstick{$\ket{\phi}$} & \qwbundle{} & \swap{1} & & \\
+        \lstick{$\ket{\psi}$} & \qwbundle{} & \targX{} & &
+    \end{quantikz}
     \caption{Swap Test}
     \label{fig:swaptest}
 \end{figure}
@@ -304,7 +314,10 @@ More specifically, if we can query $U^{2^{d-1}}$, then the circuit in figure
 \ref{fig:Kitaev} with $j=d-1$ gives
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.6\textwidth]{Images/phaseest5.png}
+    \begin{quantikz}
+        \lstick{$\ket{0}$} & \gate{H} & \ctrl{1} & \gate{H} & \meter{} \\
+        \lstick{$\ket{\psi}$} & \qwbundle{} & \gate{U^{2^j}} & &
+    \end{quantikz}
     \caption{Kitaev's Method}
     \label{fig:Kitaev}
 \end{figure}
@@ -458,7 +471,19 @@ $\Lambda_m(U)$ of dimensions $2^{m+n} \times 2^{m+n}$ acting on $\ket{k}\ket{\ph
 In other words, the first m qubits specify the number of times that U is to be applied to the remaining n qubits. This can be seen in the following circuit figure \ref{fig:phaseestimation1}:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.6\textwidth]{Images/phaseest1.png}
+    \begin{quantikz}[row sep={0.3cm,between origins}]
+        \lstick[5]{$\ket{k}$} & \gate[5,style={rounded corners=2pt,inner xsep=0pt}][0.12cm]{} & & \rstick[5]{$\ket{k}$} \\
+        & & & \\
+        & & & \\
+        & & & \\
+        & \wire[d][2]{q} & & \\
+        \setwiretype{n} & & & \\
+        \lstick[5]{$\ket{\phi}$} & \gate[5][1cm]{U} & & \rstick[5]{$U^k\ket{\phi}$} \\
+        & & & \\
+        & & & \\
+        & & & \\
+        & & &
+    \end{quantikz}
     \caption{Controlled Unitary circuit}
     \label{fig:phaseestimation1}
 \end{figure}
@@ -519,7 +544,13 @@ u=\prod_{i=0}^{m-1} (\ket{0}\bra{0} \otimes I_n + \ket{1}\bra{1}\otimes U^{2^i})
 is the implementation of controlled $U$ operation. Now consider the circuit shown in figure \ref{fig:ControlU}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/controlunitary.png}
+    \begin{quantikz}
+        \lstick{$\ket{j_{d-1}}$} & & & & \ \ldots\ & \ctrl{4} & \\
+        \lstick{\vdots} \setwiretype{n} & & & & & & \\
+        \lstick{$\ket{j_1}$} & & & \ctrl{2} & \ \ldots\ & & \\
+        \lstick{$\ket{j_0}$} & & \ctrl{1} & & \ \ldots\ & & \\
+        \lstick{$\ket{\psi}$} & \qwbundle{} & \gate{U} & \gate{U^2} & \ \ldots\ & \gate{U^{2^{d-1}}} & \rstick{$\mathcal{U}\ket{\psi}$}
+    \end{quantikz}
     \caption{Implementation of Controlled Unitary operation}
     \label{fig:ControlU}
 \end{figure}
@@ -549,7 +580,19 @@ This is advantageous when $U^j$ can be implemented at a cost-independent of $j$.
 Consider the following circuit diagram \ref{fig:phaseestimation2}:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.6\textwidth]{Images/phaseest2.png}
+    \begin{quantikz}[row sep={0.3cm,between origins}]
+        \lstick[5]{$\ket{0^m}$} & \gate[5]{H^{\otimes m}} & \gate[5,style={rounded corners=2pt,inner xsep=0pt}][0.12cm]{} & \gate[5,style={dashed}][1cm]{?} & & \\
+        & & & & & \\
+        & & & & & \\
+        & & & & & \\
+        & & \wire[d][2]{q} & & & \\
+        \setwiretype{n} & & & & & \\
+        \lstick[5]{$\ket{\psi}$} & & \gate[5][1cm]{U} & & & \\
+        & & & & & \\
+        & & & & & \\
+        & & & & & \\
+        & & & & &
+    \end{quantikz}
     \caption{circuit}
     \label{fig:phaseestimation2}
 \end{figure}
@@ -658,7 +701,19 @@ QFT_{2^m}^{\dagger}\ket{\phi_j}=\ket{j}
 The circuit for this is as shown in the figure \ref{fig:phaseestimation3}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.6\textwidth]{Images/phaseest3.png}
+    \begin{quantikz}[row sep={0.3cm,between origins}]
+        \lstick[5]{$\ket{0^m}$} & \gate[5]{H^{\otimes m}} & \gate[5,style={rounded corners=2pt,inner xsep=0pt}][0.12cm]{} & \gate[5]{\mathrm{QFT}^{\dagger}_{2^m}} & & \rstick[5]{$\ket{j}$} \\
+        & & & & & \\
+        & & & & & \\
+        & & & & & \\
+        & & \wire[d][2]{q} & & & \\
+        \setwiretype{n} & & & & & \\
+        \lstick[5]{$\ket{\psi}$} & & \gate[5][1cm]{U} & & & \rstick[5]{$\ket{\psi}$} \\
+        & & & & & \\
+        & & & & & \\
+        & & & & & \\
+        & & & & &
+    \end{quantikz}
     \caption{QPE circuit}
     \label{fig:phaseestimation3}
 \end{figure}

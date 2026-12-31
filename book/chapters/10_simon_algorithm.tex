@@ -681,7 +681,7 @@ oracle.draw('mpl')
 \end{lstlisting}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/simon_oracleex2.png}
+    \input{circuits/simon-oracleex2}
     \caption{Simons algorithm oracle}
     \label{fig:simon_oralce}
 \end{figure}
@@ -696,7 +696,16 @@ The circuit implementing the function, is shown in Figure~\ref{fig:simon}.
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=\linewidth]{Images/simon.png}
+    \begin{quantikz}
+        \lstick{$\ket{0}_1$} & \gate{H} & \gate[8][1.4cm]{U_f} & \gate{H} & \meter{} & \setwiretype{c} \\
+        \lstick{$\ket{0}_2$} & \gate{H} & & \gate{H} & \meter{} & \setwiretype{c} \\
+        \setwiretype{n} \lstick{\vdots} & \vdots & & \vdots & \vdots & \\
+        \lstick{$\ket{0}_n$} & \gate{H} & & \gate{H} & \meter{} & \setwiretype{c} \\
+        \lstick{$\ket{0}_1$} & & & & \meter{} & \setwiretype{c} \\
+        \lstick{$\ket{0}_2$} & & & & \meter{} & \setwiretype{c} \\
+        \setwiretype{n} \lstick{\vdots} & & & & \vdots & \\
+        \lstick{$\ket{0}_n$} & & & & \meter{} & \setwiretype{c}
+    \end{quantikz}
     \caption{Simons Algorithm circuit}
     \label{fig:simon_circ}
 \end{figure}
@@ -715,7 +724,7 @@ circuit_isa_qc.draw(output="mpl",idle_wires=False,style="iqp")
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=\linewidth]{Images/simon_opt.png}
+    \input{circuits/simon-opt}
     \caption{Simon algorithm transpiled circuit}
     \label{fig:simon_opt}
 \end{figure}

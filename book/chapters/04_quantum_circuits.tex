@@ -37,12 +37,16 @@ It is easiest to describe the model more specifically by using examples.
     The following diagram represents a Hadamard transform applied to a single qubit:
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.25\linewidth]{Images/hadamard.png}
+        \begin{quantikz}
+            \lstick{$q$} & \gate{H} &
+        \end{quantikz}
     \end{figure}
     If the input is $\ket{\psi}$, the output is $H\ket{\psi}$. Sometimes when we want to explain what happens for a particular input, we label the inputs and outputs with superpositions, such as:
     \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.65\linewidth]{Images/circ_exe.png}
+    \begin{quantikz}
+        \lstick{$\frac{1}{\sqrt{2}}\ket{0}-\frac{1}{\sqrt{2}}\ket{1}$} & \gate{H} & \rstick{$\ket{1}$}
+    \end{quantikz}
 \end{figure}
 \end{example}
 
@@ -50,7 +54,9 @@ It is easiest to describe the model more specifically by using examples.
     Measurements are indicated by circuits (or ovals) with the letter $M$ inside. For example:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.65\linewidth]{Images/circ_exe4.png}
+    \begin{quantikz}
+        \lstick{$\ket{0}$} & \gate{H} & \gate[style={circle}]{\mathcal{M}} & \setwiretype{c}
+    \end{quantikz}
 \end{figure}
     The result of measurement is a classical value, and sometimes (as in the above diagram) we draw double lines to indicate classical bits. In this case the outcome is fairly uniformly distributed bit.
 \end{example}
@@ -58,14 +64,21 @@ It is easiest to describe the model more specifically by using examples.
     Multiple-qubit gates are generally represented by rectangles, or have their own special representation. For instance controlled-not operation as shown in figure \ref{fig:cnotgate}:
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.65\linewidth]{Images/circ-exe5_1.png}
+        \begin{quantikz}
+            \lstick{$\ket{a}$} & \ctrl{1} & \rstick{$\ket{a}$} \\
+            \lstick{$\ket{b}$} & \targ{} & \rstick{$\ket{a \oplus b}$}
+        \end{quantikz}
         \caption{CNOT Gate}
         \label{fig:cnotgate}
     \end{figure}
     Here the action is indicated for classical inputs (meaning $a,b \in \{0,1\}$). Along similar lines, here is a controlled-controlled-not operations, better known as Toffoli gate as in figure \ref{fig:toffoligate}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.65\linewidth]{Images/circ_exe5_b.png}
+    \begin{quantikz}
+        \lstick{$\ket{a}$} & \ctrl{1} & \rstick{$\ket{a}$} \\
+        \lstick{$\ket{b}$} & \ctrl{1} & \rstick{$\ket{b}$} \\
+        \lstick{$\ket{c}$} & \targ{} & \rstick{$\ket{c \oplus (a \wedge b)}$}
+    \end{quantikz}
     \caption{Toffoli Gate}
     \label{fig:toffoligate}
 \end{figure}
@@ -76,12 +89,18 @@ It is easiest to describe the model more specifically by using examples.
     Usually we have multiple operations, such as in this circuit:
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.65\linewidth]{Images/circ-exe6_1.png}
+        \begin{quantikz}
+            & \gate{H} & \ctrl{1} & \gate{H} & \\
+            & \gate{H} & \targ{} & \gate{H} &
+        \end{quantikz}
     \end{figure}
     It is not immediately obvious what this circuit does, so let us consider the superposition that would be obtained at various times for a selection of inputs:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.65\linewidth]{Images/circ-exe6_2.png}
+    \begin{quantikz}[slice label style={yshift=-2.4cm,anchor=north}]
+        \slice[style=black]{$\ket{\psi_1}$} & \gate{H}\slice[style=black]{$\ket{\psi_2}$} & \ctrl{1}\slice[style=black]{$\ket{\psi_3}$} & \gate{H}\slice[style=black]{$\ket{\psi_4}$} & \\
+        & \gate{H} & \targ{} & \gate{H} &
+    \end{quantikz}
 \end{figure}
     Suppose first that $\ket{\psi_1}=\ket{00}$. Then
     \begin{align*}
@@ -115,7 +134,11 @@ It is easiest to describe the model more specifically by using examples.
     Consider the quantum circuit as shown in figure \ref{fig:qcircuit1}.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.8\textwidth]{Images/qcircuit1.png}
+        \begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+            \lstick{$q_0$} & \gate{H} \slice[style=black]{} & \pgate{R_X}{\pi} \slice[style=black]{} & \gate{X} \slice[style=black]{} & \\
+            \lstick{$q_1$} & \gate{H} & \ctrl{1} & \gate{I} & \\
+            \lstick{$q_2$} & \gate{I} & \targ{} & \gate{Z} &
+        \end{quantikz}
         \caption{Quantum Circuit}
         \label{fig:qcircuit1}
     \end{figure}
@@ -130,7 +153,11 @@ It is easiest to describe the model more specifically by using examples.
         \item Note that excpet for the rotation gate all the other gates are their own inverses. Thus, the reverse circuit is as shown in figure \ref{fig:qcircuit1-rev}.
         \begin{figure}[ht]
             \centering
-            \includegraphics[width=0.8\textwidth]{Images/qcircuit1-rev.png}
+            \begin{quantikz}[row sep={1.05cm,between origins}, column sep=0.25cm]
+                \lstick{$q_0$} & \gate{X} \slice[style=black]{} & \pgate{R_X}{-\pi} \slice[style=black]{} & \gate{H} \slice[style=black]{} & \\
+                \lstick{$q_1$} & \gate{I} & \ctrl{1} & \gate{H} & \\
+                \lstick{$q_2$} & \gate{Z} & \targ{} & \gate{I} &
+            \end{quantikz}
             \caption{Reverse Quantum Circuit}
             \label{fig:qcircuit1-rev}
         \end{figure}
@@ -525,7 +552,11 @@ simulated using quantum circuits.)
 For quantum circuits to simulate classical circuits, the Pauli X gate (that maps $\ket{0}$ to $\ket{1}$ and $\ket{1}$ to $\ket{0}$ can be viewed as a NOT gate, but what quantum gate corresponds to the AND gate? None of the operations that we have considered so far has any resemblance to the AND gate. The Toffoli gate makes such a connection. The 3-qubit Toffoli gate will be useful for simulating AND gates. It's denoted this way, like a CNOT gate, but with an additional control qubit as shown in figure \ref{fig:toffoli_and}.
 \begin{figure}
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/Toffoligate.png}
+    \begin{quantikz}
+        \lstick{$\ket{a}$} & \ctrl{1} & \rstick{$\ket{a}$} \\
+        \lstick{$\ket{b}$} & \ctrl{1} & \rstick{$\ket{b}$} \\
+        \lstick{$\ket{c}$} & \targ{} & \rstick{$\ket{c \oplus (a \wedge b)}$}
+    \end{quantikz}
     \caption{Toffoli gate acting on computational basis states $(a,b,c \in \{0,1\})$}
     \label{fig:toffoli_and}
 \end{figure}
@@ -550,7 +581,16 @@ Recall that in classical computation NAND gate is a universal gate set (or $\{NO
     We use Toffoli gates to simulate AND gates as illustrated in figure \ref{fig:toffoli_classical}.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.5\linewidth]{Images/toffoli_classical.png}
+        \begin{quantikz}[execute at end picture={
+                \draw[decorate,decoration={brace,mirror,amplitude=5pt}] ([xshift=-1cm,yshift=0.15cm]\tikzcdmatrixname-1-1.west) -- node[left=6pt] {input} ([xshift=-1cm,yshift=-0.15cm]\tikzcdmatrixname-2-1.west);
+                \node[anchor=east] at ([xshift=-1cm-6pt]\tikzcdmatrixname-3-1.west) {ancilla};
+                \draw[decorate,decoration={brace,amplitude=5pt}] ([xshift=1.7cm,yshift=0.15cm]\tikzcdmatrixname-1-3.east) -- node[right=6pt] {discard} ([xshift=1.7cm,yshift=-0.15cm]\tikzcdmatrixname-2-3.east);
+                \node[anchor=west] at ([xshift=1.7cm+6pt]\tikzcdmatrixname-3-3.east) {output};
+            }]
+            \lstick{$\ket{a}$} & \ctrl{1} & \rstick{$\ket{a}$} \\
+            \lstick{$\ket{b}$} & \ctrl{1} & \rstick{$\ket{b}$} \\
+            \lstick{$\ket{0}$} & \targ{} & \rstick{$\ket{a \wedge b}$}
+        \end{quantikz}
         \caption{Using a Toffoli gate to simulate classical AND gate}
         \label{fig:toffoli_classical}
     \end{figure}
@@ -560,14 +600,27 @@ Recall that in classical computation NAND gate is a universal gate set (or $\{NO
     Finally, we can explicitly simulate a fan-out gate by adding an ancilla in state $\ket{0}$ and apply a CNOT gate, as shown in figure \ref{fig:CNOT_fanout}.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.3\linewidth]{Images/CNOT_fanout.png}
+        \begin{quantikz}
+            \lstick{$\ket{a}$} & \ctrl{1} & \rstick{$\ket{a}$} \\
+            \lstick{$\ket{0}$} & \targ{} & \rstick{$\ket{a}$}
+        \end{quantikz}
         \caption{Using a CNOT gate to simulate a classical fan-out gate}
         \label{fig:CNOT_fanout}
     \end{figure}
     Note that we defined quantum circuits to be in terms of 1-qubit and 2-qubit gates, but our simulation of classical circuits used 3-qubit gates: the Toffoli gate. We can remedy this by simulating each Toffoli gate by a series of 2-qubit gates. Let's  show how to do this. To start, we will make use of a $2\times 2$ unitary matrix with the property that if you square it you get Pauli X. Since X is essentially the NOT gate, this matrix is sometimes referred to as ``square root of NOT". Note that, in classical information, there is no square root of NOT, so the quantum square root of NOT can be regarded as a curiosity. Let's refer to this matrix as V. Henceforth, assumed that we have such a matrix V in hand. From this, we can define a controlled-V gate. Also, we can define a controlled-$V^{\dagger}$ gate. Now, consider the following circuit in figure \ref{fig:toffoli_2-qubit}, consisting of 2-qubit gates.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.75\linewidth]{Images/squarerootx.png}
+        \begin{quantikz}
+            & & \ctrl{1} & & \ctrl{1} & \ctrl{2} & \\
+            & \ctrl{1} & \targ{} & \ctrl{1} & \targ{} & & \\
+            & \gate{V} & & \gate{V^*} & & \gate{V} &
+        \end{quantikz}
+        $\equiv$
+        \begin{quantikz}
+            & \ctrl{1} & \\
+            & \ctrl{1} & \\
+            & \targ{} &
+        \end{quantikz}
         \caption{Simulating a Toffoli gate in terms of 2-qubit gates}
         \label{fig:toffoli_2-qubit}
     \end{figure}
@@ -581,7 +634,10 @@ Thinking about this way, we can gain some intuition about wy the circuit works. 
 Some classical algorithms make use of random number generators and we have not captured this in our definition of classical circuits. Say we allow our classical algorithms to access random bits, that are zero with probability $\frac{1}{2}$ and one with probability $\frac{1}{2}$. Can we simulate such random bits with quantum circuits? This is actually quite easy, since constructing a $\ket{+}$ state and measuring it yields a random bit. But this entails an intermediate measurement. Our quantum circuits will not look like ones we defined earlier, where all the measurements are at the end. Can we simulate random bits without the intermediate measurements? the answer is yes, by the following construction
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/randbit_sim.png}
+    \begin{quantikz}
+        \lstick{$\ket{0}$} & & \targ{} & \rstick{isolate this qubit} \\
+        \lstick{$\ket{0}$} & \gate{H} & \ctrl{-1} & \rstick{use in place of a ``coin flip''}
+    \end{quantikz}
     \caption{Simulating random bits without using measurements}
     \label{fig:randbit_sim}
 \end{figure}
@@ -652,7 +708,27 @@ Of course, if a billiard ball computer were ever built it would be highly unstab
 The billiard ball computer provides an elegant means for implementing a reversible universal logic gate known as the Fredkin gate. Indeed, the properties of the Fredkin gate provide an informative overview of the general principles of reversible logic gates and circuits. The Fredkin gate has three input bits and three output bits, which we refer to as $a,b,c$ and $a',b',c'$, respectively. The bit $c$ is a control bit, whose value is not changed but he action of the Fredkin gate, that is, $c'=c$. The reason $c$ is called the control bit is because it controls what happens to the other two bits, $a$ and $b$. If $c$ is set to $0$ then $a$ and $b$ are left alone, $a'=a$ and $b'=b$. If $c$ is set to 1, $a$ and $b$ are swapped, $a'=b$, $b'=a$. The explicit truth table for the Fredkin gate is shown in table \ref{fig:fredcircimple}. It is easy to see that the Fredkin gate is reversible, because given the output $a',b',c'$, we can determine the inputs $a,b,c$. In fact, to recover the original inputs $a,b$ and $c$ we need only apply another Fredkin gate to $a',b',c'$:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{Images/fredkingateandcircimpl.png}
+    \begin{tabular}{ccc|ccc}
+        \hline
+        \multicolumn{3}{c|}{Inputs} & \multicolumn{3}{c}{Outputs} \\
+        $a$ & $b$ & $c$ & $a'$ & $b'$ & $c'$ \\
+        \hline
+        0 & 0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 0 & 1 \\
+        0 & 1 & 0 & 0 & 1 & 0 \\
+        0 & 1 & 1 & 1 & 0 & 1 \\
+        1 & 0 & 0 & 1 & 0 & 0 \\
+        1 & 0 & 1 & 0 & 1 & 1 \\
+        1 & 1 & 0 & 1 & 1 & 0 \\
+        1 & 1 & 1 & 1 & 1 & 1 \\
+        \hline
+    \end{tabular}
+    \qquad
+    \begin{quantikz}[execute at end picture={\draw[thick] (\tikzcdmatrixname-3-1.east) -- (\tikzcdmatrixname-3-3.west);}]
+        \lstick{$a$} & \gate[3][1.2cm]{} & \rstick{$a'$} \\
+        \lstick{$b$} &  & \rstick{$b'$} \\
+        \lstick{$c$} &  & \rstick{$c'$}
+    \end{quantikz}
     \caption{Fredkin gate truth table and circuit representation. The bits $a$ and $b$ are swapped if the control bit $c$ is set, and otherwise are left alone}
     \label{fig:fredcircimple}
 \end{figure}
@@ -672,7 +748,23 @@ The Fredkin gate is not only reversible and conservative, it's a universal logic
 As illustrated in figure \ref{fig:fredimpdiff}, the Fredkin gate can be configured to simulate AND, NOT, CROSSOVER and FANOUT functions, and thus can be cascaded to simulate any classical circuit whatsoever.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/fredimplediff.png}
+    \begin{quantikz}[execute at end picture={\draw[thick] (\tikzcdmatrixname-3-1.east) -- (\tikzcdmatrixname-3-3.west);}]
+        \lstick{$0$} & \gate[3][1.2cm]{} & \rstick{$xy$} \\
+        \lstick{$y$} &  & \rstick{$\bar{x}y$} \\
+        \lstick{$x$} &  & \rstick{$x$}
+    \end{quantikz}
+    \quad
+    \begin{quantikz}[execute at end picture={\draw[thick] (\tikzcdmatrixname-3-1.east) -- (\tikzcdmatrixname-3-3.west);}]
+        \lstick{$1$} & \gate[3][1.2cm]{} & \rstick{$\bar{x}$} \\
+        \lstick{$0$} &  & \rstick{$x$} \\
+        \lstick{$x$} &  & \rstick{$x$}
+    \end{quantikz}
+    \quad
+    \begin{quantikz}[execute at end picture={\draw[thick] (\tikzcdmatrixname-3-1.east) -- (\tikzcdmatrixname-3-3.west);}]
+        \lstick{$x$} & \gate[3][1.2cm]{} & \rstick{$y$} \\
+        \lstick{$y$} &  & \rstick{$x$} \\
+        \lstick{$1$} &  & \rstick{$1$}
+    \end{quantikz}
     \caption{Fredkin gate configured to perform the elementary gates AND (left), NOT(middle), and a primitive routing function, the CROSSOVER (right). The middle gate also serves to perform the FANOUT operation, since it produces two copies of $x$ at the output. Note that each of these configuration requires the use of extra `ancilla' bits prepared in standard states - for example, the input $0$ input on the first line of the AND gate - and in general the output contains `garbage' not needed for the remainder of the computation.}
     \label{fig:fredimpdiff}
 \end{figure}
@@ -713,21 +805,49 @@ This does not necessarily mean that we can efficiently implement the map $\ket{x
 The Fredkin gate and its implementation using the billiard ball computer offers a beautiful paradigm for reversible computation. There is another reversible logic gate, the Toffoli gate, which is also universal for classical computation. While the Toffoli gate does not have qubit the same elegant physical simplicity as the billiard ball implementation of the Fredkin gate, it will be more useful in the study of quantum computation. For convenience, we review its properties here.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/toffolitru.png}
+    \begin{tabular}{ccc|ccc}
+        \hline
+        \multicolumn{3}{c|}{Inputs} & \multicolumn{3}{c}{Outputs} \\
+        $a$ & $b$ & $c$ & $a'$ & $b'$ & $c'$ \\
+        \hline
+        0 & 0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 0 & 1 \\
+        0 & 1 & 0 & 0 & 1 & 0 \\
+        0 & 1 & 1 & 0 & 1 & 1 \\
+        1 & 0 & 0 & 1 & 0 & 0 \\
+        1 & 0 & 1 & 1 & 0 & 1 \\
+        1 & 1 & 0 & 1 & 1 & 1 \\
+        1 & 1 & 1 & 1 & 1 & 0 \\
+        \hline
+    \end{tabular}
+    \qquad
+    \begin{quantikz}
+        \lstick{$a$} & \ctrl{1} & \rstick{$a$} \\
+        \lstick{$b$} & \ctrl{1} & \rstick{$b$} \\
+        \lstick{$c$} & \targ{} & \rstick{$c \oplus ab$}
+    \end{quantikz}
     \caption{Truth table and circuit representation for the Toffoli Gate}
     \label{fig:toffolitruth}
 \end{figure}
 The Toffoli gate has three input bits, $a,b$ and $c$. $a$ and $b$ are known as the first and second control bits, where $c$ is the target bit. The gate leaves both control bits unchanged, flips the target bit if both control bits are set, and otherwise leaves the target bit alone. The truth table and the circuit representation for the Toffoli gate are as shown in the figure \ref{fig:toffolitruth}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/NANDToffoli.png}
+    \begin{quantikz}
+        \lstick{$a$} & \ctrl{1} & \rstick{$a$} \\
+        \lstick{$b$} & \ctrl{1} & \rstick{$b$} \\
+        \lstick{$1$} & \targ{} & \rstick{$1 \oplus ab = \neg(ab)$}
+    \end{quantikz}
     \caption{Implementing NAND gate using a Toffoli gate. The top two qubits represnt the input to the NAND, while the third bit is prepared in the state 1, sometimes known as the ancilla state. The output from the NAND is in the third bit.}
     \label{fig:NANDToff}
 \end{figure}
 How can the Toffoli gate be used to do universal computation? Suppose we wish to NAND the bits $a$ and $b$. To do this using the Toffoli gate, we input $a$ and $b$ as control bits, and send in an ancilla bit set to $1$ as the target bit, as shown in figure \ref{fig:NANDToff}. The NAND of $a$ and $b$ is output as the target bit. As expected from our study of the Fredkin gate, the Toffoli gate simulation of a NAND requires the use of a special ancilla input, and some of the outputs from the simulation are garbage bits.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.25\linewidth]{Images/FANOUT.png}
+    \begin{quantikz}
+        \lstick{$1$} & \ctrl{1} & \rstick{$1$} \\
+        \lstick{$a$} & \ctrl{1} & \rstick{$a$} \\
+        \lstick{$0$} & \targ{} & \rstick{$a$}
+    \end{quantikz}
     \caption{FANOUT with the Toffoli gate, with the second bit being the input to the FANOUT, and the other two bits standard ancilla bits. he output from the FANOUT appears on the second and the third bits.}
     \label{fig:FANOUTToff}
 \end{figure}
@@ -769,21 +889,55 @@ T\ket{a}\ket{b}\ket{c}=\ket{a}\ket{b}\ket{c \oplus (a \land b)}
 for $a,b,c\in\{0,1\}$. A Toffoli gate can be decomposed into one-an two-qubit quantum gates as follows:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/toffolidecompose.png}
+    \begin{quantikz}
+        & & & \ctrl{1} & & \ctrl{1} & \ctrl{2} & & \\
+        & & \ctrl{1} & \targ{} & \ctrl{1} & \targ{} & & & \\
+        & \gate{H} & \phase[label style={label position=below,anchor=north,yshift=-0.1cm}]{i} & & \phase[label style={label position=below,anchor=north,yshift=-0.1cm}]{-i} & & \phase[label style={label position=below,anchor=north,yshift=-0.1cm}]{i} & \gate{H} &
+    \end{quantikz}
 \end{figure}
 A careful check of the 8 standard basis states show that the circuit implements a Toffoli gate as claimed.
 
 Now let us return to the question of whether an arbitrary efficient classical algorithm can be converted to an efficient quantum algorithm. Suppose that we have some classical Boolean circuit. For sake of example, suppose it performs modular additions as suggested in the following diagram.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/modularadditionclassical.png}
+    \begin{quantikz}[row sep={0.45cm,between origins}]
+        \lstick[4]{\shortstack{$N$\\($n$ bits)}} & & \gate[12]{\shortstack{Classical\\Modular Addition\\circuit}} & \setwiretype{n} &  \\
+         & & & \setwiretype{n} &  \\
+        \setwiretype{n} & \vdots & & & \\
+         & & & \setwiretype{n} &  \\
+        \lstick[4]{\shortstack{$x$\\($n$ bits)}} & & & & \rstick[4]{\shortstack{$x+y \pmod N$\\($n$ bits)}} \\
+         & & & &  \\
+        \setwiretype{n} & \vdots & & \vdots & \\
+         & & & &  \\
+        \lstick[4]{\shortstack{$y$\\($n$ bits)}} & & & \setwiretype{n} &  \\
+         & & & \setwiretype{n} &  \\
+        \setwiretype{n} & \vdots & & & \\
+         & & & \setwiretype{n} & 
+    \end{quantikz}
 \end{figure}
 Obviously, such a circuit is non-unitary-the number of input and output qubits do not even agree. If we are to somehow transform this circuit into a valid quantum circuit, it will have to correspond to a unitary transformation.
 
 Based on our previous discussions concerning black-box transformations, we might hope to implement this operation unitarily as follows:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/quantummodularaddition.png}
+    \begin{quantikz}[row sep={0.45cm,between origins}]
+        \lstick[4]{\shortstack{$N$\\($n$ bits)}} & & \gate[16]{\shortstack{Quantum\\Modular Addition\\circuit}} & & \rstick[4]{\shortstack{$N$\\($n$ bits)}} \\
+         & & & &  \\
+        \setwiretype{n} & \vdots & & \vdots & \\
+         & & & &  \\
+        \lstick[4]{\shortstack{$x$\\($n$ bits)}} & & & & \rstick[4]{\shortstack{$x$\\($n$ bits)}} \\
+         & & & &  \\
+        \setwiretype{n} & \vdots & & \vdots & \\
+         & & & &  \\
+        \lstick[4]{\shortstack{$y$\\($n$ bits)}} & & & & \rstick[4]{\shortstack{$y$\\($n$ bits)}} \\
+         & & & &  \\
+        \setwiretype{n} & \vdots & & \vdots & \\
+         & & & &  \\
+        \lstick[4]{\shortstack{$w$\\($n$ bits)}} & & & & \rstick[4]{\shortstack{$w \oplus (x+y \pmod N)$\\($n$ bits)}} \\
+         & & & &  \\
+        \setwiretype{n} & \vdots & & \vdots & \\
+         & & & & 
+    \end{quantikz}
 \end{figure}
 This is a special type of unitary transformation, because it always maps classical states to classical states, therefore giving rise to a permutation matrix. We will show how to implement such transformations using only gates that map classical states to classical states, so none of what we are discussing right now needs to be thought of as inherently quantum. Usually when we are talking about quantum gates and circuits that always map classical states to classical states, we refer to them as reversible gates or circuits. In other words, a reversible gate is a special type of quantum gate that maps classical states to classical states, or equivalently gives rise to a permutation matrix.
 
@@ -792,7 +946,11 @@ Now let us see how we can transform the original classical circuit into such a c
 \textbf{AND gate}. We can simulate AND gate using a toffoli gate as follows:\\
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/simulateand.png}
+    \begin{quantikz}
+        \lstick{$a$} & \gategroup[3,steps=5,style={dashed,inner sep=8pt}]{} & & \gate[3]{T} & \rstick{$a$} & \setwiretype{n} & \\
+        \lstick{$b$} & & & & \rstick{$b$} & \setwiretype{n} & \\
+        \setwiretype{n} & & \lstick{$0$} & \setwiretype{q} & & & \rstick{$a \wedge b$}
+    \end{quantikz}
 \end{figure}
 \textbf{NOT gate} This is already unitary, so nothing needs to be done.
 
@@ -801,7 +959,11 @@ Now let us see how we can transform the original classical circuit into such a c
 \textbf{FANOUT} We often do not even think of this as an operation, but we could have fanout in a classical Boolean circuit, and this needs to be explicitly implemented in a quantum circuit. Note that this does not mean replicating the quantum state of a qubit - it means replicating the classical state. here is how this operation can be simulated using a Toffoli gate:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/fanoutimg.png}
+    \begin{quantikz}
+        \lstick{$a$} & \gategroup[3,steps=6,style={dashed,inner sep=8pt}]{} & & & \gate[3]{T} & & & \rstick{$a$} \\
+        \setwiretype{n} & & \lstick{$0$} & \targ{}\setwiretype{q} & & \rstick{$1$} & \setwiretype{n} & \\
+        \setwiretype{n} & & \lstick{$0$} & \setwiretype{q} & & & & \rstick{$a$}
+    \end{quantikz}
 \end{figure}
 
 Of course it would have been just as easy to input a 1 into the second input of the Toffoli fate rather than performing a NOT operation on a 0. I've only written it like this because it will be convenient later to have all of the auxiliary inputs start in the 0 state.
@@ -809,12 +971,36 @@ Of course it would have been just as easy to input a 1 into the second input of 
 Now, we can simply go through the original circuit and replace each of the AND, OR, NOT, and FANOUT operations with reversible gates as just described,. if we started with a general circuit $C$ computing a function $f:\{0,1\}^n\rightarrow\{0,1\}^m$ as follows:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/simulateclassical.png}
+    \begin{quantikz}[row sep={0.3cm,between origins}]
+        \lstick[9]{$x \in \{0,1\}^n$} & \gate[9]{\shortstack{$C$\\$k$ operations\\(AND, OR, NOT\\and FANOUT)}} & \setwiretype{n} & \\
+        & & \setwiretype{n} & \\
+        & & \setwiretype{n} & \\
+        & & & \rstick[3]{$f(x) \in \{0,1\}^m$} \\
+        & & & \\
+        & & & \\
+        & & \setwiretype{n} & \\
+        & & \setwiretype{n} & \\
+        & & \setwiretype{n} &
+    \end{quantikz}
 \end{figure}
 Then we would end up with a reversible circuit $R$ as follows.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/reversiblecomputecirc.png}
+    \begin{quantikz}[row sep={0.3cm,between origins}]
+        \lstick[5]{$x \in \{0,1\}^n$} & \gate[13]{\shortstack{$R$\\$O(k)$ operations\\(NOT and Toffoli)}} & \setwiretype{q} & \rstick[3]{$f(x) \in \{0,1\}^m$} \\
+        & & \setwiretype{q} & \\
+        & & \setwiretype{q} & \\
+        & & \setwiretype{n} & \\
+        & & \setwiretype{q} & \rstick[9]{\shortstack{$n+l-m$\\\emph{garbage} bits}} \\
+        \setwiretype{n} & & \setwiretype{q} & \\
+        \setwiretype{n} & & \setwiretype{q} & \\
+        \lstick[6]{\shortstack{$0^l$\\\emph{ancilla} bits\\($l=O(k)$)}} & & \setwiretype{q} & \\
+        & & \setwiretype{q} & \\
+        & & \setwiretype{q} & \\
+        & & \setwiretype{q} & \\
+        & & \setwiretype{q} & \\
+        & & \setwiretype{q} &
+    \end{quantikz}
 \end{figure}
 
 The auxiliary bits needed for the AND and FANOUT simulations in this circuit are sometime called ancilla bits. The bits labeled garbage are the extra bits that resulted from the simulations (that were left inside the dashed boxes in the above pictures).
@@ -831,7 +1017,21 @@ S_C\ket{x}\ket{y}\ket{0^l}=\ket{x}\ket{y \oplus f(x)}\ket{0^l}
 \]
 \begin{figure}
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/quantumreversiblecirc.png}
+    \begin{quantikz}[row sep={0.4cm,between origins}]
+        \lstick[5]{$x$} & \gate[10][1.4cm]{R} & \ctrl{10} & & & \gate[10][1.4cm]{R^{-1}} & \rstick[5]{$x$} \\
+        & & & \ctrl{10} & & & \\
+        & & & & \ctrl{10} & & \\
+        & & & & & & \\
+        & & & & & & \\
+        \lstick[5]{$0^l$} & & & & & & \rstick[5]{$0^l$} \\
+        & & & & & & \\
+        & & & & & & \\
+        & & & & & & \\
+        & & & & & & \\[0.3cm]
+        \lstick[3]{$y$} & & \targ{} & & & & \rstick[3]{$y \oplus f(x)$} \\
+        & & & \targ{} & & & \\
+        & & & & \targ{} & &
+    \end{quantikz}
     \caption{The final reversible circuit $S_C$ implementing the transformation we are after}
     \label{fig:Sccirc}
 \end{figure}
@@ -859,7 +1059,10 @@ for all $x\in\{0,1\}^n$? because $f$ is assumed to be invertible, the transforma
 Without any further assumption it is not known how to construct $Q$ given only $C$. However, if in addition we have a Boolean circuit $D$ that efficiently computes $f^{-1}$, then $Q$ can be construct that efficiently performs the required transformation as follows:
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/invertiblefunccirc.png}
+    \begin{quantikz}
+        \lstick{$x$} & \gate[2]{S_C} & \push{x} & \permute{2,1} & \push{f(x)} & \gate[2]{S_D} & \rstick{$f(x)$} \\
+        \lstick{$0^n$} & & \push{f(x)} & & \push{x} & & \rstick{$x \oplus f^{-1}(f(x)) = 0^n$}
+    \end{quantikz}
 \end{figure}
 (In order to simplify the picture, each ``wire" represents n bits and the ancilla bits needed by the circuits $S_C$ and $S_D$ have not been shown explicitly.
 We know that any classical Boolean circuit can be converted to a reversible (therefore unitary) circuit that efficiently implements the function computed by the original
@@ -965,7 +1168,13 @@ where $\lor$ is the notation for the classical OR of the two bit values.
 Because a complete set of classical Boolean connectives can be implemented using just the Toffoli gate, or the Fredkin gate $F$, these gates can be combined to realize arbitrary Boolean circuits. We now describe the explicit implemntation of certain classical functions. As the equations for the Toffoli gate illustrate, the operations CNOT and $X$ can be implemented by Toffoli gate with the addition of one or two bits permanently set to $1$. For clarity, we use CNOT and $X$ gates in our construction, but all constructions can be done using only Toffoli gates, since we can replace all uses of CNOT and $X$ with Toffoli gates that have additional input bits with their input value set appropriately. For example, the circuit shown in figure \ref{fig:onebitadd} implements a one-bit full adder using Toffoli and controlled-NOT gates, where $x$ and $y$ are the data bits, $s$ is their sum (modulo $2$), $c$ is the incoming carry bit, and $c'$ is the new carry bit. Several one-bit adders can be strung together to achieve full $n$-bit addition.
 \begin{figure}
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/one-bitadd.png}
+    \begin{quantikz}
+        \lstick{$\ket{c}$} & & \ctrl{1} & \ctrl{2} & \ctrl{3} & & & \rstick{$\ket{c}$} \\
+        \lstick{$\ket{x}$} & \ctrl{1} & \ctrl{3} & & & \ctrl{2} & & \rstick{$\ket{x}$} \\
+        \lstick{$\ket{y}$} & \ctrl{2} & & \ctrl{2} & & & \ctrl{1} & \rstick{$\ket{y}$} \\
+        \lstick{$\ket{0}$} & & & & \targ{} & \targ{} & \targ{} & \rstick{$\ket{s}$} \\
+        \lstick{$\ket{0}$} & \targ{} & \targ{} & \targ{} & & & & \rstick{$\ket{c'}$}
+    \end{quantikz}
     \caption{One-bit Full adder}
     \label{fig:onebitadd}
 \end{figure}
@@ -985,7 +1194,15 @@ An arbitrary Boolean circuit can be transformed into a sequence of operations on
 Computations performed by this machine are not reversible in general; by reusing bits in the register, the machine erases information that cannot be reconstructed later. A trivial, but highly space inefficient, solution to this problem is not to reuse bits during the entire computation. Figure \ref{fig:rev4bitconj} illustrates how the circuit can be made reversible by assigning the results of each operation to a new bit. The operation that reversibly computes the conjunction and leaves the result in a bit initially set to $0$ is, of course, the Toffoli gate. Since the NOT gate is reversible, and NOT together with AND form a complete set of Boolean operations, this construction can be generalized to turn any computation using Boolean logic operations into one using only reversible gates. This implementation, however, needs an additional bit for every AND performed, so if the original computation takes $t$ steps, then a reversible one constructed in this naive way requires up to $t$ additional bits of space.
 \begin{figure}
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/rev4bitconj.png}
+    \begin{quantikz}[row sep={0.7cm,between origins}]
+        \lstick{$n_3$} & \gate[3]{T} & & & \rstick{$n_3$} \\
+        \lstick{$n_2$} & & & & \rstick{$n_2$} \\
+        \lstick{$t_1=0$} & & \gate[3]{T} & & \rstick{$n_3 \wedge n_2$} \\
+        \lstick{$n_1$} & & & & \rstick{$n_1$} \\
+        \lstick{$t_2=0$} & & & \gate[3]{T} & \rstick{$n_3 \wedge n_2 \wedge n_1$} \\
+        \lstick{$n_0$} & & & & \rstick{$n_0$} \\
+        \lstick{$m_0=0$} & & & & \rstick{$\wedge_{i=0}^{3} n_i$}
+    \end{quantikz}
     \caption{Reversible Classical circuit for four-bit conjunction}
     \label{fig:rev4bitconj}
 \end{figure}
@@ -996,7 +1213,15 @@ Furthermore, this additional space is no longer in the $0$ state and cannot be d
 \end{example}
 \begin{figure}
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/4bituncomp.png}
+    \begin{quantikz}[row sep={0.7cm,between origins}]
+        \lstick{$n_3$} & \gate[3]{T}\gategroup[7,steps=5,style={dotted,inner sep=4pt}]{$\wedge_4$} & & & & \gate[3]{T} & \rstick{$n_3$} \\
+        \lstick{$n_2$} & & & & & & \rstick{$n_2$} \\
+        \lstick{$0$} & & \gate[3]{T} & & \gate[3]{T} & & \rstick{$0$} \\
+        \lstick{$n_1$} & & & & & & \rstick{$n_1$} \\
+        \lstick{$0$} & & & \gate[3]{T} & & & \rstick{$0$} \\
+        \lstick{$n_0$} & & & & & & \rstick{$n_0$} \\
+        \lstick{$0$} & & & & & & \rstick{$\wedge_{i=0}^{3} n_i$}
+    \end{quantikz}
     \caption{Reversible Circuit that reclaims temporary bits}
     \label{fig:4bituncomp}
 \end{figure}
@@ -1007,7 +1232,19 @@ We can reduce the number of qubits needed by uncomputing them and reusing them i
 \end{example}
 \begin{figure}
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/rev4bitANDS.png}
+    \begin{quantikz}[row sep={0.5cm,between origins}, execute at end picture={\foreach \r in {6,...,9} \draw[thick] ([xshift=-0.6cm]\tikzcdmatrixname-\r-3.center) -- ([xshift=0.6cm]\tikzcdmatrixname-\r-3.center);}]
+        & \gate[5]{\wedge_4} & & \gate[5]{\wedge_4^{-1}} & \\
+        & & & & \\
+        & & & & \\
+        & & & & \\
+        \lstick{$0$} & & \gate[7,label style={yshift=0.25cm}][0.9cm]{\wedge_2} & & \rstick{$0$} \\[0.3cm]
+        & \gate[5]{\wedge_4} & & \gate[5]{\wedge_4^{-1}} & \\
+        & & & & \\
+        & & & & \\
+        & & & & \\
+        \lstick{$0$} & & & & \rstick{$0$} \\
+        \lstick{$0$} & & & & \rstick{$\wedge_{i=0}^{7} n_i$}
+    \end{quantikz}
     \caption{Combining reversible 4-bit AND circuits of figure \ref{fig:4bitconj} to construct an eight-way conjunction}
     \label{fig:8wayconj}
 \end{figure}
@@ -1021,7 +1258,26 @@ In order to understand how to obtain these bounds, we must consider carefully ho
 Using techniques from the previous section, each circuit $C_i$ can be replaced by a reversible circuit $R_i$ that uses at most $s$ additional bits as shown in figure \ref{fig:ctor}. The circuit $R_i$ returns its input as well as the $s$ output values in the subsequent computation. The input values will be used to compute and uncompute $R_i$ in order to save space.
 \begin{figure}
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/revector.png}
+    \begin{quantikz}[row sep={0.3cm,between origins}]
+        \lstick[5]{$x$} & \gate[5]{C_i} & \rstick[5]{$y$} \\
+        & & \\
+        & & \\
+        & & \\
+        & &
+    \end{quantikz}
+    $\Longrightarrow$
+    \begin{quantikz}[row sep={0.3cm,between origins}]
+        \lstick[5]{$0$} & \gate[10]{R_i} & \rstick[5]{$y$} \\
+        & & \\
+        & & \\
+        & & \\
+        & & \\
+        \lstick[5]{$x$} & & \rstick[5]{$x$} \\
+        & & \\
+        & & \\
+        & & \\
+        & &
+    \end{quantikz}
     \caption{Converting circuits $C_i$ to reversible ones $R_i$}
     \label{fig:ctor}
 \end{figure}
@@ -1034,14 +1290,61 @@ More than $s$ gates may be required to construct $R_i$. In general, $R_i$ can be
 The circuits $R_1,\ldots,R_r$ when combined as in figure \ref{fig:rirevtoc}, perform the computation $C$ in reversible but space-inefficient way. The subcircuits $R_i$ can be combined in a special way that uses space more efficiently by uncomputing and reusing some of the bits. Uncomputing requires additional gates, so we must choose carefully when to uncompute in order to reduce the used of space without needing too many more gates. First, we show how to obtain a reversible version using $\mathcal{O}(t^{\log_2 3})$ gates and $\mathcal{O}(s\log t)$ bits , and then we improve upon this method to obtain $\mathcal{O}(t^{1+\epsilon})$ gates and $\mathcal{O}(s\log t)$ bit bounds.
 \begin{figure}
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/revcircr1torr.png}
+    \begin{quantikz}[row sep={0.25cm,between origins}, execute at end picture={
+            \draw[line width=2pt,line cap=round,dash pattern=on 0pt off 8pt] ([xshift=0.2cm]\tikzcdmatrixname-10-4.center) -- ([xshift=-0.2cm]\tikzcdmatrixname-6-6.center);
+        }]
+        \setwiretype{n} & & & & & & \gate[7][0.7cm]{}\setwiretype{q} & \rstick[3]{$y$} \\
+        \setwiretype{n} & & & & & & \setwiretype{q} & \\
+        \setwiretype{n} & & & & & & \setwiretype{q} & \\
+        \setwiretype{n} & & & & & & & \\
+        \setwiretype{n} & & & & & & \setwiretype{q} & \\
+        \setwiretype{n} & & & & & & \setwiretype{q} & \\
+        \setwiretype{n} & & & & & & \setwiretype{q} & \\
+        \setwiretype{n} & & & & & & & \\
+        \setwiretype{n} & \lstick[3]{$0$} & \gate[7][0.7cm]{}\setwiretype{q} & & \setwiretype{n} & & & \\
+        \setwiretype{n} & & \setwiretype{q} & & \setwiretype{n} & & & \\
+        \setwiretype{n} & & \setwiretype{q} & & \setwiretype{n} & & & \\
+        \setwiretype{n} & & & & & & & \\
+        \lstick[3]{$0$} & \gate[7][0.7cm]{} & & & \setwiretype{n} & & & \\
+        & & & & \setwiretype{n} & & & \\
+        & & & & \setwiretype{n} & & & \\
+        \setwiretype{n} & & & & & & & \\
+        \lstick[3]{$x$} & & & \setwiretype{n} & & & & \\
+        & & & \setwiretype{n} & & & & \\
+        & & & \setwiretype{n} & & & &
+    \end{quantikz}
     \caption{Composing the circuits $R_i$ to obtain a reversible, but inefficient, version of the circuit $C$}
     \label{fig:rirevtoc}
 \end{figure}
 To basic principle for combining the $r=\lceil t/s\rceil $ circuits $R_i$ is indicated in figure $\ref{fig:effimplertoc}$. The idea is to uncompute and recompute parts of the state selectively to reuse the space. We systematically modify the computation $R_1,R_2,\ldots R_r$ to reduce the total amount of space used and to reduce all the temporary bits to zero by the end of the computation.
 \begin{figure}
     \centering
-    \includegraphics[width=0.75\linewidth]{Images/effimplertoc.png}
+    \scalebox{0.99}{%
+    \begin{quantikz}[row sep={0.25cm,between origins}, execute at end picture={
+            \draw[densely dotted,thick] ([xshift=-0.8cm]\tikzcdmatrixname-6-5.center) to[out=200,in=20] ([xshift=0.8cm]\tikzcdmatrixname-14-5.center);
+            \draw[densely dotted,thick] ([xshift=0.8cm]\tikzcdmatrixname-6-9.center) to[out=-20,in=160] ([xshift=-0.8cm]\tikzcdmatrixname-14-9.center);
+        }]
+        \setwiretype{n} & & & & & & \gate[7][0.7cm]{}\setwiretype{q} & & & & & & \\
+        \setwiretype{n} & & & & & & \setwiretype{q} & & & & & & \\
+        \setwiretype{n} & & & & & & \setwiretype{q} & & & & & & \\
+        \setwiretype{n} & & & & & & & & & & & & \\
+        \setwiretype{n} & & & & \lstick[3]{$0$} & \gate[7][0.7cm]{}\setwiretype{q} & & \gate[7][0.7cm]{} & \rstick[3]{$0$} & \setwiretype{n} & & & \\
+        \setwiretype{n} & & & & & \setwiretype{q} & & & & \setwiretype{n} & & & \\
+        \setwiretype{n} & & & & & \setwiretype{q} & & & & \setwiretype{n} & & & \\
+        \setwiretype{n} & & & & & & & & & & & & \\
+        \setwiretype{n} & \lstick[3]{$0$} & \gate[7][0.7cm]{}\setwiretype{q} & & & & & & & & \gate[7][0.7cm]{} & \rstick[3]{$0$} & \setwiretype{n} \\
+        \setwiretype{n} & & \setwiretype{q} & & & & & & & & & & \setwiretype{n} \\
+        \setwiretype{n} & & \setwiretype{q} & & & & & & & & & & \setwiretype{n} \\
+        \setwiretype{n} & & & & & & & & & & & & \\
+        \lstick[3]{$0$} & \gate[7][0.7cm]{} & & \gate[7][0.7cm]{} & \rstick[3]{$0$} & \setwiretype{n} & & & \lstick[3]{$0$} & \gate[7][0.7cm]{}\setwiretype{q} & & \gate[7][0.7cm]{} & \rstick[3]{$0$} \\
+        & & & & & \setwiretype{n} & & & & \setwiretype{q} & & & \\
+        & & & & & \setwiretype{n} & & & & \setwiretype{q} & & & \\
+        \setwiretype{n} & & & & & & & & & & & & \\
+        \lstick[3]{$x$} & & & & & & & & & & & & \\
+        & & & & & & & & & & & & \\
+        & & & & & & & & & & & &
+    \end{quantikz}
+    }
     \caption{Composition of reversible circuits $R_i$ in a way that reclaims storage}
     \label{fig:effimplertoc}
 \end{figure}
@@ -1228,7 +1531,11 @@ Consider the classical function $f:\{0,1\}^n \rightarrow \{0,1\}^m$ which takes 
 Thus, any classical boolean function $f:\{0,1\}^n \rightarrow \{0,1\}^m$ can be represented using a classical circuit as shown in the figure \ref{classicalcircuit}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.8\textwidth]{Images/classicalcircuit.png}
+    \begin{quantikz}[row sep={0.3cm,between origins}]
+        \lstick[3]{\shortstack{$n$ input\\bits}} & \gate[3]{C_f} & \rstick[3]{\shortstack{$m$ output\\bits}} \\
+        & & \\
+        & &
+    \end{quantikz}
     \caption{Classical Circuit}
     \label{classicalcircuit}
 \end{figure}
@@ -1262,7 +1569,11 @@ $\ket{x}$, $\ket{y}$ and $\ket{z}$. Say x acts as the control bit and y and z ar
 This, is as shown in the figure \ref{fig:cswap}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.8\textwidth]{Images/reversiblecswap.png}
+    \begin{quantikz}[row sep={0.9cm,between origins}]
+        \lstick{$\ket{x}$} & \ctrl{1} & \rstick{$\ket{x=1}\quad\ket{x=0}$} \\
+        \lstick{$\ket{y}$} & \swap{1} & \rstick{$\ket{z}\qquad\quad\,\ket{y}$} \\
+        \lstick{$\ket{z}$} & \targX{} & \rstick{$\ket{y}\qquad\quad\,\ket{z}$}
+    \end{quantikz}
     \caption{Control Swap Gate}
     \label{fig:cswap}
 \end{figure}
@@ -1275,7 +1586,11 @@ This, output can also be written in a more compact form as $\ket{x},(\ket{0},\ke
 If $x=1$ then the second qubit will be $\ket{0}$ and if $x=0$ then the second qubit will be $\ket{y}$. This, output of the second qubit is referred to as junk which is a function of x i.e. $junk(x)$. This is as shown in the figure \ref{fig:reversibleand}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.8\textwidth]{Images/reversibleand.png}
+    \begin{quantikz}[row sep={0.9cm,between origins}]
+        \lstick{$\ket{x}$} & \ctrl{1} & \rstick{$\ket{x}$} \\
+        \lstick{$\ket{y}$} & \swap{1} & \rstick{$\ket{y}$ or $\ket{0}$ $=\mathrm{junk}(x)$} \\
+        \lstick{$\ket{z}$} & \targX{} & \rstick{$\ket{x \wedge y}$}
+    \end{quantikz}
     \caption{Reversible AND Gate}
     \label{fig:reversibleand}
 \end{figure}
@@ -1306,7 +1621,19 @@ quantum circuit $U_f$ which is the reversible version of the classical circuit $
 produces the same output as the classical function $f$ along with the input and some junk values as shown in the figure \ref{fig:classicaltoquantum}. \textbf{We can implement any classical function on a quantum circuit.}
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\textwidth]{Images/classicaltoquantum.png}
+    \begin{quantikz}[row sep={0.35cm,between origins}]
+        \lstick[3]{\shortstack{$\ket{x}$\\$n$ input bits}} & & \gate[11][1.4cm]{U_f} & & \rstick[3]{\shortstack{$\ket{x}$\\$n$ bits}} \\
+        & & & & \\
+        & & & & \\
+        \setwiretype{n} & & & & \\
+        \setwiretype{n} & & & \setwiretype{q} & \rstick[3]{\shortstack{$\ket{f(x)}$\\$m$ output bits}} \\
+        \setwiretype{n} & & & \setwiretype{q} & \\
+        \setwiretype{n} & & & \setwiretype{q} & \\
+        \setwiretype{n} & & & & \\
+        \lstick[3]{\shortstack{$\ket{0}$\\ancilla bits}} & & & & \rstick[3]{$\ket{\mathrm{junk}(x)}$} \\
+        & & & & \\
+        & & & &
+    \end{quantikz}
     \caption{Quantum Circuit}
     \label{fig:classicaltoquantum}
 \end{figure}
@@ -1318,7 +1645,25 @@ also the junk bits might get entangled with the output and any interference with
 This is done using the following circuit \ref{fig:quantumoracle}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.8\textwidth]{Images/quantumoracle.png}
+    \scalebox{0.97}{%
+    \begin{quantikz}[row sep={0.35cm,between origins}]
+        \lstick[3]{\shortstack{$\ket{y}$\\$m$ bits}} & & & \targ{} & & & & \swap{8} & & & \rstick[3]{\shortstack{$\ket{0}$\\$m$ bits}} \\
+        & & & & \targ{} & & & & \swap{8} & & \\
+        & & & & & \targ{} & & & & \swap{8} & \\
+        \setwiretype{n} & & & & & & & & & & \\
+        \lstick[3]{\shortstack{$\ket{x}$\\$n$ input bits}} & \gate[11][1.2cm]{U_f} & & & & & \gate[11][1.2cm]{U_f^\dagger} & & & & \rstick[3]{$\ket{x}$} \\
+        & & & & & & & & & & \\
+        & & & & & & & & & & \\
+        \setwiretype{n} & & & & & & & & & & \\
+        \setwiretype{n} & & \setwiretype{q} & \ctrl{-8} & & & & \targX{} & & & \rstick[3]{\shortstack{$\ket{y \oplus f(x)}$\\$m$ output bits}} \\
+        \setwiretype{n} & & \setwiretype{q} & & \ctrl{-8} & & & & \targX{} & & \\
+        \setwiretype{n} & & \setwiretype{q} & & & \ctrl{-8} & & & & \targX{} & \\
+        \setwiretype{n} & & & & & & & & & & \\
+        \lstick[3]{\shortstack{$\ket{0}$\\ancilla bits}} & & & & & & & & & & \rstick[3]{$\ket{0}$} \\
+        & & & & & & & & & & \\
+        & & & & & & & & & &
+    \end{quantikz}
+    }
     \caption{Quantum Oracle}
     \label{fig:quantumoracle}
 \end{figure}
@@ -1333,7 +1678,15 @@ Thus, whenever given a classical function $f$, we can make it as a reversible qu
 it as a quantum circuit using reversible quantum gates. This can be visualized as shown in the figure \ref{oracle}.
 \begin{figure}[ht]   
     \centering
-    \includegraphics[width=0.8\textwidth]{Images/oracle.png}
+    \begin{quantikz}[row sep={0.35cm,between origins}]
+        \lstick[3]{\shortstack{$\ket{x}$\\$n$ input bits}} & & \gate[7][1.4cm]{U_f} & & \rstick[3]{\shortstack{$\ket{x}$\\$n$ bits}} \\
+        & & & & \\
+        & & & & \\
+        \setwiretype{n} & & & & \\
+        \lstick[3]{\shortstack{$\ket{y}$\\$m$ input bits}} & & & & \rstick[3]{\shortstack{$\ket{y \oplus f(x)}$\\$m$ bits}} \\
+        & & & & \\
+        & & & &
+    \end{quantikz}
     \caption{Oracle}
     \label{oracle}
 \end{figure}
@@ -1341,14 +1694,25 @@ it as a quantum circuit using reversible quantum gates. This can be visualized a
 Now let's consider quantum circuits as shown in the figure \ref{fig:quantum-circ}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Images/quantum-circ.png}
+    \begin{quantikz}[column sep=0.3cm]
+        \lstick{$\ket{1}$} & \gate[1][0.45cm]{\phantom{U}} & \gate[2][0.45cm]{\phantom{U}} & \gate[1][0.45cm]{\phantom{U}} &  &  & \gate[2][0.45cm]{\phantom{U}} & \gate[1][0.45cm]{\phantom{U}} & \meter{} & \setwiretype{c} \rstick{$1$} \\
+        \lstick{$\ket{0}$} &  &  &  & \gate[2][0.45cm]{\phantom{U}} & \gate[1][0.45cm]{\phantom{U}} &  & \gate[2][0.45cm]{\phantom{U}} & \meter{} & \setwiretype{c} \rstick{$0$} \\
+        \lstick{$\ket{1}$} & \gate[2][0.45cm]{\phantom{U}} &  & \gate[2][0.45cm]{\phantom{U}} &  & \gate[2][0.45cm]{\phantom{U}} &  &  & \meter{} & \setwiretype{c} \rstick{$1$} \\
+        \lstick{$\ket{0}$} &  & \gate[2][0.45cm]{\phantom{U}} &  & \gate[2][0.45cm]{\phantom{U}} &  & \gate[2][0.45cm]{\phantom{U}} &  & \meter{} & \setwiretype{c} \rstick{$0$} \\
+        \lstick{$\ket{1}$} &  &  &  &  &  &  & \gate[1][0.45cm]{\phantom{U}} & \meter{} & \setwiretype{c} \rstick{$1$}
+    \end{quantikz}
     \caption{Generic form of a Quantum Circuit}
     \label{fig:quantum-circ}
 \end{figure}
 The input gate is on the left, as computational basis states. Data flows from left to right as a series of unitary gates. Then measurement gates occur at the end, which yields the output of the computation.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.8\textwidth]{Images/uncomputation.png}
+    \begin{quantikz}
+        \lstick{$\ket{0^m}$} & & \targ{} & & \swap{2} & \rstick{$\ket{0^m}$} \\
+        \lstick{$\ket{0^w}$} & \gate[3]{U_f} & & \gate[3]{U_f^\dagger} & & \rstick{$\ket{0^w}$} \\
+        \lstick{$\ket{0^m}$} & & \ctrl{-2} & & \targX{} & \rstick{$\ket{f(x)}$} \\
+        \lstick{$\ket{x}$} & & & & & \rstick{$\ket{x}$}
+    \end{quantikz}
     \caption{Uncomputation of a classical gate}
     \label{fig:uncomp}
 \end{figure}

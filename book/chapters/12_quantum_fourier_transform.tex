@@ -1417,7 +1417,7 @@ and including the $\lfloor n/2\rfloor$ swap operations,we get,
 \frac{n(n+1)}{2} +\frac{n}{2}=O(n^2)
 \]
 Thus, $O(n^2)$ gate complexity in total. Therefore, this circuit provides a $O(n^2)=O(\log_2 N \log_2 \log_2N)$ algorithm for performing the $N=2^n$ quantum Fourier Transform.
-\section{Quantum Fourier transform when $N$ is prime}
+\section{Quantum Fourier transform when \texorpdfstring{$N$}{N} is prime}
 (Analysis to be done)
 
 \section{Approximate Quantum Fourier Transform}
@@ -2084,7 +2084,14 @@ qft_circuit.decompose().draw('mpl')  # Use 'text' if you're in a terminal, 'mpl'
 \end{lstlisting}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{Images/QFT_2.png}
+    \scalebox{0.85}{%
+    \begin{quantikz}[row sep={0.95cm,between origins}]
+        \lstick{$q_0$} & & &[0.6cm] &[0.6cm] \ctrl[wire style={"P(\pi/8)"{pos=0.17}}]{3} &[0.6cm] \slice[style=black]{} & & &[0.6cm] \ctrl[wire style={"P(\pi/4)"{pos=0.25}}]{2} &[0.6cm] \slice[style=black]{} & & \ctrl[wire style={"P(\pi/2)"{pos=0.50}}]{1} &[0.6cm] \slice[style=black]{} & \gate{H} \slice[style=black]{} & \swap{3} & & \\
+        \lstick{$q_1$} & & & \ctrl[wire style={"P(\pi/4)"{pos=0.25}}]{2} & & & & \ctrl[wire style={"P(\pi/2)"{pos=0.50}}]{1} & & & \gate{H} & \control{} & & & & \swap{1} & \\
+        \lstick{$q_2$} & & \ctrl[wire style={"P(\pi/2)"{pos=0.50}}]{1} & & & & \gate{H} & \control{} & \control{} & & & & & & & \targX{} & \\
+        \lstick{$q_3$} & \gate{H} & \control{} & \control{} & \control{} & & & & & & & & & & \targX{} & &
+    \end{quantikz}
+    }
 \end{figure}
 \begin{table}[ht]
     \centering
@@ -2125,7 +2132,14 @@ qc_QFT_custom.draw('mpl', filename='../Images/QFT_2_custom.png')
 \end{lstlisting}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=\linewidth]{Images/QFT_2_custom.png}
+    \scalebox{0.98}{%
+    \begin{quantikz}[row sep={0.95cm,between origins}]
+        \lstick{$q_0$} & & &[0.6cm] &[0.6cm] & \ctrl[wire style={"P(\pi/8)"{pos=0.17}}]{3} &[0.6cm] &[0.6cm] \ctrl[wire style={"P(\pi/4)"{pos=0.25}}]{2} &[0.6cm] & \ctrl[wire style={"P(\pi/2)"{pos=0.50}}]{1} &[0.6cm] \gate{H} & \swap{3} & \\
+        \lstick{$q_1$} & & & \ctrl[wire style={"P(\pi/4)"{pos=0.25}}]{2} & & & \ctrl[wire style={"P(\pi/2)"{pos=0.50}}]{1} & & \gate{H} & \control{} & \swap{1} & & \\
+        \lstick{$q_2$} & & \ctrl[wire style={"P(\pi/2)"{pos=0.50}}]{1} & & \gate{H} & & \control{} & \control{} & & & \targX{} & & \\
+        \lstick{$q_3$} & \gate{H} & \control{} & \control{} & & \control{} & & & & & & \targX{} &
+    \end{quantikz}
+    }
 \end{figure}
 Here, we have not used any barriers and thus see a little rearrangements in the gates. This does not affect the computation in any way. Note that because qiskit uses little-endian notation this circuit differs from circuit shown in~\ref{fig:qft_N_withswap}. It could be thought of as mirror image about a horizontal axis. This is because the input $1011$ would be interpreted as $1101$ in qiskit. Thus, to obtain the same manipulations we need to make the circuit in a mirror image about horizontal axis. Same will be followed in the manual implementation of the inverse Fourier transform.
 
@@ -2164,7 +2178,14 @@ qft_circuit.inverse().decompose().draw('mpl')  # Use 'text' if you're in a termi
 \end{lstlisting}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{Images/IQFT_2.png}
+    \scalebox{0.94}{%
+    \begin{quantikz}[row sep={0.95cm,between origins}]
+        \lstick{$q_0$} & & \swap{3} \slice[style=black]{} & \gate{H} \slice[style=black]{} & \ctrl[wire style={"P(-\pi/2)"{pos=0.50}}]{1} &[0.6cm] \slice[style=black]{} & \ctrl[wire style={"P(-\pi/4)"{pos=0.25}}]{2} &[0.6cm] &[0.6cm] \slice[style=black]{} & \ctrl[wire style={"P(-\pi/8)"{pos=0.17}}]{3} &[0.6cm] &[0.6cm] &[0.6cm] & \\
+        \lstick{$q_1$} & \swap{1} & & & \control{} & \gate{H} & & \ctrl[wire style={"P(-\pi/2)"{pos=0.50}}]{1} & & & \ctrl[wire style={"P(-\pi/4)"{pos=0.25}}]{2} & & & \\
+        \lstick{$q_2$} & \targX{} & & & & & \control{} & \control{} & \gate{H} & & & \ctrl[wire style={"P(-\pi/2)"{pos=0.50}}]{1} & & \\
+        \lstick{$q_3$} & & \targX{} & & & & & & & \control{} & \control{} & \control{} & \gate{H} &
+    \end{quantikz}
+    }
 \end{figure}
 
 \begin{table}[ht]
@@ -2202,7 +2223,14 @@ qc_IQFT_custom.draw('mpl', filename='../Images/iqft_4_custom.png)
 \end{lstlisting}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{Images/IQFT_2_custom.png}
+    \scalebox{0.98}{%
+    \begin{quantikz}[row sep={0.95cm,between origins}]
+        \lstick{$q_0$} & \swap{3} & \gate{H} & \ctrl[wire style={"P(-\pi/2)"{pos=0.50}}]{1} &[0.6cm] \ctrl[wire style={"P(-\pi/4)"{pos=0.25}}]{2} &[0.6cm] & \ctrl[wire style={"P(-\pi/8)"{pos=0.17}}]{3} &[0.6cm] &[0.6cm] &[0.6cm] & &[0.6cm] & \\
+        \lstick{$q_1$} & & \swap{1} & \control{} & & \gate{H} & & \ctrl[wire style={"P(-\pi/2)"{pos=0.50}}]{1} & \ctrl[wire style={"P(-\pi/4)"{pos=0.25}}]{2} & & & & \\
+        \lstick{$q_2$} & & \targX{} & & \control{} & & & \control{} & & \gate{H} & \ctrl[wire style={"P(-\pi/2)"{pos=0.50}}]{1} & & \\
+        \lstick{$q_3$} & \targX{} & & & & & \control{} & & \control{} & & \control{} & \gate{H} &
+    \end{quantikz}
+    }
 \end{figure}
 \subsection{Approximate Quantum Fourier Transform}
 Recall that one method to reduce circuit depth is to implement the QFT approximately by ignoring controlled-phase rotations where the angle is beneath a threshold. Here, this can be adjusted using the approximation\_degree attribute: the smallest approximation\_degree rotation angles are dropped from the QFT. For instance, a QFT on 5 qubits with approximation degree 2 yields (the barriers are dropped in this example):
@@ -2214,7 +2242,15 @@ qft_circuit.decompose().draw('mpl')  # Use 'text' if you're in a terminal, 'mpl'
 \end{lstlisting}
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{Images/AQFT_circ.png}
+    \scalebox{0.83}{%
+    \begin{quantikz}[row sep={0.95cm,between origins}]
+        \lstick{$q_0$} & & &[0.6cm] & &[0.6cm] &[0.6cm] & &[0.6cm] &[0.6cm] & \ctrl[wire style={"P(\pi/4)"{pos=0.25}}]{2} &[0.6cm] \ctrl[wire style={"P(\pi/2)"{pos=0.50}}]{1} &[0.6cm] \gate{H} & \swap{4} & \\
+        \lstick{$q_1$} & & & & & & & \ctrl[wire style={"P(\pi/4)"{pos=0.25}}]{2} & \ctrl[wire style={"P(\pi/2)"{pos=0.50}}]{1} & \gate{H} & & \control{} & \swap{2} & & \\
+        \lstick{$q_2$} & & & & \ctrl[wire style={"P(\pi/4)"{pos=0.25}}]{2} & \ctrl[wire style={"P(\pi/2)"{pos=0.50}}]{1} & \gate{H} & & \control{} & & \control{} & & & & \\
+        \lstick{$q_3$} & & \ctrl[wire style={"P(\pi/2)"{pos=0.50}}]{1} & \gate{H} & & \control{} & & \control{} & & & & & \targX{} & & \\
+        \lstick{$q_4$} & \gate{H} & \control{} & & \control{} & & & & & & & & & \targX{} &
+    \end{quantikz}
+    }
 \end{figure}
 
 \begin{table}[ht]

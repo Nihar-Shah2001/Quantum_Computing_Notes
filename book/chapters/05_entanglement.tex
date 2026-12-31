@@ -127,7 +127,10 @@ any given input $x \in \{0,1\}$ and $y \in \{0,1\}$.
 We can create these bell states using quantum circuits as shown in figure \ref{fig:bell-states}.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\textwidth]{Images/bell-states.png}
+    \begin{quantikz}[row sep={0.85cm,between origins}]
+        \lstick{$q_0$} & \gate{H} & \ctrl{1} & \\
+        \lstick{$q_1$} & & \targ{} &
+    \end{quantikz}
     \caption{Circuit for creating Bell States}
     \label{fig:bell-states}
 \end{figure}
@@ -155,7 +158,10 @@ Entanglement has applications in Teleportation and Superdense Coding which will 
 To get back the original input state from the Bell states we can use the following Circuit.
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\textwidth]{Images/bell-states-rev.png}
+    \begin{quantikz}[row sep={0.85cm,between origins}]
+        \lstick{$q_0$} & \ctrl{1} & \gate{H} & \\
+        \lstick{$q_1$} & \targ{} & &
+    \end{quantikz}
     \caption{Circuit for Reversing Bell States}
     \label{fig:bell-states-rev}
 \end{figure}
@@ -280,7 +286,10 @@ The teleportation protocol is as follows:
     \item Alice and Bob create a Bell state $\beta_{00}$. It is as shown in the figure \ref{fig:teleportation1} which has both the inputs $q_0=\ket{0}$ and $q_1=\ket{0}$.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.5\textwidth]{Images/teleportation1.png}
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \gate{H} & \ctrl{1} & \\
+            \lstick{$q_1$} & & \targ{} &
+        \end{quantikz}
         \caption{Creating Bell States}
         \label{fig:teleportation1}
     \end{figure}
@@ -289,7 +298,11 @@ The teleportation protocol is as follows:
     \item Alice applies a CNOT gate with the input state $\ket{\psi}$ as the control qubit and the state $\ket{\beta_A}$ as the target qubit. Then Alice applies a Hadamard gate on the input state $\ket{\psi}$. This is as shown in the figure \ref{fig:teleportation2} with $q_0=\ket{\psi}$ and $q_1=\ket{\beta_A}$.
     \begin{figure}
         \centering
-        \includegraphics[width=0.75\textwidth]{Images/teleportation2.png}
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \ctrl{1} & \gate{H} \slice[style=black]{} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & & \\
+            \lstick{$q_1$} & \targ{} & & & \meter{} \wire[d][1]["1"{right,pos=0.58}]{c} & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & &
+        \end{quantikz}
         \caption{Alice's Operations}
         \label{fig:teleportation2}
     \end{figure}
@@ -385,7 +398,12 @@ To summarise, we start with the following scenario. Alice and Bob share two qubi
 The final Teleportation circuit is as shown in the figure \ref{fig:teleportation}.
 \begin{figure}
     \centering
-    \includegraphics[width=1\textwidth]{Images/teleportation.png}
+    \begin{quantikz}
+        \lstick{$q_0$} & & \slice[style=black]{} & \ctrl{1} & \gate{H}\slice[style=black]{} & \meter{} \wire[d][3]["0"{right,pos=0.87}]{c} & & & & \\
+        \lstick{$q_1$} & \gate{H} & \ctrl{1} & \targ{} & & & \meter{} \wire[d][2]["1"{right,pos=0.8}]{c} & & & \\
+        \lstick{$q_2$} & & \targ{} & & & & & \gate{X} \wire[d][1]["c_1=1"{right,pos=0.6}]{c} &[0.4cm] \gate{Z} \wire[d][1]["c_0=1"{right,pos=0.6}]{c} &[0.4cm] \\
+        \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & & & &
+    \end{quantikz}
     \caption{Teleportation Circuit}
     \label{fig:teleportation}
 \end{figure}
@@ -418,7 +436,10 @@ Bob now moves light years away. Alice now wishes to send two classical bits to B
     Now, say the first bit be $\ket{\beta_A}$ which is the qubit that goes to Alice and the second bit be $\ket{\beta_B}$ which is the qubit which goes to Bob.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.5\textwidth]{Images/superdense-coding1.png}
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \gate{H} & \ctrl{1} & \\
+            \lstick{$q_1$} & & \targ{} &
+        \end{quantikz}
         \caption{Creating Bell States}
         \label{fig:superdense1}
     \end{figure}
@@ -457,7 +478,10 @@ Bob now moves light years away. Alice now wishes to send two classical bits to B
     This circuit for this is as shown in the figure \ref{fig:superdense3}.
     \begin{figure}[ht]
         \centering
-        \includegraphics[width=0.5\textwidth]{Images/superdense-coding3.png}
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \ctrl{1} & \gate{H} & \\
+            \lstick{$q_1$} & \targ{} & &
+        \end{quantikz}
         \caption{Bob's Decoding}
         \label{fig:superdense3}
     \end{figure}
@@ -504,7 +528,11 @@ The final Superdense coding circuit is as shown in the figure \ref{fig:superdens
 % Add four subfigures
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\textwidth]{Images/superdense-coding4.png}
+    \begin{quantikz}[row sep={0.85cm,between origins}]
+        \lstick{$q_0$} & \gate{H} & \ctrl{1} \slice[style=black]{} & \gate[2][1.8cm]{\text{Oracle}}\gateinput{1} \slice[style=black]{} & \ctrl{1} & \gate{H} \slice[style=black]{} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & & \\
+        \lstick{$q_1$} & & \targ{} & \gateinput{0} & \targ{} & & & \meter{} \wire[d][1]["1"{right,pos=0.58}]{c} & \\
+        \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & & &
+    \end{quantikz}
     \caption{Superdense Coding Circuit}
     \label{fig:superdense-coding}
 \end{figure}
@@ -850,7 +878,13 @@ qc_00.draw('mpl')
         \centering
         \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/superdense_00.png}
+        \scalebox{0.73}{%
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \gate{H} & \ctrl{1} \slice[style=black]{} & \slice[style=black]{} & \ctrl{1} & \gate{H} \slice[style=black]{} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & & \\
+            \lstick{$q_1$} & & \targ{} & & \targ{} & & & \meter{} \wire[d][1]["1"{right,pos=0.58}]{c} & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & & &
+        \end{quantikz}
+        }
         \caption{Classical bits: 00}
         \label{fig:superdense_00}
         \end{subfigure}
@@ -858,21 +892,39 @@ qc_00.draw('mpl')
         \centering
         \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/superdense_01.png}
+        \scalebox{0.67}{%
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \gate{H} & \ctrl{1} \slice[style=black]{} & \gate{X} \slice[style=black]{} & \ctrl{1} & \gate{H} \slice[style=black]{} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & & \\
+            \lstick{$q_1$} & & \targ{} & & \targ{} & & & \meter{} \wire[d][1]["1"{right,pos=0.58}]{c} & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & & &
+        \end{quantikz}
+        }
         \caption{Classical bits: 01}
         \label{fig:superdense_01}
         \end{subfigure}
         \vspace{0.5 cm}
         \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/superdense_10.png}
+        \scalebox{0.68}{%
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \gate{H} & \ctrl{1} \slice[style=black]{} & \gate{Z} \slice[style=black]{} & \ctrl{1} & \gate{H} \slice[style=black]{} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & & \\
+            \lstick{$q_1$} & & \targ{} & & \targ{} & & & \meter{} \wire[d][1]["1"{right,pos=0.58}]{c} & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & & &
+        \end{quantikz}
+        }
         \caption{Classical bits: 10}
         \label{fig:superdense_10}
         \end{subfigure}
         \hfill
         \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/superdense_11.png}
+        \scalebox{0.60}{%
+        \begin{quantikz}[row sep={0.85cm,between origins}]
+            \lstick{$q_0$} & \gate{H} & \ctrl{1} \slice[style=black]{} & \gate{Z} & \gate{X} \slice[style=black]{} & \ctrl{1} & \gate{H} \slice[style=black]{} & \meter{} \wire[d][2]["0"{right,pos=0.79}]{c} & & \\
+            \lstick{$q_1$} & & \targ{} & & & \targ{} & & & \meter{} \wire[d][1]["1"{right,pos=0.58}]{c} & \\
+            \lstick{$c$} \setwiretype{c} & \qwbundle{2} & & & & & & & &
+        \end{quantikz}
+        }
         \caption{Classical bits: $11$}
         \label{fig:superdense_11}
         \end{subfigure}    
@@ -894,7 +946,7 @@ circuit_isa_00.draw(output="mpl",idle_wires=False,style="iqp")\end{lstlisting}
         \centering
         \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/opt_superdense_00.png}
+        \input{circuits/opt-superdense-00}
         \caption{Classical bits: 00}
         \label{fig:opt_superdense_00}
         \end{subfigure}
@@ -902,21 +954,21 @@ circuit_isa_00.draw(output="mpl",idle_wires=False,style="iqp")\end{lstlisting}
         \centering
         \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/opt_superdense_01.png}
+        \input{circuits/opt-superdense-01}
         \caption{Classical bits: 01)}
         \label{fig:opt_superdense_01}
         \end{subfigure}
         \vspace{0.5 cm}
         \begin{subfigure}[b]{0.45\linewidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/opt_superdense_10.png}
+        \input{circuits/opt-superdense-10}
         \caption{Classical bits: 10}
         \label{fig:opt_superdense_10}
         \end{subfigure}
         \hfill
         \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includegraphics[width=1\linewidth]{Images/opt_superdense_11.png}
+        \input{circuits/opt-superdense-11}
         \caption{Classical bits: 11}
         \label{fig:opt_superdense_11}
         \end{subfigure}    
