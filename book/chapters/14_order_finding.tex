@@ -9,7 +9,7 @@ The fast quantum algorithms for factoring and order finding are significant for 
 \begin{enumerate}
     \item \textbf{Theoretical Importance:} They provide strong evidence that quantum computers may be inherently more powerful than classical computers, thus posing a credible challenge to the Strong Church-Turing Thesis.
     \item \textbf{Intrinsic Mathematical Value:} Both problems—factoring and order finding—are of intrinsic interest in number theory, and any efficient algorithm (quantum or classical) for these problems is valuable.
-    \item \textbf{Practical Applications:} From a real-world perspective, efficient quantum algorithms for order finding and factoring can break widely used cryptographic protocols such as the RSA public-key cryptosystem.
+    \item \textbf{Practical Applications:} From a real-world perspective, efficient quantum algorithms for order finding and factoring can break widely used cryptographic protocols such as the RSA public-key cryptosystem~\cite{rivest1978method}.
 \end{enumerate}
 
 Of course, we know that factoring a number $x$ (a positive integer) means finding its non-trivial divisors—those integers other than $1$ and $x$ itself that divide $x$ exactly. If we are given two integers $x$ and $y$, then their \textit{common divisors} are the integers that divide both $x$ and $y$.
@@ -334,7 +334,7 @@ Using the above two stages, we construct a reversible quantum circuit that takes
 The computation uses $\mathcal{O}(n^3)$ quantum gates. This circuit provides the necessary modular exponentiation component for performing the controlled unitary operations in phase estimation during order-finding.
 
 \paragraph{Remark.}  
-While $\mathcal{O}(n^3)$ is efficient enough for our purposes, more sophisticated multiplication algorithms (e.g., Karatsuba or Schönhage-Strassen methods) can reduce the asymptotic cost further. Nonetheless, this basic method provides an intuitive and practical foundation.
+While $\mathcal{O}(n^3)$ is efficient enough for our purposes, more sophisticated multiplication algorithms (e.g., Karatsuba or Schönhage-Strassen~\cite{schonhage1971schnelle} methods) can reduce the asymptotic cost further. Nonetheless, this basic method provides an intuitive and practical foundation.
 
 \subsection{How to construct \texorpdfstring{$\ket{\psi_j}$}{psij}?}
 

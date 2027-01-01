@@ -7,7 +7,7 @@ P(\ket{v}) &= |\braket{0|v}|^2 = |\cos (\epsilon)|^2 \approx 1 - \epsilon^2 \qua
 P(\ket{w}) &= |\braket{0|w}|^2 = |\sin (\epsilon)|^2 \approx \epsilon^2 \quad && \text{where } \ket{w} = -\sin(\epsilon) \ket{0} + \cos(\epsilon)\ket{1}
 \end{align*}
 
-So, by repeating this process $\approx 1/\epsilon$ times and rotating the measurement basis by an additional angle $\epsilon$ each time, we can slowly drag the qubit from $\ket{0}$ to $\ket{1}$. What's the likelihood that we ever get a measurement outcome that wasn't the one we wanted? By the union bound, it's of order $(1/\epsilon) \times \epsilon^2 = \epsilon$, so it can be made arbitrarily small. This is called the \textbf{Quantum Zeno Effect}. (One of its conceptual discoverers was \textit{Alan Turing}.)
+So, by repeating this process $\approx 1/\epsilon$ times and rotating the measurement basis by an additional angle $\epsilon$ each time, we can slowly drag the qubit from $\ket{0}$ to $\ket{1}$. What's the likelihood that we ever get a measurement outcome that wasn't the one we wanted? By the union bound, it's of order $(1/\epsilon) \times \epsilon^2 = \epsilon$, so it can be made arbitrarily small. This is called the \textbf{Quantum Zeno Effect}~\cite{misra1977zeno}. (One of its conceptual discoverers was \textit{Alan Turing}.)
 
 Another interesting variant of this effect is called the \textbf{Watched Pot Effect}. Suppose we want to keep a qubit at $\ket{0}$, but it keeps rotating toward $\ket{1}$ (i.e., it's drifting). If we keep measuring it in the $\{\ket{0}, \ket{1}\}$ basis every time the qubit has drifted by an angle $\epsilon$, then the probability of it jumping to $\ket{1}$ during any given measurement is only $\epsilon^2$. So, if we repeat the measurements $\approx 1/\epsilon$ times, the total probability that it ends up in $\ket{1}$ is only $\approx \epsilon$, even though it would have drifted to $\ket{1}$ with certainty had we not measured.
 
@@ -19,7 +19,7 @@ If the device is a bomb, it performs a measurement on the qubit. If the outcome 
 
 If the device is a dud, then it does nothing — i.e., the output is the same as the input.
 
-We wish to determine whether the device is a bomb or a dud \emph{without} exploding the bomb. The Elitzur–Vaidman Bomb Detection Algorithm proceeds as follows:
+We wish to determine whether the device is a bomb or a dud \emph{without} exploding the bomb. The Elitzur–Vaidman Bomb Detection Algorithm~\cite{elitzur1993quantum,kwiat1995interaction} proceeds as follows:
 
 \subsection{Approach 1: Naive Approach}
 

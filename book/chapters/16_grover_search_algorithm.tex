@@ -45,7 +45,7 @@ The probability of selecting at least one of the correct solution can be similar
 \textbf{In contrast, the Grover's algorithm will solve the problem using $\mathcal{O}(\sqrt{2^n})$ i.e. $\mathcal{O}(\sqrt{N})$ queries and $\mathcal{O}(\sqrt{N}\log N)$ other gates (the number of gates can be reduced a bit further)}.
 
 \begin{importantnote}
-    The problem can be thought of as a table of size N, where exactly one element has value 1, and all others are 0. Searching an item in an unsorted table or array of size N costs a classical computer $\mathcal{O}(N)$ running time. If N is large, this is like searching for a needle in a haystack. This Quantum algorithm for search was proposed by Lov Grover in 1995 that consults the table only $\mathcal{O}(\sqrt{N})$ times.
+    The problem can be thought of as a table of size N, where exactly one element has value 1, and all others are 0. Searching an item in an unsorted table or array of size N costs a classical computer $\mathcal{O}(N)$ running time. If N is large, this is like searching for a needle in a haystack. This Quantum algorithm for search was proposed by Lov Grover in 1996~\cite{grover1996fast} that consults the table only $\mathcal{O}(\sqrt{N})$ times.
 
     In contrast to algorithms like quantum factoring which provide exponential speedups, the search algorithm only provides a quadratic improvement. The same technique used in this algorithm can be used to speedup algorithms for NP-complete problems.
 
@@ -1067,7 +1067,7 @@ Venturing into the real of opinion, we note that many researchers believe that t
 \subsection{The BBBV Theorem}
 It's great that we can get a quadratic speedup with Grover's algorithm, but we were able to get an exponential speedup with Shor's algorithm. So, why can't we get a bigger speedup for unordered search? By now you should have some intuition for the differences between Shor's algorithm and Grover's algorithm. Shor's algorithm provided an exponential speedup by orchestrating a very ``global" phenomenon, involving interference effect that revealed the period of a black-box periodic function. Grover's algorithm let us turn a little amplitude into a bigger amplitude by adding $\sim \frac{1}{\sqrt{N}}$ with each query. It's faster than classical brute-force search, but still laborious (still needing $\mathcal{O}(\sqrt{N})$ time).
 
-We're still hand-waving this issue though. We haven't rule out the possibility of a quantum algorithm that beats Grover, solving unordered search in, say $\sqrt[3]{N}$ or $\log (N)$ queries or whatever. For that we need a key result for 1994 called the BBBV Theorem. This theorem is named for Bennett, Bernstein, Brssard and Vazirani, and proved that Grover's algorithm is indeed asymptotically optimal for the black-box unordered search problem.
+We're still hand-waving this issue though. We haven't rule out the possibility of a quantum algorithm that beats Grover, solving unordered search in, say $\sqrt[3]{N}$ or $\log (N)$ queries or whatever. For that we need a key result for 1994 called the BBBV Theorem~\cite{bennett1997strengths}. This theorem is named for Bennett, Bernstein, Brassard and Vazirani, and proved that Grover's algorithm is indeed asymptotically optimal for the black-box unordered search problem.
 
 
 Note that the BBBV theorem was published in 1994, so it actually predates Grover. Grover's algorithm thus has the rare distinction of being proved to be optimal before it was discovered to exist.
@@ -1221,7 +1221,7 @@ So, the amplitude estimation method achieves quadratic speedup in the total comp
 \end{example}
 
 \section{Amplitude Amplification}
-Grover's algorithm is not restricted to the problem of unstructured search. One immediate application is called amplitude amplification (AA), which is used ubiquitously as a subroutine to achieve quadratic speedups.
+Grover's algorithm is not restricted to the problem of unstructured search. One immediate application is called amplitude amplification (AA)~\cite{brassard2000quantum}, which is used ubiquitously as a subroutine to achieve quadratic speedups.
 
 Let $\ket{\psi_0}$ be prepared by an oracle $U_{\psi_0}$ i.e. $U_{\psi_0}=\ket{0^n}=\ket{\psi_0}$. We have the knowledge that
 \[
@@ -1377,7 +1377,7 @@ Given these considerations, it appears that the principle of quantum search algo
 
 \subsection{The Collision Problem}
 In the simplest version of the so-called Collision problem, we're given quantum black-box oracles access to a function $f:\{1,\ldots,N\}\rightarrow \{1,\ldots,N\}$, where $N$ is even, and we're promised that $f$ is two-to-one. The problem is to find $x$ and $y$ such that $x\neq y$ and $f9x)=f(y)$. Since $f$ is two-to-one, there are lots of collisions to be found and the challenge is just to find one of them. In another version of this problem, we're promised that either $f$ is one-to-one or it's two-to-one, and the problem is to decide which. Clearly if we could solve the search version then we could also solve the decision version, by simply outputting that $f$ is two-to-one if a collision is found or that $f$ is one-to-one if not. Conversely, any lower bound for the decision version implies the same lower bound for the search version (but there's no obvious reduction in the other direction).
-The collision problem often arises in cryptography when we're trying to break collision resistant hash functions. You can think of the collision problem as being a lot like Simon's problem but with less structure or alternatively, as being like the Grover search problem but with more structure.
+The collision problem~\cite{brassard1997quantum} often arises in cryptography when we're trying to break collision resistant hash functions. You can think of the collision problem as being a lot like Simon's problem but with less structure or alternatively, as being like the Grover search problem but with more structure.
 
 With a classical randomized algorithm given black-box access to $f$, $\Theta(\sqrt{N})$ queries are necessary and sufficient to solve the collision problem. Why? The upper bound follows from the famous ``birthday attack". If there are $N$ days in the year, then you only need to ask about $\sqrt{N}$ people before there's an excellent chance that you'll find two with the same birthday. This is because what matters is the number of pairs of people, which grows quadratically with the number of people asked. The lower bound can be proven using the union bound, With a random two-to-one function, each pair has only $a\sim \frac{1}{N}$ .
 

@@ -45,7 +45,7 @@ for all $j=1,2,\ldots,2^n$. The reason why the eigenvalues has the form $e^{2\pi
     \]
     Output: An approximation to $\theta \in [0,1)$.
 \end{problem}
-The Phase Estimation has applications in Shor's Algorithm, solving system of Linear Equations (HHL), Eigenvalue problems, Amplitude estimations, Quantum Counting and Quantum walks.
+The Phase Estimation has applications in Shor's Algorithm, solving system of Linear Equations (HHL)~\cite{harrow2009quantum}, Eigenvalue problems, Amplitude estimations, Quantum Counting and Quantum walks.
 \begin{remark}
     Note that we have made no specific requirements on the precision to which $\theta$ must be approximated. It will turn out that for an arbitrary Quantum circuit $Q$ and eigen vector $\ket{\psi}$, the number $\theta$ can be efficiently approximated by the procedure that we will describe, but only to low precision (to a logarithmic number of bits in the circuit size). However, for certain choices of U it will be possible to achieve much higher precision, and when we apply our methods to factoring this is the case in which we will be interested.
 \end{remark}
@@ -286,7 +286,7 @@ For $p\neq 0$ or $p\neq 1$ the number of samples required i.e.e the number of ci
 \section{Kitaev's Method - for Quantum Phase Estimation}
 \subsection{Idea of the Algorithm}
 The number of measurements needed to estimate $\theta$ to precision $\epsilon$ is $\mathcal{O}(1/\epsilon^2)$.
-A quadratic improvement in precision (i.e.$\mathcal{O}(1/\epsilon)$) can be achieved by means of the quantum phase estimation using Kitaev's method.
+A quadratic improvement in precision (i.e.$\mathcal{O}(1/\epsilon)$) can be achieved by means of the quantum phase estimation using Kitaev's method~\cite{kitaev1995quantum}.
 Assuming that the eigen value can be represented using d bits i.e.,
 \[
 \theta = (.\theta_{d-1}...\theta_0) 
