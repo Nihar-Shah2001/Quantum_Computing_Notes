@@ -15,4 +15,4 @@ updates:
     ignore:
       # The notebooks need Qiskit 1.x: 2.0 removed APIs they use
       - dependency-name: qiskit
-        update-types: ["version-update:semver-major"]
+        versions: [">=2.0"]
