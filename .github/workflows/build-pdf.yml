@@ -42,4 +42,3 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: Foundations_of_Quantum_Computing.pdf
-          generate_release_notes: true

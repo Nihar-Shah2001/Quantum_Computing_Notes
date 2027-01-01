@@ -27,6 +27,9 @@ __pycache__/
 # Explainer videos: kept local until they are ready to publish
 videos/
 
+# Scratch and alternate notebooks: local only
+/notebooks/extras/
+
 # OS / editor
 .DS_Store
 

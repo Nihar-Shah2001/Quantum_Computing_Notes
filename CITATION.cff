@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use this book or any part of it, please cite it as below.
+title: "Foundations of Quantum Computing: Theory and Implementation"
+authors:
+  - family-names: Shah
+    given-names: Nihar
+url: https://github.com/Nihar-Shah2001/Quantum_Computing_Notes
+license: CC-BY-NC-SA-4.0
+preferred-citation:
+  type: book
+  title: "Foundations of Quantum Computing: Theory and Implementation"
+  authors:
+    - family-names: Shah
+      given-names: Nihar
+  year: 2026
+  url: https://github.com/Nihar-Shah2001/Quantum_Computing_Notes
+  notes: Licensed under CC BY-NC-SA 4.0

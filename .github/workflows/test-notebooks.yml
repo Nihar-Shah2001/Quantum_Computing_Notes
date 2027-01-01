@@ -1,0 +1,31 @@
+name: Test notebooks
+
+on:
+  push:
+    branches: [main]
+    paths: ["notebooks/**", ".github/workflows/test-notebooks.yml"]
+  pull_request:
+    paths: ["notebooks/**", ".github/workflows/test-notebooks.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: notebooks/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r notebooks/requirements.txt nbclient ipykernel
+
+      - name: Run every notebook
+        run: python notebooks/run_notebooks.py
