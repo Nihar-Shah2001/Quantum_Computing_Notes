@@ -12,7 +12,7 @@ The QFT is the quantum analog of the classical Discrete Fourier Transform (DFT).
 
 Finally, the QFT can be seen as a generalization of the Hadamard transform. Both produce superpositions, but the QFT introduces complex phases — specifically, powers of the primitive roots of unity, denoted by $\omega$. These phases are what give QFT its distinctive interference patterns and computational power.
 
-In the sections that follow, we begin by establishing the mathematical foundations necessary for understanding the Fourier transform, starting with the concept of roots of unity, which play a central role in the Discrete Fourier Transform (DFT). We then explore various approaches to computing the DFT, beginning with the naive method and progressing to the more efficient Fast Fourier Transform (FFT) algorithm. Building on this, we introduce the Quantum Fourier Transform (QFT), examining its definition, key properties, and several illustrative examples and applications. Both intuitive and rigorous mathematical approaches to efficiently implementing the QFT are discussed in detail along with the compelxity analysis. We also delve into the concept of the Approximate Quantum Fourier Transform (AQFT) and demonstrate the concept of how the Fourier transform can be used to perform operations such as modular addition. Special attention is given to scenarios where measurements occur at the end of quantum circuits, and we analyze how this can lead to simplifications and reductions in computational complexity. Finally, we conclude the chapter with a complete implementation of the Quantum Fourier Transform using Qiskit.
+In the sections that follow, we begin by establishing the mathematical foundations necessary for understanding the Fourier transform, starting with the concept of roots of unity, which play a central role in the Discrete Fourier Transform (DFT). We then explore various approaches to computing the DFT, beginning with the naive method and progressing to the more efficient Fast Fourier Transform (FFT) algorithm. Building on this, we introduce the Quantum Fourier Transform (QFT), examining its definition, key properties, and several illustrative examples and applications. Both intuitive and rigorous mathematical approaches to efficiently implementing the QFT are discussed in detail along with the complexity analysis. We also delve into the concept of the Approximate Quantum Fourier Transform (AQFT) and demonstrate the concept of how the Fourier transform can be used to perform operations such as modular addition. Special attention is given to scenarios where measurements occur at the end of quantum circuits, and we analyze how this can lead to simplifications and reductions in computational complexity. Finally, we conclude the chapter with a complete implementation of the Quantum Fourier Transform using Qiskit.
 
 \section{Mathematical Foundations}
 \subsection{Roots of Unity}
@@ -431,7 +431,7 @@ for which the solutions is $C(QFT_n)=O(N\log_2 N)$.
 
 In the quantum case, we're actually interested in the unitary transformation $\ket{\psi}\rightarrow QFT_n\ket{\psi}$, where $\ket{\psi}$ is a quantum state of $\log_2 N$ qubits. In one sense, our new goal is less ambitious since we don't need the result vector written explicitly in memory anywhere; it only needs to be encoded implicitly in a vector of amplitudes. In another sense, though, our new goal is more ambitious, since we now want to apply a Fourier transform in time polynomial in only $\log_2 N$.
 
-So how do we do it? we can use the same recursion that we used for the FFT, plus the additional observation that the recursion behaves ``linearly" with respect to the quantum states. Let's think of our $\log_2N$ qubits as representing an integer from $0$ to $N-1$ in binary notation and let's order the bits of that integer from most to least signifcant. But let's also reorder the bits, so that the one that was previously the least significant is now the most significant (the analogue of reordering the columns in our recursion for $QFT_n$). Then we can try applying the circuit $QFT_{n-1}$ to the ``first hair" of the number. In other words, we apply $QFT_{n-1}$ to all but (now) most significant bit. This corresponds to applying the matrix (in block notation)
+So how do we do it? we can use the same recursion that we used for the FFT, plus the additional observation that the recursion behaves ``linearly" with respect to the quantum states. Let's think of our $\log_2N$ qubits as representing an integer from $0$ to $N-1$ in binary notation and let's order the bits of that integer from most to least significant. But let's also reorder the bits, so that the one that was previously the least significant is now the most significant (the analogue of reordering the columns in our recursion for $QFT_n$). Then we can try applying the circuit $QFT_{n-1}$ to the ``first hair" of the number. In other words, we apply $QFT_{n-1}$ to all but (now) most significant bit. This corresponds to applying the matrix (in block notation)
 \[
 I_2 \otimes QFT_{n-1} = \begin{bmatrix}
     QFT_{n-1} & 0 \\ 
@@ -1374,7 +1374,7 @@ Thus, this implements $U=e^{\iota\alpha}AXBXC=P_k$. The circuit shown in figure~
 \end{figure}
 
 \subsection{Implementation of SWAP gates}
-Recall the definition of a SWAP gate $\ket{x}\ket{y}\rightarrow \ket{y}\ket{x}$. We will show that the the $2$-qubit SWAP gate can be implemented by a sequence of three CNOT gates appropriately oriented. Recall the action of CNOT gate on a state $\ket{x}\ket{y}\rightarrow \ket{x}\ket{x\oplus y}$. Consider the following decomposition as shown in figure~\ref{fig:decomp_swap}.
+Recall the definition of a SWAP gate $\ket{x}\ket{y}\rightarrow \ket{y}\ket{x}$. We will show that the $2$-qubit SWAP gate can be implemented by a sequence of three CNOT gates appropriately oriented. Recall the action of CNOT gate on a state $\ket{x}\ket{y}\rightarrow \ket{x}\ket{x\oplus y}$. Consider the following decomposition as shown in figure~\ref{fig:decomp_swap}.
 \begin{figure}[ht]
     \centering
     \begin{quantikz}
@@ -1676,7 +1676,7 @@ Finally, we apply the inverse Fourier transform:
     &\frac{1}{\sqrt{N}} \sum_{k=0}^{N-1} e^{2\pi\iota k(x+y)/N} \xrightarrow{QFT_n^{-1}} 
     \frac{1}{N} \sum_{j=0}^{N-1} \sum_{k=0}^{N-1} e^{2\pi\iota k(x+y-j)/N} \ket{j}.
 \end{align*}
-Thus, the probabiltiy of getting the $j$th computational basis state upon measurement will be equal to:
+Thus, the probability of getting the $j$th computational basis state upon measurement will be equal to:
 \begin{equation}
 p_j = |\frac{1}{N}\sum_{k=0}^{N-1}e^{2\pi\iota k(x+y-j)/N}|^2
 \label{eq:prob_pj}
@@ -1961,7 +1961,7 @@ One method to reduce circuit depth is to implement the QFT approximately by igno
     Equal to \texttt{num\_vars() + num\_stretches()}.
 
     \item \textbf{\texttt{num\_input\_vars}}: Number of classical variables marked as circuit inputs.\\
-    This is the legnth of the \texttt{iter\_input\_vars()} iterable. If this is non-zero, \texttt{num\_captured\_vars} must be zero.
+    This is the length of the \texttt{iter\_input\_vars()} iterable. If this is non-zero, \texttt{num\_captured\_vars} must be zero.
 
     \item \textbf{\texttt{num\_parameters}}: The number of parameter objects in the circuit.
 
@@ -1970,7 +1970,7 @@ One method to reduce circuit depth is to implement the QFT approximately by igno
 
     \item \textbf{\texttt{num\_stretches}}: Number of stretches in the circuit. This is the length of the \texttt{iter\_stretches()} iterable.
 
-    \item \textbf{\texttt{num\_vars}}: The number of real-time classical variables in the circuit. Thi is the length of the \texttt{iter\_vars()} iterable.
+    \item \textbf{\texttt{num\_vars}}: The number of real-time classical variables in the circuit. This is the length of the \texttt{iter\_vars()} iterable.
 
     \item \textbf{\texttt{op\_start\_times}}: Returns a list of estimated operation start times (available after scheduling). This attribute computes the estimate starting time of the operations in the scheduled circuit and only works for simple circuits that have no control flow or other classical feed-forward operations. This attribute is enabled once one of scheduling passes runs on the quantum circuit.\\
     \textit{Note:} Works only for simple circuits without control flow or classical feed-forward.\\
@@ -2049,7 +2049,7 @@ ParameterView([ParameterVectorElement(x[0]), ParameterVectorElement(x[1]), \\Par
 \subsubsection{Methods}
 \begin{itemize}
     \item \textbf{\texttt{inverse}}\\
-    \textbf{Description:} \texttt{inverse(anotated=False)} Inverts the circuit.\\
+    \textbf{Description:} \texttt{inverse(annotated=False)} Inverts the circuit.\\
     \textbf{Parameters:}
     \begin{itemize}
         \item \texttt{annotated} (\texttt{bool}): Indicates whether the inverse gate can be implemented as an annotated gate. The value of this argument is ignored, as the inverse of a QFT is an IQFT, which is just another instance of QFT.

@@ -166,7 +166,7 @@ To get back the original input state from the Bell states we can use the followi
     \label{fig:bell-states-rev}
 \end{figure}
 Here, we have used a reverse CNOT gate i.e. inverse of CNOT gate which is the CNOT gate since it's a self-inverse gate (Hermitian and Unitary).
-Then we use the reverse Hadamard gate which is Hadamard Gate on the first qubit and the circuit will give back the original input state. (Hadmard gate is also self-inverse).
+Then we use the reverse Hadamard gate which is Hadamard Gate on the first qubit and the circuit will give back the original input state. (Hadamard gate is also self-inverse).
 \begin{example}
     Verify that the Bell basis forms an orthonormal basis for the two qubit state space.
 
@@ -537,9 +537,9 @@ The final Superdense coding circuit is as shown in the figure \ref{fig:superdens
     \label{fig:superdense-coding}
 \end{figure}
 \begin{example}
-    Suppose $E$ is any positive oeprator acting on Alice's qubit. Show that $\braket{\psi|E\otimes I|\psi}$ takes the same value when $\ket{\psi}$ is any of the four Bell states. Suppose some malovelent third party ('Eve') intercepts Alice's qubit on the way to Bob in the superdense coding protocol. Can eve infer anything about which of the four possible bit strings $00,01,10,11$ Alice is trying to send? If so how, or if not, why not?
+    Suppose $E$ is any positive operator acting on Alice's qubit. Show that $\braket{\psi|E\otimes I|\psi}$ takes the same value when $\ket{\psi}$ is any of the four Bell states. Suppose some malovelent third party ('Eve') intercepts Alice's qubit on the way to Bob in the superdense coding protocol. Can eve infer anything about which of the four possible bit strings $00,01,10,11$ Alice is trying to send? If so how, or if not, why not?
 
-    Since E is a positive operator ($\implies E=E^{\dagger} \quad \text{and} \quad \bra{x}E\ket{x}\geq 0 \quad \forall x$), it is a hermitian matrix (an obseravable) with all real eigen values greater than 0. Thus, E is a measurement operator.
+    Since E is a positive operator ($\implies E=E^{\dagger} \quad \text{and} \quad \bra{x}E\ket{x}\geq 0 \quad \forall x$), it is a hermitian matrix (an observable) with all real eigen values greater than 0. Thus, E is a measurement operator.
         We can write the above expression as,
         \begin{align*}
         \bra{\beta}_{xy}(E\otimes I)\ket{\beta}_{xy}&=\frac{1}{2}\left(\bra{0y}+(-1)^x\bra{1\overline{y}}\right)(E\otimes I)\left(\ket{0y}+(-1)^x\ket{1\overline{y}}\right)\\
@@ -578,7 +578,7 @@ a(x)+b(y)=xy \quad \text{(mod 2)}
 \]
 You can easily check by enumerating cases (using the winning conditions in Table~\ref{tab:chsh_win_lose}) that this equation can't possibly hold for al $4$ values of $x$ and $y$! At best it can hold for $3$ of the $4$ values of $x$ and $y$!, which is exactly what the trivial strategy above (always send back $0$) achieves.
 
-The Bell inequality, in this framework, is just slightly boring statement we proved above. Namely, tha the maximum classical win probability in the CHSH game is $75\%$. bell noticed an additional fact, though. If Alice and Bob have access to a pre-shared Bell pair, $\frac{\ket{00}+\ket{11}}{\sqrt{2}}$, then there's a better strategy. In that case, in fact their maximum probability is 
+The Bell inequality, in this framework, is just slightly boring statement we proved above. Namely, that the maximum classical win probability in the CHSH game is $75\%$. bell noticed an additional fact, though. If Alice and Bob have access to a pre-shared Bell pair, $\frac{\ket{00}+\ket{11}}{\sqrt{2}}$, then there's a better strategy. In that case, in fact their maximum probability is 
 \[
 P=\cos^2\left(\frac{\pi}{8}\right)\approx 85\%
 \]
@@ -601,7 +601,7 @@ The states correspond to a rotation of the standard basis either $\pi/8$ radians
 
 Alice and Bob's measurement strategy is as follows:
 \begin{itemize}
-    \item If $x=0$ then Alice measures in the $\{\ket{0},\ket{1}\}$ basis. If the outcome of Alice's measurement is $\ket{0}$, then she sends back $a=0$. If the oucome of Alice's measurmeent is $\ket{1}$, then she sends back $a=1$.
+    \item If $x=0$ then Alice measures in the $\{\ket{0},\ket{1}\}$ basis. If the outcome of Alice's measurement is $\ket{0}$, then she sends back $a=0$. If the outcome of Alice's measurement is $\ket{1}$, then she sends back $a=1$.
     \item If $x=1$ then Alice measures in the $\{\ket{+},\ket{-}\}$ basis. If the outcome of Alice's measurement is $\ket{+}$, then she sends back $a=0$. If the outcome of Alice's measurement is $\ket{-}$, then she sends back $a=1$.
     \item If $y=0$ then Bob measures in the $\{\ket{\pi/8},\ket{5\pi/8}\}$ basis. If the outcome of Bob's measurement is $\ket{\pi/8}\}$, thenhe sends back $b=0$;. If the outcome of Bob's measurement is $\ket{5\pi/8}$, then he sends back $b=1$.
     \item If $y=1$ then Bob measures in the $\{\ket{-\pi/8},\ket{3\pi/8}\}$ basis. If the outcome of Bob's measurement is $\ket{-\pi/8}$, then he sends back $b=0$, If the outcome of Bob's measurement is $\ket{3\pi/8}$, then he sends back $b=1$.
@@ -650,7 +650,7 @@ The win condition for Alice and Bob when $x=y=1$ is for $a$ and $b$ to have odd 
 So to sum up, in all four cases the quantum protocol achieves a win probability of $\cos^2\left(\frac{\pi}{8}\right)\approx 85\%$, higher than the classical win probability of $75\%$.
 
 \subsection*{CHSH game: Interpretations and Local Realism}
-How does this game relate to hidden-variable theories? Well, if all correlations between the qubits could be explained by stories like ``if anyone asks, we're both 0", then we'd make a firm prediction that Alice and Bob can win the CHSH game with at most $75\%$ probability (because that's how well they can do by pre-sharing arbitrary amounts of classical randomness). This would be consisten with the principle of local realism, which we discussed before. So, if they play the game repeatedly and demonstrate that they can win more than $75\%$ of the time, then we must conclude local realism doesn't hold. Notice that nowhere in this argument did we need to presuppose that quantum mechanics is true.
+How does this game relate to hidden-variable theories? Well, if all correlations between the qubits could be explained by stories like ``if anyone asks, we're both 0", then we'd make a firm prediction that Alice and Bob can win the CHSH game with at most $75\%$ probability (because that's how well they can do by pre-sharing arbitrary amounts of classical randomness). This would be consistent with the principle of local realism, which we discussed before. So, if they play the game repeatedly and demonstrate that they can win more than $75\%$ of the time, then we must conclude local realism doesn't hold. Notice that nowhere in this argument did we need to presuppose that quantum mechanics is true.
 
 Does Alice and Bob's ability to succeed more than $75\%$ of the time mean that they are communicating? Well, we know it's not possible for either to send a signal to the other using the entanglement by the No-communication theorem. One way to understand what's going on is to work out Alice and Bob's density matrices explicitly.
 
@@ -668,9 +668,9 @@ and after Alice measures it's still
     0 & \frac{1}{2}
 \end{bmatrix}
 \]
-So in that sense, no signal has been communicated from Aclie to Bob. Nevertheless, if you knew both Alice's  measurement and its outcome, then you could update Bob's lcocal density matrix to that of a pure state. That shouldn't worry us even classically. even if you condition on what Alice sees then you can change your predictions for Bob.
+So in that sense, no signal has been communicated from Aclie to Bob. Nevertheless, if you knew both Alice's  measurement and its outcome, then you could update Bob's local density matrix to that of a pure state. That shouldn't worry us even classically. even if you condition on what Alice sees then you can change your predictions for Bob.
 
-Imagine a heirarcy of possibilities for what the universe allows. Classical Loacal Realism is at the bottom. here you only ever need to use classical probability theory when you have incomplete information about physical systems, and also signals propagate at most at the speed of light. at the top of the hierarchy is the Faster-Than-Light (FTL) Science-fiction Utopia, where Alice and Bob can communicate instantaneously, can travel faster than light. So when they read pop-science articles about how classical local realism doesn't hold, they think ``OK, then we must live in the FTL sci-fi utopia". Instead, the truth - according to quantum mechanics is somewhere in between these two, and the distinction is so subtle that perhaps no science-fiction write could ever have had imagination to invent it. We live in a world where there's no classical local realism, a purely classical simulation of our universe would have to include FTL communication, but our universe itself does not. Maybe no science function writer ever came up with the possibility simply because it's hard to think of a plot that requires Alice and Bob to win the CHSH game $85\%$ of the time instead of $75\%$!
+Imagine a heirarcy of possibilities for what the universe allows. Classical Local Realism is at the bottom. here you only ever need to use classical probability theory when you have incomplete information about physical systems, and also signals propagate at most at the speed of light. at the top of the hierarchy is the Faster-Than-Light (FTL) Science-fiction Utopia, where Alice and Bob can communicate instantaneously, can travel faster than light. So when they read pop-science articles about how classical local realism doesn't hold, they think ``OK, then we must live in the FTL sci-fi utopia". Instead, the truth - according to quantum mechanics is somewhere in between these two, and the distinction is so subtle that perhaps no science-fiction write could ever have had imagination to invent it. We live in a world where there's no classical local realism, a purely classical simulation of our universe would have to include FTL communication, but our universe itself does not. Maybe no science function writer ever came up with the possibility simply because it's hard to think of a plot that requires Alice and Bob to win the CHSH game $85\%$ of the time instead of $75\%$!
 
 Indeed, experimental violations of the Bell inequality are key piece of evidence that our world is really quantum and is not secretly classical behind the scenes; we know from Bell that the latter possibility would require FTL communication.
 
@@ -776,7 +776,7 @@ Here are some simple examples:
     \ket{\psi_{\pi/4}} &=\ket{+}\\
     \ket{\psi_{-\pi/4}} =\ket{-}
 \end{align*}
-We also have the follwing examples, whic arise in the analysis below:
+We also have the following examples, which arise in the analysis below:
 \begin{align*}
     \ket{\psi_{-\pi/8}} &= \frac{\sqrt{2+\sqrt{2}}}{2}\ket{0}-\frac{\sqrt{2-\sqrt{2}}}{2}\ket{1}\\
     \ket{\psi_{\pi/8}} &= \frac{\sqrt{2+\sqrt{2}}}{2}\ket{0}+\frac{\sqrt{2-\sqrt{2}}}{2}\ket{1}\\
@@ -818,8 +818,8 @@ from qiskit_ibm_runtime import QiskitRuntimeService
 from qiskit_ibm_runtime import SamplerV2 as Sampler
 \end{lstlisting}
 \begin{lstlisting}[language=Python]
-# To run on hardware, selectthe backedn with the fewest number of jobs in the queue
-service = QiskitRuntimeService(channel="ibm_quantum")
+# To run on hardware, select the backend with the fewest number of jobs in the queue
+service = QiskitRuntimeService(channel="ibm_quantum_platform")
 backend = service.least_busy(operational=True, simulator=False)
 backend.name
 \end{lstlisting}
@@ -980,8 +980,8 @@ circuit_isa_00.draw(output="mpl",idle_wires=False,style="iqp")\end{lstlisting}
     We are now required to run the circuit and sample the measurements on the two qubits. Thus for execution we will use the Sampler runtime primitive.
     \begin{lstlisting}[language=Python]
 # TO run on local simulator:
-#1. Use the StatevectorSampler from qiskit.primitves instead
-sampler=Sampler(backend=backend)
+#1. Use the StatevectorSampler from qiskit.primitives instead
+sampler=Sampler(mode=backend)
 sampler.options.default_shots=10_000
 result_00 = sampler.run([circuit_isa_00]).result()
 dist_00 = result_00[0].data.c.get_counts()  

@@ -183,7 +183,7 @@ Hence, the state of the system becomes:
 Now, if we could somehow extract both $x$ and $x \oplus s$ from this state, we could determine the value of $s$ (since $x \oplus (x \oplus s) = s$). But we can only measure the state once, after which it collapses.
 
 
-If we measure in the computational basis we just get either $a$ or $a \oplus s$, neither of which is sufficient to learn anything tabout the value of $s$. We can think of measuring in the computational basis this way: we are getting a random m-bit string, which is devoid of any information about the structure of $f$. So, if we want to make progress than we should definitely not measure the first n qubits in the computational basis.
+If we measure in the computational basis we just get either $a$ or $a \oplus s$, neither of which is sufficient to learn anything about the value of $s$. We can think of measuring in the computational basis this way: we are getting a random m-bit string, which is devoid of any information about the structure of $f$. So, if we want to make progress than we should definitely not measure the first n qubits in the computational basis.
 
 Something remarkable happens if we apply a Hadamard transform (this is due to Fourier sampling) to each of the n qubits before measuring in the computational basis. We can calculate this as shown.
 Now applying hadamard gate on the first n qubits will be:
@@ -577,7 +577,7 @@ from qiskit_ibm_runtime import QiskitRuntimeService
 # backend = AerSimulator()  # Use AerSimulator for local simulation
 
 # To run on IBM Quantum hardware, uncomment the following lines
-service = QiskitRuntimeService(channel="ibm_cloud")
+service = QiskitRuntimeService(channel="ibm_quantum_platform")
 backend = service.least_busy(operational=True, simulator=False)
 backend.name
 \end{lstlisting}
@@ -766,7 +766,7 @@ The following output is produced upon running the code on \texttt{ibm\_brisbane}
 
 As seen in Figure~\ref{fig:simon_hist}, the measurement outcome with the maximum occurrence are the strings $1011$. Due to the Little Endian convention, this corresponds to the strings $s = 1101$ in classical format. This can be done using the following code:
 \begin{lstlisting}[language=Python]
-# Revese the bit order in the keys
+# Reverse the bit order in the keys
 dist_reversed = {key[::-1]: value for key, value in dist.items()}
 #Pick the top 4 keys
 top_keys = sorted(dist_reversed, key=dist_reversed.get, reverse=True)[:4]

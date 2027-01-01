@@ -422,7 +422,7 @@ from qiskit_ibm_runtime import QiskitRuntimeService
 # backend = AerSimulator()  # Use AerSimulator for local simulation
 
 # To run on IBM Quantum hardware
-service = QiskitRuntimeService(channel="ibm_quantum")
+service = QiskitRuntimeService(channel="ibm_quantum_platform")
 backend = service.least_busy(operational=True, simulator=False)
 backend.name
 \end{lstlisting}

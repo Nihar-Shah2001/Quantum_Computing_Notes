@@ -389,7 +389,7 @@ The inner product is a function that takes two vectors as input and returns a sc
     where $\lambda_i^*$ is the complex conjugate of $\lambda_i$.
 \end{example}   
 Inner products of a linear superposition with another vector is the corresponding superposition of inner products if the superposition
-occus in second factor, while it is the superposition with all coefficients conjugated if the superposition occurs in the first factor.
+occurs in second factor, while it is the superposition with all coefficients conjugated if the superposition occurs in the first factor.
 
 \textbf{Another way in which inner product can be thought of is as projections. The inner product $\braket{u|v}$ is the projection 
 of $\ket{v}$ onto $\ket{u}$. Similarly, we can say that the inner product $\braket{v|u}$ is the projection of $\ket{u}$ onto $\ket{v}$. Note that unlike in 
@@ -543,7 +543,7 @@ Given a set of linearly independent vectors $\ket{v_1},\ket{v_2},\ldots,\ket{v_n
 
 \end{proof}
 
-\subsection{Cauchy-Schwarz and Traingle Inequalities}
+\subsection{Cauchy-Schwarz and Triangle Inequalities}
 \begin{theorem}
     The Schwarz inequality: Dot product of two vectors cannot exceed the product of their lengths.
     \[|\braket{V|W}| \leq \sqrt{\braket{V|V}\braket{W|W}}\]
@@ -629,15 +629,15 @@ Quantum Computing.
 \end{definition}
 
 To explain this in more depth. We must know what the operator does to the basis vectors. Then
-to represent this operator in some matrix representation we must first specify the input and ouput basis
-for the matrix to map. In general, the input and ouput basis are the same and they are the same standard orthonormal
+to represent this operator in some matrix representation we must first specify the input and output basis
+for the matrix to map. In general, the input and output basis are the same and they are the same standard orthonormal
 basis that we use (i.e. $\ket{1}=1,0,0,\ldots,0$, $\ket{2}=0,1,0,\ldots,0$ and so on). 
 Thus, the matrix representation of the operator in this basis will be given as follows:
 \[ [A]=\begin{pmatrix} \braket{1'|A|1} & \braket{1'|A|2} & \ldots & \braket{1'|A|n} \\ \braket{2'|A|1} & \braket{2'|A|2} & \ldots & \braket{2'|A|n} \\ \vdots & \vdots & \ddots & \vdots \\ \braket{m'|A|1} & \braket{m'|A|2} & \ldots & \braket{m'|A|n} \end{pmatrix} \]
 
 this indicates that the input basis here is chosen as $\ket{1},\ket{2},\ldots,\ket{n}$ and the output basis is chosen as $\ket{1'},\ket{2'},\ldots,\ket{m'}$.
 Note that the jth column represents the components of the jth transformed basis vector $\ket{j'}=A\ket{j}$. 
-Thus the value $\bra{i'}A\ket{j}$ is a scalar value which is the component of the jth basis vector $\ket{j}$ after being transformed by the action of opertor 
+Thus the value $\bra{i'}A\ket{j}$ is a scalar value which is the component of the jth basis vector $\ket{j}$ after being transformed by the action of operator 
 A to $A\ket{j}$ on the ith transformed basis vector $\ket{i'}$.
 
 Generally for the purpose of this notes and for the most of the applications we assume the input and output basis to 
@@ -650,7 +650,7 @@ clarity.
 \textbf{(Matrix representations: example)}
     Suppose V is a vector space with basis vectors $\ket{0}$ and $\ket{1}$, and A is a linear operator from
     V to V such that $A\ket{0}=\ket{1}$ and $A\ket{1}=\ket{0}$. Find the matrix representation of A in the basis $\ket{0}$ and $\ket{1}$ 
-    (since it doesn't say input and ouput basis, we assume that the input and ouput basis are the same and they are $\ket{0}$ and $\ket{1}$).
+    (since it doesn't say input and output basis, we assume that the input and output basis are the same and they are $\ket{0}$ and $\ket{1}$).
     Also find the matrix representation of A in the basis $\ket{+}=\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ and $\ket{-}=\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$
     represented in the standard orthonormal basis. Note that the basis $\ket{+}$ and $\ket{-}$ are orthonormal.
 
@@ -908,7 +908,7 @@ i.e. $U^{\dagger}=U^{-1}$\\
 \subsubsection{Unitarily Diagonziable}
 \begin{definition}
 Unitarily Diagonizable: A matrix $A$ is said to be unitarily diagonizable if there exists a unitary matrix $U$ such that $U^{\dagger}AU=D$ where $D$ is a diagonal matrix.
-Here, U is a unitary matri whose columns are the orthonormal eigen vectors of A. The matrix D is a diagonal matrix whose entries are the eigen values of A corresponding to the 
+Here, U is a unitary matrix whose columns are the orthonormal eigen vectors of A. The matrix D is a diagonal matrix whose entries are the eigen values of A corresponding to the 
 eigen vectors of A written in U.
 \textbf{Note that the matrix is diagonal in the basis of the eigen vectors of the matrix A.}
 Note that any matrix with n (n is the dimension of the square matrix) linearly independent Eigen vectors can be written as:
@@ -1050,7 +1050,7 @@ In general, we represent eigen value as $\omega$ and the corresponding eigen vec
     \[
     P^2=P\cdots P=\left(\sum_{i=1}^k \ket{i}\bra{i}\right) \left(\sum_{i'=1}^k \ket{i'}\bra{i'}\right) = \sum_{i=1}^k \sum_{i'=1}^k \ket{i}\delta_{ii'}\bra{i'}=\sum_{i=1}^k \ket{i}\bra{i}=P
     \]
-    where in the fourth/fifth equality we use the orthonormality of the basis to collaps the double sum.
+    where in the fourth/fifth equality we use the orthonormality of the basis to collapse the double sum.
 \end{example}
 \begin{example}
     Consider the Rotation operator $R(\vec{\theta})$ which rotates any vector by an angle $\frac{\vec{\theta}}{|\theta|}$ about the $\vec{\theta}$ axis.
@@ -1128,13 +1128,13 @@ In general, we represent eigen value as $\omega$ and the corresponding eigen vec
 \end{itemize}
 \begin{definition}
 \textbf{Geometric Multiplicity: }
-The number of linearly indepndent Eigen vectors associated with a particular $\lambda$ is called
+The number of linearly independent Eigen vectors associated with a particular $\lambda$ is called
 the Geometric multiplicity. Suppose
 $\lambda_i$ has geometric multiplicity k $\implies GM(\lambda_i)=k$ means that k linearly independent eigen vectors exist corresponding 
 to eigen value $\lambda$. These vectors form a vector space which is called Eigen Space. In the eigen space all the vectors are only scaled by $\lambda_i$ and not rotated.
 \end{definition}
 \begin{definition} \textbf{Algebraic Multiplicity: }
-The mupltiplicity of $\lambda$ as a root of the characteristic equation $P_A(x)=0$ is called the algebraic multiplicity. Suppose $\lambda_i$ has algebraic multiplicity k $\implies AM(\lambda_i)=k$ means that $\lambda_i$ is a root of the characteristic equation of multiplicity k.\\
+The multiplicity of $\lambda$ as a root of the characteristic equation $P_A(x)=0$ is called the algebraic multiplicity. Suppose $\lambda_i$ has algebraic multiplicity k $\implies AM(\lambda_i)=k$ means that $\lambda_i$ is a root of the characteristic equation of multiplicity k.\\
 where n is the dimension of the matrix.
 \end{definition}
 For any matrix A, the algebraic multiplicity of an eigen value is always greater than or equal to the geometric multiplicity.\\
@@ -1149,8 +1149,8 @@ will be less than or equal to the $AM(\lambda_i)$ i.e. $GM(\lambda_i)\leq AM(\la
     A Hermitian Matrix is always Unitarily Diagonalizable i.e. it has n linearly independent Eigen vectors. (AM($\lambda_i$)=GM($\lambda_i$)) for all $\lambda_i$.
 \end{theorem}
 \begin{proof}
-    Let A be a Hermitian matrix. Let the gemetric multiplicity for some eigen value of A be r ($<n$) where n is the dimension of the matrix.
-    Thus, $GM(\lambda)=r$. Thus, we can find r linearly independent eigen vectors (say $\{\ket{v_1},\ket{v_2},\ldots,\ket{v_r}\}$) correspoding to $\lambda$.
+    Let A be a Hermitian matrix. Let the geometric multiplicity for some eigen value of A be r ($<n$) where n is the dimension of the matrix.
+    Thus, $GM(\lambda)=r$. Thus, we can find r linearly independent eigen vectors (say $\{\ket{v_1},\ket{v_2},\ldots,\ket{v_r}\}$) corresponding to $\lambda$.
     Let,
     \[V^E=\begin{bmatrix} \vdots & \vdots & \vdots & \vdots \\ \ket{v_1} & \ket{v_2} & \ldots & \ket{v_r} \\ \vdots & \vdots & \vdots & \vdots \end{bmatrix}\]
     which is the set of Linearly Independent Orthogonal Eigen vectors.
@@ -1186,7 +1186,7 @@ will be less than or equal to the $AM(\lambda_i)$ i.e. $GM(\lambda_i)\leq AM(\la
     This is done using proof by contradiction.\\
     Let $\lambda$ be a root of $det(C-zI)$. Thus,
     \[Cu=\lambda u\]
-    where $u \in \mathbb{C}^{m-r}$ is an eignen vector of C. Thus, we can write $\hat{u} \in \mathbb{C}^m$ as:
+    where $u \in \mathbb{C}^{m-r}$ is an eigenvector of C. Thus, we can write $\hat{u} \in \mathbb{C}^m$ as:
     \[\hat{u}=\begin{bmatrix} 0 \\ \vdots \\ 0 \\ u_{r+1} \\ \vdots \\ u_n \end{bmatrix}\]
     Now,
     \[V^{\dagger}AV \hat{u}=M\hat{u}=\begin{bmatrix} \lambda & & & & & 0 & \ldots & 0 \\ & \lambda & & & & 0 & \ldots & 0 \\ & & \lambda & & & 0 & \ldots & 0 \\ & & & \ddots & & \vdots & \vdots & \vdots \\ & & & & \lambda & 0 & \ldots & 0 \\ 0 & 0 & 0 & \ldots & 0 & c_{r+1,r+1} & \ldots & c_{n,r+1} \\ 0 & 0 & 0 & \ldots & 0 & \vdots & \vdots & \vdots \\ 0 & 0 & 0 & \ldots & 0 & c_{r+1,n} & \ldots & c_{n,n} \end{bmatrix}\begin{bmatrix} 0 \\ \vdots \\ 0 \\ u_{r+1} \\ \vdots \\ u_n \end{bmatrix}=\begin{bmatrix} 0 \\ \vdots \\ 0 \\ \lambda u_{r+1} \\ \vdots \\ \lambda u_n \end{bmatrix}\]
@@ -1204,7 +1204,7 @@ will be less than or equal to the $AM(\lambda_i)$ i.e. $GM(\lambda_i)\leq AM(\la
 
 \subsection{Spectral Decomposition}
 \begin{theorem} 
-    Any normal operator M on a vector space V is diaongal with repspect to some orthonormal basis for V. 
+    Any normal operator M on a vector space V is diaongal with respect to some orthonormal basis for V. 
     Conversely, any diagonizable operator is normal.
 \end{theorem}
 This means that M can be written as a sum of orthogonal projection operators onto the eigenspaces of M where $\ket{\lambda_i}$ are 
@@ -1218,7 +1218,7 @@ an outer product representation. Thus,
 where V is the matrix of orthogonal eigen vectors, $\Lambda$ is a diagonal matrix of corresponding eigen values.
 
 \begin{example}
-    Prove the the matrix
+    Prove the matrix
     \[
     \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}
     \]
@@ -1310,7 +1310,7 @@ since $Z$ has eigenvectors $\ket{0}$ and $\ket{1}$.
     \[ e^A=I+A+\dfrac{A^2}{2!}+\dfrac{A^3}{3!}+\ldots = \sum_{i=0}^{\infty} \dfrac{A^n}{n!}\]
     Note that $A$ must be a square matrix in order for the matrix multiplications and additions to be defined.
 \end{example}
-Note that matrix exponential is defined for all the kinds of matrices and not necessarily for Normal matrices or non-defective matrices (matrices with the full set of eigenvectors). A matrix to the 0th power is Identity matrix. Note that as we go for larger and larger powers of matrices it goes to null matrix. As we take highr and higher matrix powers we approach a stable value of a matrix (i.e. all the entries in the matrix reach a stable value).
+Note that matrix exponential is defined for all the kinds of matrices and not necessarily for Normal matrices or non-defective matrices (matrices with the full set of eigenvectors). A matrix to the 0th power is Identity matrix. Note that as we go for larger and larger powers of matrices it goes to null matrix. As we take higher and higher matrix powers we approach a stable value of a matrix (i.e. all the entries in the matrix reach a stable value).
 \begin{example}
     Consider the matrix $A$ which does not have n independent eigen vectors.
     \[
@@ -1542,7 +1542,7 @@ Note that here $\lambda_{max}$ and $\lambda_{min}$ are in the absolute sense.
 \section{Tensor Products}
 It is a method for combining two vector spaces to obtain a new larger vector space. 
 \begin{definition}
-    Suppose V and W are vector spaces of dimensions m and n respectively. For convinence we also suppose that V and W are Hilbert Spaces. Then,
+    Suppose V and W are vector spaces of dimensions m and n respectively. For convenience we also suppose that V and W are Hilbert Spaces. Then,
     $V \otimes W$ (read as V tensor W) is a vector space of dimension $mn$ such that any vector in $V \otimes W$ can be written as a linear combination of the tensor products of the vectors in V and W. i.e 
     The elements of $V \otimes W$ are linear combination of 'tensor products' $\ket{v} \otimes \ket{w}$ of elements $\ket{v}$ of $V$ and $\ket{w}$ of $W$. For example, if $\ket{i}$ and 
     $\ket{j}$ are orthonormal bases for the spaces V and W then $\ket{i} \otimes \ket{j}$ is a basis fr $V \otimes W$. Note that we often use abbreviated notations $\ket{v}\ket{w},\ket{v,w}$ 
@@ -1676,7 +1676,7 @@ In this representation terms like $a_11B$ denote p by q matrices whose entries a
 \end{example}
 
 \begin{example}
-    Say $\ket{\alpha}=3\ket{0}+\iota\ket{1}$ and $\ket{\beta}=\ket{00}+2 \ket{10}+7\ket{11}$ the the outer product $\ket{\alpha}\bra{\beta}$ is given as:
+    Say $\ket{\alpha}=3\ket{0}+\iota\ket{1}$ and $\ket{\beta}=\ket{00}+2 \ket{10}+7\ket{11}$ the outer product $\ket{\alpha}\bra{\beta}$ is given as:
     \[ \ket{\alpha}\bra{\beta}=(3\ket{0}+\iota\ket{1})(\bra{00}+2\bra{10}+7\bra{11})\] 
     \[ =3\ket{0}\bra{00}+6\ket{0}\bra{10}+21\ket{0}\bra{11}+\iota\ket{1}\bra{00}+2\iota\ket{1}\bra{10}+7\iota\ket{1}\bra{11}\] 
     In matrix form, it can be written as:
@@ -1765,7 +1765,7 @@ Thus,
 \[ ac=\frac{1}{2}, ad=0, bc=-\frac{\iota}{2}, bd=\frac{1}{\sqrt{2}} \]
 Thus, $a=\frac{1}{\sqrt{2}}, b=0, c=1, d=\frac{1}{\sqrt{2}}$. Thus, the tensor product can be factorized as $\ket{\psi}=\frac{1}{\sqrt{2}}\ket{0}\ket{1}+\frac{1}{\sqrt{2}}\ket{1}\ket{1}$.
 
-Consider a $\ket{\psi}=\frac{1}{\sqrt{2}}\ket{00}+\frac{1}{\sqrt{2}}\ket{01}$, then we can factorize the tensor product by foolowing the following procedure.
+Consider a $\ket{\psi}=\frac{1}{\sqrt{2}}\ket{00}+\frac{1}{\sqrt{2}}\ket{01}$, then we can factorize the tensor product by following the following procedure.
 Assume that the $\ket{\psi}=\ket{\phi}\ket{\chi}$ where $\ket{\phi}=a\ket{0}+b\ket{1}$ and $\ket{\chi}=c\ket{0}+d\ket{1}$ are vectors in the spaces V and W respectively. Then we can write:
 \[ \ket{\psi}=\ket{\phi}\otimes \ket{\chi}=\ket{\phi}\ket{\chi}=\ket{\phi\chi}=(a\ket{0}+b\ket{1})(c\ket{0}+d\ket{1})=ac\ket{00}+ad\ket{01}+bc\ket{10}+bd\ket{11} \]
 Now equating it with $\ket{\psi}$ we get:
@@ -1825,7 +1825,7 @@ Thus, the multiplication of complex numbers is the same as the multiplication of
     \item Scalar Multiplication: $\alpha(z_1z_2)=\alpha z_1z_2$
     \item Scalar Multiplication: $(\alpha+\beta)z=\alpha z+\beta z$
     \item Scalar Multiplication: $\alpha(\beta z)=(\alpha \beta)z$
-    \item Existence of multiplicative idenetity: $1z=z$
+    \item Existence of multiplicative identity: $1z=z$
     \item Existence of Multiplicative inverse: $z\neq 0 \implies \dfrac{1}{z}=\dfrac{{z*}}{z\bar{z}}$
 \end{itemize}
 
@@ -2379,7 +2379,7 @@ Euclid's algorithm and the Chinese remainder theorem are two of the signal trium
     Suppose $p$ is prime and $k$ is an integer in the range $1$ to $\binom{p}{k}$.
 \end{lemma}
 \begin{proof}
-    Consider the identitiy
+    Consider the identity
     \[
     p(p-1)\ldots (p-k+1) = \binom{p}{k} k!
     \]
@@ -2434,7 +2434,7 @@ Fermat's little theorem ha the following beautiful generalization, due to Euler:
     Suppose $a$ is co-prime to $n$. Then $a^{\varphi(n)}=1 (\text{mod }n)$.
 \end{theorem}
 \begin{proof}
-    We firs tshow by induction on $\alpha$ that $a^{\varphi(p^{\alpha})} = 1 (\text{mod }p^{\alpha})$. For $\alpha=1$ the result is just Fermat's little theorem. Assume the result is true for $\alpha \geq 1$, so
+    We first show by induction on $\alpha$ that $a^{\varphi(p^{\alpha})} = 1 (\text{mod }p^{\alpha})$. For $\alpha=1$ the result is just Fermat's little theorem. Assume the result is true for $\alpha \geq 1$, so
     \[
     a^{\varphi(p^{\alpha})} = 1 +kp^{\alpha}
     \]
@@ -2469,7 +2469,7 @@ Suppose $N$ is a positive integer, and $x$ is co-prime to $N$, $1\leq x <N$. The
 
     We know that from Euler's generalization of Fermat's little theorem that $a^{\varphi(N)} = 1 (\text{mod }N)$ where $a$ is co-prime to $N$. Now given that 
 \end{example}
-The reduction of factoring to to order finding proceeds in two basic steps. The first step is to show that we can compute a factor of $N$ if we can find a non-trivial solution $x\neq 1$(mod $N$) to the equation $x^2 = 1$(mod $N$). The second step is to show that a randomly chosen $y$ co-prime to $N$ is quite likely to have an order $r$ which is even, and such that $y^{r/2} \neq \pm1$ (mod $N$), and thus $x=y^{r/2}$(mod $N$) is a solution to $x^2=1$(mod $N$).
+The reduction of factoring to order finding proceeds in two basic steps. The first step is to show that we can compute a factor of $N$ if we can find a non-trivial solution $x\neq 1$(mod $N$) to the equation $x^2 = 1$(mod $N$). The second step is to show that a randomly chosen $y$ co-prime to $N$ is quite likely to have an order $r$ which is even, and such that $y^{r/2} \neq \pm1$ (mod $N$), and thus $x=y^{r/2}$(mod $N$) is a solution to $x^2=1$(mod $N$).
 
 \begin{theorem}
     Suppose $N$ is a composite number $L$ bits long, and $x$ is a non-trivial solution to the equation $x^2=1$(mod $N$) in the range $1\leq x \leq N$, that is, neither $x =1$(mod $N$) nor $x=N-1=-1$(mod $N$). Then at least one of $gcd(x-1,N)$ and $gcd(x+1,N)$ is a non-trivial factor of $N$ that can be computed using $\mathcal{O}(L^3)$ operations.
@@ -2482,7 +2482,7 @@ The reduction of factoring to to order finding proceeds in two basic steps. The 
     Let $p$ be an odd prime. Let $2^d$ be the largest power of $2$ dividing $\varphi(p^{\alpha})$. Then with probability exactly one-half $2^d$ divides the order modulo $p^{\alpha}$ of a randomly chosen element of $\mathbf{Z}_{p^{\alpha}}^*$.
 \end{lemma}
 \begin{proof}
-    Note that $\varphi(p^\alpha)=p^{\alpha-1}(p-1)$ is even, since $p$ is odd, and thus $d \geq 1$. by theorem that there for an odd prime $p$, $\alpha$ a positive integer, $\mathbf{Z}_{p^{\alpha}}^*$ is cyclic, there exists a generator $g$ for $\mathbf{Z}_{p^{\alpha}}^*$, so an arbitrary element may be written in the form $g^k$(mod $p^{\alpha})$ for some $k$ in the range $1$ through $\varphi(p^{\alpha})$. Let $r$ be the order of $g^k$ modulo $p^{\alpha}$ and conside two cases. the first case when $k$ is odd. from $g^{kr}=1$(mod $p^{\alpha})$ we deduce that $\varphi(p^{\alpha})|kr$, and thus $2^d|r$, since $k$ is odd. The second case is when $k$ is even.
+    Note that $\varphi(p^\alpha)=p^{\alpha-1}(p-1)$ is even, since $p$ is odd, and thus $d \geq 1$. by theorem that there for an odd prime $p$, $\alpha$ a positive integer, $\mathbf{Z}_{p^{\alpha}}^*$ is cyclic, there exists a generator $g$ for $\mathbf{Z}_{p^{\alpha}}^*$, so an arbitrary element may be written in the form $g^k$(mod $p^{\alpha})$ for some $k$ in the range $1$ through $\varphi(p^{\alpha})$. Let $r$ be the order of $g^k$ modulo $p^{\alpha}$ and consider two cases. the first case when $k$ is odd. from $g^{kr}=1$(mod $p^{\alpha})$ we deduce that $\varphi(p^{\alpha})|kr$, and thus $2^d|r$, since $k$ is odd. The second case is when $k$ is even.
 
     Then
     \[
@@ -2509,7 +2509,7 @@ We define the $n$th convergent $(0\leq n\leq N)$ to this continued fraction to b
     Suppose $x$ is a rational number greater than or equal to one. Then $x$ has a represented as a continued fraction, $x=[a_0,\ldots,a_N]$, which may be found by the continued fractions algorithm.
 \end{theorem}
 \begin{proof}
-    The continued fractions algorithm is best understood by example. Suppose we are trying to decompose $31/13$ as a continued fraction. The first step of the ontinued fraction is to split $31/13$ into its integer and fractional part,
+    The continued fractions algorithm is best understood by example. Suppose we are trying to decompose $31/13$ as a continued fraction. The first step of the continued fraction is to split $31/13$ into its integer and fractional part,
     \[
     \frac{31}{13}=2+\frac{5}{13}
     \]

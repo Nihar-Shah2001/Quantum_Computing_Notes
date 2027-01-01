@@ -10,6 +10,7 @@ build/
 *.lot
 *.out
 *.synctex.gz
+*.synctex(busy)
 *.toc
 *-NMS.log
 *-blx.bib
@@ -35,3 +36,4 @@ videos/
 /NC_Reference_Books
 /qiskit-textbook-main
 /Presentations
+/third_party

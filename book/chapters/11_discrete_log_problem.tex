@@ -53,7 +53,7 @@ For the discrete exp problem, the input is $(p,g,r)$, where
 \end{itemize}
 And the output is: $exp_g(r)$, which is $g^r$.
 
-How hard is it to compute this function? of course, $g^r$ is equal to $g$ multiplied by itself $r$ times. So $exp_g(r)$ can obviously computed by $r$ multiplications (the precise number is actually $r-1$). But $r$ is an $n$-bit number, so $r$ can be roughly as large as $2^n$. That's an exponentially large number of multiplcation operations!. Using this approach, the circuit size would be exponential in $n$. But there's a simple trick for doing this more efficiently, called repeated squring trick.
+How hard is it to compute this function? of course, $g^r$ is equal to $g$ multiplied by itself $r$ times. So $exp_g(r)$ can obviously computed by $r$ multiplications (the precise number is actually $r-1$). But $r$ is an $n$-bit number, so $r$ can be roughly as large as $2^n$. That's an exponentially large number of multiplication operations!. Using this approach, the circuit size would be exponential in $n$. But there's a simple trick for doing this more efficiently, called repeated squaring trick.
 
 \subsection{Repeated Squaring Trick}
 \label{subsec:repeated_squaring_trick}
@@ -171,7 +171,7 @@ How do we solve
 
  Notice all the one-qubit Hadamard gates in the simon's circuit. Come to think of it, the Hadamard gate has been a very prominent part of every quantum algorithm and communication protocol that we've seen so far. For Simon mod $m$, the registers are not binary. A unitary operation on an $m$-dimensional register is an $m \times m$ matrix. it turns out that the hadamard transform has a natural $m$-dimensional generalization, the Fourier transform $F_m$, which will be explained in the later chapters.
 
- The algorithm for the Simon mod $m$ problem will be based on a quatnum circuit similar to the one in figure~\ref{fig:simon_circ}, but with Fourier transforms in place of hadamard transforms.
+ The algorithm for the Simon mod $m$ problem will be based on a quantum circuit similar to the one in figure~\ref{fig:simon_circ}, but with Fourier transforms in place of hadamard transforms.
  \begin{figure}[ht]
      \centering
      \begin{quantikz}
@@ -241,11 +241,11 @@ Pr[(b_1,b_2)]=\begin{cases}
 \]
 Therefore the output of the circuit in figure~\ref{fig:simonmodm_example} is a uniformly random sample from the set $\{(b_1,b_2)\in\mathbb{Z}_m\times \mathbb{Z}_m : b_1r_1+b_2r_2=0\}$, which we loosely call the orthogonal complement of $(r_1,r_2)$.
 
-All of the preceeding analysis generalizes in a straightforward way from two dimensions to $d$ dimensions. In that case, output from the first $d$ registers is a uniformly random element of the set $\{b\in\mathbb{Z}_m^d: b\cdot r=0\}$(the orthogonal complement of r).
+All of the preceding analysis generalizes in a straightforward way from two dimensions to $d$ dimensions. In that case, output from the first $d$ registers is a uniformly random element of the set $\{b\in\mathbb{Z}_m^d: b\cdot r=0\}$(the orthogonal complement of r).
 As with Simon;s algorithm, after repeated runs of the circuit, we obtain several $b$'s, from which we can hope to deduce $r$ by solving a system of linear equations in mod $m$ arithmetic.
 
 \subsection{Returning to the discrete log problem}
-Now that we've analyzed te Simon mod $m$ problem, let's get back to the original problem that we're encountered with, which is the discrete log problem. The input is: $p$, an $n$-bit prime number; $g$, a generator of $\mathbb{Z}_p^*$; and $s$, an element of $\mathbb{Z}_p^*$ (all three inputs are binary of length $n$). And the goal to produce $\log_g(s)$, which is the unique $r\in\mathbb{Z}_{p-1}$ for which $s=g^r$.  
+Now that we've analyzed the Simon mod $m$ problem, let's get back to the original problem that we're encountered with, which is the discrete log problem. The input is: $p$, an $n$-bit prime number; $g$, a generator of $\mathbb{Z}_p^*$; and $s$, an element of $\mathbb{Z}_p^*$ (all three inputs are binary of length $n$). And the goal to produce $\log_g(s)$, which is the unique $r\in\mathbb{Z}_{p-1}$ for which $s=g^r$.  
 
 The reason why we turned our attention to the Simon mod $m$ problem is that there is a special Shor function that satisfies the Simon mod $m$ property (with $m$ set to $p-1$), and a solution to that instance of Simon mod $p-1$ yields $r=\log_g(s)$.
 
@@ -268,7 +268,7 @@ That's the overall idea behind Shor;s algorithm for the discrete log problem.
 \subsubsection{How to extract $r$}
 One loose end is that covers technicalities in extracting $r$ from repeated runs of the circuit in figure~\ref{fig:simonmodm_circ}. As was done for the original Simon problem, we can set up a system of linear equations in mod $m$ arithmetic. However, a complication arises when $\mathbb[{Z}_m$ is not a field and in fact, it's not a field in our case of interest, where $m=p-1$ for a prime $p$.
 
-Recall that, for DLP, the quanutm circuit in figure~\ref{fig:simonmodm_circ} produces a uniformly random sample $(b_1,b_2)$ such that
+Recall that, for DLP, the quantum circuit in figure~\ref{fig:simonmodm_circ} produces a uniformly random sample $(b_1,b_2)$ such that
 \[
 (b_1,b_2)\cdot (r,1)=0 \qquad (\bmod p-1)
 \]

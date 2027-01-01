@@ -1,12 +1,12 @@
 \chapter{Qubits and quantum gates}
 A qubit is a two-dimensional quantum system. The state of a qubit can be represented as a vector in a two-dimensional complex vector space. In this chapter we explore quantum computation in detail. This chapter develops the fundamental principles of quantum computation, and establishes the basic building blocks for quantum circuits a universal language for describing sophisticated quantum computations. This chapter will introduce the fundamental model of quantum computation, the quantum circuit model and the concept that there exists a small set of gates which are universal, that is, any quantum computation whatsoever can be expressed in those gates along with some basic results of quantum computation. 
 
-Many interesting problems are impossible to solve on a classical computer, not because they are in principle insoluble, but because of the astronomical resources required to solve realistic cases of the problem, The spectacular promise of quantum computers is to enable new algorithms which render feasible problems requiring exorbitant resources for their solution on a classical computer. Two broad classes of quantum algorithms are known which fulfill this promise. The first class of algorithms is based upon Shor's quantum Fourier transform, and includes remarkable algorithms for solving the factoring and discrete logarithm problems, providing an exponential speedup over the best known classical algorithms. The second class of algorithms is based upon Grover's algorithm for performing quantum searching. These prodes a less strinig but 
+Many interesting problems are impossible to solve on a classical computer, not because they are in principle insoluble, but because of the astronomical resources required to solve realistic cases of the problem, The spectacular promise of quantum computers is to enable new algorithms which render feasible problems requiring exorbitant resources for their solution on a classical computer. Two broad classes of quantum algorithms are known which fulfill this promise. The first class of algorithms is based upon Shor's quantum Fourier transform, and includes remarkable algorithms for solving the factoring and discrete logarithm problems, providing an exponential speedup over the best known classical algorithms. The second class of algorithms is based upon Grover's algorithm for performing quantum searching. These prodes a less string but 
 
 
 Why are there so few quantum algorithms known which are better than their classical counterparts? The answer is that coming up with good quantum algorithm seems to be a difficult problem. There are at least two reasons for this. First, algorithm design, be it classical or quantum is not easy. The history of algorithms shows us that considerable ingenuity is often required to come up with near optimal algorithms, even for apparently simple problems, like the multiplication of two numbers. Finding good quantum algorithm is made doubly difficult because of the additional constraint that we want our quantum algorithms to be better than the best known classical algorithm. A second reason for the difficult for finding good quantum algorithms is that our intuitions are better adapted to the classical world that they are to the quantum world. If we think about our problems using our native intuition, then the algorithms we come up with are going to be classical algorithms. It takes special insights and special tricks to come up with good quantum algorithms.
 
-To quantify the cost we use the total number of gates required, or the circuit depth. The circuit language also comes with a toolbox of tricks that simpifies algorithm design and provides ready conceptual understanding.
+To quantify the cost we use the total number of gates required, or the circuit depth. The circuit language also comes with a toolbox of tricks that simplifies algorithm design and provides ready conceptual understanding.
 
 \section{Phase}
 `Phase' is a commonly used term in quantum mechanics, with several different meanings dependent upon context. At this point it is convenient to review a couple of these meaning. Consider, for example, the state $e^{\iota \theta}\ket{\psi}$, where $\ket{\psi}$ is a state vector, and $\theta$ is a real number. We say that the state $e^{\iota \theta}$ is equal to $\ket{\psi}$, up to a global phase factor $e^{\iota \theta}$. It is interesting to note that the statistics of measurement predicted for these two states are the same. To see this, suppose $M_m$ is a measurement operator associated to some quantum measurement, and note that the respective probabilities for outcome $m$ occurring are $\bra{\psi}M_m^{\dagger}M_m\ket{\psi}$ and $\bra{\psi}e^{-\iota \theta}M_m^{\dagger} M_m e^{\iota \theta} \ket{\psi}=\bra{\psi}M_m^{\dagger}M_m\ket{\psi}$. Therefore, from an observational point of view these two states are identical. For this reason we may ignore global phase factors are being irrelevant to the observed properties of the physical system.
@@ -15,7 +15,7 @@ There is another king of phase known as the relative phase, which has quite a di
 \[
 \frac{\ket{0}+\ket{1}}{\sqrt{2}}\quad \text{and} \quad \frac{\ket{0}-\ket{1}}{\sqrt{2}}
 \]
-In the first state the amplitude of $\ket{1}$ is $\frac{1}{\sqrt{2}}$. For the second state the amplitude is $-\frac{1}{\sqrt{2}}$. In each case the magnitude of the amplitude is the same, but they differ in sign. More generally, we say that two amplitudes, $a$ and $b$, differ by a relative phase if there is a real $\theta$ such that $a=exp(\iota \theta)b$. More generally still,two sates are said to differ by a relative phase factor in some basis if each of the amplitudes in that basis is related by such a phase factor. For example, the two states displayed above are the same up to a relative phase shift because the $\ket{0}$ amplitudes are identical (a relative phase factor of $1$), and the $\ket{1}$ amplitudes differ only by a relative phase factor of $-1$. The difference between relative phase factors and global phase factors is that for the relative phase factors the phase factors may vary from amplitude to amplitude. This makes the relative phase a basis-dependent concept unlike global phase. As a result, states which differ only by relative phases in some basis give rise to physically observable differences in measurement statistics, and it is not possible to regard these states as physically equivalent, as we do with states differing by a global phase factor.
+In the first state the amplitude of $\ket{1}$ is $\frac{1}{\sqrt{2}}$. For the second state the amplitude is $-\frac{1}{\sqrt{2}}$. In each case the magnitude of the amplitude is the same, but they differ in sign. More generally, we say that two amplitudes, $a$ and $b$, differ by a relative phase if there is a real $\theta$ such that $a=exp(\iota \theta)b$. More generally still, two states are said to differ by a relative phase factor in some basis if each of the amplitudes in that basis is related by such a phase factor. For example, the two states displayed above are the same up to a relative phase shift because the $\ket{0}$ amplitudes are identical (a relative phase factor of $1$), and the $\ket{1}$ amplitudes differ only by a relative phase factor of $-1$. The difference between relative phase factors and global phase factors is that for the relative phase factors the phase factors may vary from amplitude to amplitude. This makes the relative phase a basis-dependent concept unlike global phase. As a result, states which differ only by relative phases in some basis give rise to physically observable differences in measurement statistics, and it is not possible to regard these states as physically equivalent, as we do with states differing by a global phase factor.
 
 \begin{example}
     Express the states $(\ket{0}+\ket{1})/\sqrt{2}$ and $(\ket{0}-\ket{1})/\sqrt{2}$ in a basis in which they are not the same up to a relative phase shift.
@@ -170,7 +170,7 @@ From figure \ref{fig:bloch_sphere} we can see that to convert from polar to cart
 \[
     z=r\cos\theta
 \]
-note that here $r=1$ (from pure states i.e. points on the surface of the sphere). To convert from carteisan to polar coordinates we use the following relations:
+note that here $r=1$ (from pure states i.e. points on the surface of the sphere). To convert from cartesian to polar coordinates we use the following relations:
 \[
     r=\sqrt{x^2+y^2+z^2}
 \]
@@ -181,7 +181,7 @@ note that here $r=1$ (from pure states i.e. points on the surface of the sphere)
     \phi=\tan^{-1}\left(\frac{y}{x}\right)
 \]
 Let us denote the vector as $\vec{n}=(\sin\theta \cos \phi, \sin \theta \sin \phi, \cos \theta, \cos \theta)$.
-Points on a Bloch sphere is alwyas a pure state.
+Points on a Bloch sphere is always a pure state.
 
 
 \section{Single Qubit Gates}
@@ -260,7 +260,7 @@ It is represented by the matrix in the computational basis ($\ket{0},\ket{1}$) a
     \end{bmatrix}
 \]
 It's Eigen values are 1 and 1. It's Eigen vectors are any vector in the 2-D Space.
-Note that it's Unitary($II^{\dagger}=I^{\dagger}I=I;I=I^{-1}$) and Hermitian Matrix($I=I^{\dagger}$), thus a Normal Matrix ($II^{\dagger}=I^{\dagger}I$) hence Unitarily digonalizable.
+Note that it's Unitary($II^{\dagger}=I^{\dagger}I=I;I=I^{-1}$) and Hermitian Matrix($I=I^{\dagger}$), thus a Normal Matrix ($II^{\dagger}=I^{\dagger}I$) hence Unitarily diagonalizable.
 Thus, it has a Spectral decomposition (outer product representation) which can be written as:
 \[
     I=\ket{0}\bra{0}+\ket{1}\bra{1}
@@ -362,7 +362,7 @@ Action of Pauli-X Gate on a general qubit $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}
 \]
 
 \subsubsection{Pauli-Y Gate}
-It is a anitclockwise $\pi$ rotation about Y axis of Bloch Sphere. 
+It is a anticlockwise $\pi$ rotation about Y axis of Bloch Sphere. 
 It flips the Qubit and muultiplies a complex amplitude. The truth table is as in table \ref{tab:pauli-y}.
 \begin{table}[ht]
     \centering
@@ -428,7 +428,7 @@ Thus, the Pauli-Y Gate can also be written as:
     Y=-i\ket{0}\bra{1}+i\ket{1}\bra{0}
 \]
 \textbf{Note that the Pauli-Y Gate can be written as $Y=\iota XZ$ or $\sigma_Y=\iota \sigma_X\sigma_Z$  where $X$ and $Z$ are the Pauli-X and Pauli-Z Gates respectively.}
-This means that the Pauli-Y Gate is a rotation about the Y-axis of the Bloch Sphere by $\pi$ in anticlocwise direction and is equivalent to a rotation about the X-axis by anticlockwise $\pi$ followed by a rotation about the Z-axis by anticlockwise $\pi$
+This means that the Pauli-Y Gate is a rotation about the Y-axis of the Bloch Sphere by $\pi$ in anticlockwise direction and is equivalent to a rotation about the X-axis by anticlockwise $\pi$ followed by a rotation about the Z-axis by anticlockwise $\pi$
 (upto a global phase).
 
 Action of Pauli-Y Gate on a general qubit $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$ is:
@@ -447,7 +447,7 @@ Action of Pauli-Y Gate on a general qubit $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}
 
 \subsubsection{Pauli-Z Gate}
 It is a anticlockwise $\pi$ rotation about Z axis of Bloch Sphere.
-It flips the sign of the $\ket{1}$ state. It is also called Phase Flip/Phase shoft/Sign flip gate.
+It flips the sign of the $\ket{1}$ state. It is also called Phase Flip/Phase shift/Sign flip gate.
 The truth table is as in table \ref{tab:pauli-z}.
 \begin{table}[ht]
     \centering
@@ -657,7 +657,7 @@ are reversible. Thus, from Postulate 2: Evolution, we can apply Pauli Gates. All
 and thus can be applied in Quantum Circuits. The four Pauli gates can also be denoted as $X=\sigma_X$, $Y=\sigma_Y$, $Z=\sigma_Z$ and $I=\sigma_I$.
 All the Pauli Gates as said earlier are anticlockwise rotations on the Bloch Sphere. The Pauli-X Gate is a $\pi$ rotation about the X-axis,
 Pauli-Y Gate is a $\pi$ rotation about the Y-axis and Pauli-Z Gate is a $\pi$ rotation about the Z-axis. The Pauli-I Gate does not do any rotation on the Bloch Sphere.
-Also note that applyin the same gate twice will be equivalent to applying the Identity Gate. Thus, the Pauli Gates are self-inverse. Since they are hermitian hence, $U^{\dagger}=U$ and 
+Also note that applying the same gate twice will be equivalent to applying the Identity Gate. Thus, the Pauli Gates are self-inverse. Since they are hermitian hence, $U^{\dagger}=U$ and 
 they are unitary thus, $U^{\dagger}U=UU^{\dagger}=I$. Thus combining, the two we get $U^2=I$.
 This, can also be verified as shown below:
 \[
@@ -715,7 +715,7 @@ In other words, any $2 \times 2$ matrix can be written as a linear combination o
     A=\alpha I+\beta X+\gamma Y+\delta Z
 \]
 where $\alpha,\beta,\gamma,\delta$ are complex numbers. The Pauli Matrices, except Identity are also traceless (trace=0) as can be clearly inferred from the matrices and all the Pauli matrices are Hermitian.
-Note here it should be presumed that the the rotations are always in anticlockwise direction.
+Note here it should be presumed that the rotations are always in anticlockwise direction.
 \end{importantnote}
 \begin{example}
     \textbf{(Pauli operators and the outer product)} The Pauli matrices can be considered as operators with respect to an orthonormal basis $\ket{0},\ket{1}$ for a two-dimensional Hilbert space. Express each of the Pauli operators in the outer product notation
@@ -807,7 +807,7 @@ In the operator Notation it is:
     H\ket{0}&=\dfrac{1}{\sqrt{2}}(\ket{0}+\ket{1})=\ket{+} \\
     H\ket{1}&=\dfrac{1}{\sqrt{2}}(\ket{0}-\ket{1})=\ket{-}
 \end{align*}
-Generally in a quantum circuit we intialise a qubit in state $\ket{0}$ and thus Hadamard gate can be used
+Generally in a quantum circuit we initialise a qubit in state $\ket{0}$ and thus Hadamard gate can be used
 to create a superposition. It is represented by the matrix in the computational basis ($\ket{0},\ket{1}$) as:
 \[
     H=\dfrac{1}{\sqrt{2}}\begin{bmatrix}
@@ -1248,7 +1248,7 @@ Some relations between S and T Gates:
     S^{\dagger}&=T^{\dagger}T^{\dagger}
 \end{align*}
 This can be verified as follows. Intuitively, one can think as twice $\pi/4$
-rotation around Z axis is $\pi/2$ rotation around Z axis. Thus, the reltaions.
+rotation around Z axis is $\pi/2$ rotation around Z axis. Thus, the relations.
 \begin{align*}
     T^2&=\begin{bmatrix}
         1 & 0 \\
@@ -1283,7 +1283,7 @@ Let $x$ be a real number and $A$ a matrix such that $A^2=I$. Show that
 exp(\iota Ax)=\cos (x)I + \iota \sin(x) A
 \]
 
-Let $\ket{v}$ be an eignevector of $A$ with eigenvalue $\lambda$. It then follows that $A^2\ket{v}=\lambda^2\ket{v}$, and furthermore we have that $A^2 \ket{v}=I\ket{v}=\ket{v}$ by assumption. We obtain that $\lambda^2= 1$ and therefore the only possible eigenvalues of $A$ are $\lambda=\pm 1$. Let $\ket{v_1},\ldots,\ket{v_k}$ be the eigenvectors with eigenvalue $1$ and $\ket{v_{k+1}},\ldots,\ket{v_n}$ be the eigenvectors with eigenvalue $-1$. By the spectral decompositionm, we can write:
+Let $\ket{v}$ be an eigenvector of $A$ with eigenvalue $\lambda$. It then follows that $A^2\ket{v}=\lambda^2\ket{v}$, and furthermore we have that $A^2 \ket{v}=I\ket{v}=\ket{v}$ by assumption. We obtain that $\lambda^2= 1$ and therefore the only possible eigenvalues of $A$ are $\lambda=\pm 1$. Let $\ket{v_1},\ldots,\ket{v_k}$ be the eigenvectors with eigenvalue $1$ and $\ket{v_{k+1}},\ldots,\ket{v_n}$ be the eigenvectors with eigenvalue $-1$. By the spectral decomposition, we can write:
 \[
 A=\sum_{i=1}^k \ket{v_i}\bra{v_i} - \sum_{i=k+1}^n \ket{v_i}\bra{v_i}
 \]
@@ -1965,7 +1965,7 @@ In Compact form we can write the CNOT gate as:
     CX\ket{x}\ket{y}=\ket{x}\ket{x\oplus y}
 \]
 where $\oplus$ denotes the XOR operation. If the control qubit is set to $\ket{1}$ then the target qubit is flipped, otherwise the target qubit is left alone. It is a non-linear operation and used in Quantum Error Correction Codes.
-This is a very important gate which is used in Teleoprtation protocol, Superdense Coding, Quantum Error Correction Codes etc.
+This is a very important gate which is used in Teleportation protocol, Superdense Coding, Quantum Error Correction Codes etc.
 Action of CX/CNOT on general two - qubit $\ket{\psi} = \alpha\ket{00}+\beta\ket{01}+\gamma\ket{10}+\delta\ket{11}$ is:
 \[
     \begin{bmatrix} 
@@ -2286,7 +2286,7 @@ Action of CH on general two - qubit $\ket{\psi} = \alpha\ket{00}+\beta\ket{01}+\
         \end{bmatrix}
     \]
     where $I$ is the Identity matrix of size $2(2^{n-1}-1)\times 2(2^{n-1}-1)$ and $U$ is the Unitary matrix of size $2\times 2$. Now for forming any of the n-qubit control gates where 
-    there are n-1 control bits and 1 target bit we replace U with the corresponding gate wich we wish to form. 
+    there are n-1 control bits and 1 target bit we replace U with the corresponding gate which we wish to form. 
     For example, for 2-qubit Control Hadamard gate we replace U with the Hadamard gate matrix.
     \[
         \begin{bmatrix}
@@ -3199,14 +3199,14 @@ U_3=\begin{bmatrix}
 \]
 It is now easy to verify that $U_3U_2U_1U=I$, and thus $U=U_1^{\dagger}U_2^{\dagger}U_3^{\dagger}$, which is a decomposition of $U$ into two-level unitaries.
 
-More generally, suppose $U$ acts on a $d$-dimensional space. Then, in a similar fashion to the $3\times 3$ case, we can find two-level unitary matrices $U_1,\ldots,U_{d-1}$ such that the the matrix $U_{d-1}U_{d-2}\ldots U_1U$ has a one in the top left hand corner, and all zeroes elsewhere in the first row and column. We then repeat this procedure for the $d-1$ by $d-1$ unitary submatrix in the lower righthand corner of $U_{d-1}U_{d-2}\ldots U_1U$, and so on, with the end result that an arbitrary $d\times d$ unitary matrix may be written
+More generally, suppose $U$ acts on a $d$-dimensional space. Then, in a similar fashion to the $3\times 3$ case, we can find two-level unitary matrices $U_1,\ldots,U_{d-1}$ such that the matrix $U_{d-1}U_{d-2}\ldots U_1U$ has a one in the top left hand corner, and all zeroes elsewhere in the first row and column. We then repeat this procedure for the $d-1$ by $d-1$ unitary submatrix in the lower righthand corner of $U_{d-1}U_{d-2}\ldots U_1U$, and so on, with the end result that an arbitrary $d\times d$ unitary matrix may be written
 \[
 U=V_1\ldots V_k
 \]
 where the matrices $V_i$ are two-level unitary matrices, and $k\leq (d-1)+(d-2)+\ldots +1=d(d-1)/2$.
 
 \begin{example}
-    Provide a decompoisition of the transform
+    Provide a decomposition of the transform
     \[
     \begin{bmatrix} 1 & 1 & 1 & 1 \\ 1 & \iota & -1 & -\iota \\
     1 & -1 & 1 & -\iota \\
@@ -3215,7 +3215,7 @@ where the matrices $V_i$ are two-level unitary matrices, and $k\leq (d-1)+(d-2)+
     into a product of two-level unitaries. This is a special case of the quantum Fourier transform.
 \end{example}
 
-A coroallary of the above result is that an arbitrary unitary matrix on an $n$ qubit system may be written as a product of at most $2^{n-1}(2^n-1)$ two-level unitary matrices. For specific unitary matrices it may be possible to find much more efficient decompositions, but as you will now show there exist matrices which cannot be decomposed as a product of fewer than $d-1$ two-level unitary matrices!
+A corollary of the above result is that an arbitrary unitary matrix on an $n$ qubit system may be written as a product of at most $2^{n-1}(2^n-1)$ two-level unitary matrices. For specific unitary matrices it may be possible to find much more efficient decompositions, but as you will now show there exist matrices which cannot be decomposed as a product of fewer than $d-1$ two-level unitary matrices!
 \begin{example}
     Prove that there exists a $d\times d$ unitary $U$ which cannot be decomposed as a product of fewer than $d-1$ two level unitary matrices.
 \end{example}
@@ -3234,7 +3234,7 @@ Our immediate goal is to construct a circuit implementing $U$, built from single
 &110011
 \end{align*}
 
-Let $g_1$ trough $g_m$ be the elements of a Gray code connecting $s$ and $t$, with $g_1=s$ and $g_m=t$. Note that we can always find a Gray code such that $m\leq n+1$ since $s$ and $t$ can differ in at most $n$ locations.
+Let $g_1$ through $g_m$ be the elements of a Gray code connecting $s$ and $t$, with $g_1=s$ and $g_m=t$. Note that we can always find a Gray code such that $m\leq n+1$ since $s$ and $t$ can differ in at most $n$ locations.
 
 The basic idea of the quantum circuit implementing $U$ is to perform a sequence of gates effecting the state changes $\ket{g_1}\rightarrow \ket{g_2} \rightarrow \ldots \rightarrow \ket{g_{m-1}}$, then to perform a controlled-$\tilde{U}$ operation, with the target qubit located at the single bit where $g_{m-1}$ and $g_m$ differ, and then to undo the first stage, transforming $\ket{g_{m-1}}\rightarrow\ket{g_{m-2}}\rightarrow \ldots \rightarrow \ket{g_1}$. Each of these steps can be easily implemented using operations developed earlier in this chapter, and the final result is an implementation of $U$.
 
@@ -3309,7 +3309,7 @@ Returning to the general case, we see that implementing the two-level unitary op
 \end{example}
 
 \subsection{Approximating arbitrary unitary gates}
-Any unitary transformation on any number of qubits can be decomposed as a product of 1- and 2-qubit gates. howeve, if you just run the decomposition blindly, it will produce a quantum circuit with something like $4^n$ gates - just like, if you use the method of truth tables to build a circuit to compute some arbitrary Boolean function, $f:\{0,1\}^n \rightarrow \{0,1\}$, you'll get something with about $2^n$ AND, OR, and NOT gates. Just like in the classical world, our real interest is in which Boolean functions can be efficiently computed - say, using a polynomial number of AND, OR, and NOT gates - so too in the quantum world, our real interest is in which $n$-qubit unitary transformations can be realized using only polynomially many 1 and 2 qubit gates.
+Any unitary transformation on any number of qubits can be decomposed as a product of 1- and 2-qubit gates. however, if you just run the decomposition blindly, it will produce a quantum circuit with something like $4^n$ gates - just like, if you use the method of truth tables to build a circuit to compute some arbitrary Boolean function, $f:\{0,1\}^n \rightarrow \{0,1\}$, you'll get something with about $2^n$ AND, OR, and NOT gates. Just like in the classical world, our real interest is in which Boolean functions can be efficiently computed - say, using a polynomial number of AND, OR, and NOT gates - so too in the quantum world, our real interest is in which $n$-qubit unitary transformations can be realized using only polynomially many 1 and 2 qubit gates.
 
 That being so, it behooves us to ask: is it possible that all $n$-qubit unitaries can be realized by polynomial-size circuits? The answer turns out to be no. In fact, just like ``almost" all Boolean functions require exponentially large circuits to compute them, so too ``almost all" unitaries require exponentially large quantum circuits. As in the classical case, the way t prove this is using a counting argument.
 
@@ -3321,7 +3321,7 @@ ways to select the inputs. Since there are $T$ gates, the number of different ci
 \[
 (N+T)^{2T}=(N+T)^{\mathcal{O}(T)}
 \]
-Since each circuit can compute only one function, we can simply set the two expressions eqal and solve for $T$.
+Since each circuit can compute only one function, we can simply set the two expressions equal and solve for $T$.
 \[
 2^{2^n} =(n+T)^{T}\approx T^T
 \]
@@ -3335,7 +3335,7 @@ Strikingly, and famously, this argument doesn't give us a single example of a ha
 
 We can use a similar sort of argument in the quantum case - although since $2^n\times 2^n$ unitary matrices for a continuous manifold, it's easier to talk in terms of dimensionality rather than cardinality. For simplicity, let's even restrict attention to those $2^n\times 2^n$ unitary matrices that are diagonal. even then, specifying such a matrix clearly requires us to specify $2^n$ independent complex numbers of norm 1 (or $2^n-1$, if we ignore the global phase). By contrast, a quantum circuit with $T$ gates, each acting on at most $2$ qubits, can be specified using only $\mathcal{O}(T)$ continuous parameters (plus some discrete choices about where to apply the gates, which won't affect the argument). So we have a $2^n$-dimensional manifold in the one case, and a union of $\mathcal{O}(T)$-dimensional manifolds in the other. Clearly, for the one to cover the other, we need $T$ to grow at least like $\sim2^n$.Hence, there exist $n$-qubit unitary transformations that require exponentially many gates to implement. In fact, ``almost all" (now in the technical, measure-theory sense of $100\%$ of them) have this property.
 
-You might complaing that we've only showed that exponentially many gates are needed to implement amost $n$-qubit unitary transformations exactly. What about approximately implementing them? That is, implementing them up to small error $\epsilon$ 9say, in each entry)? In fact, a little algebraic geometry is enough to show that exponentially many gates are needed to approximate most $n$-qubit untiaries as well, or even most $n$-qubit diagonal unitary transformations. 
+You might complain that we've only showed that exponentially many gates are needed to implement almost $n$-qubit unitary transformations exactly. What about approximately implementing them? That is, implementing them up to small error $\epsilon$ 9say, in each entry)? In fact, a little algebraic geometry is enough to show that exponentially many gates are needed to approximate most $n$-qubit unitaries as well, or even most $n$-qubit diagonal unitary transformations. 
 
 Once again, these arguments don't give us a single example of a hard-to-implement unitary transformation. The easy-to-implement unitaries are the rare exceptions! yet, rare though they might be, the subset of unitaries that are easy (i.e., that can be implemented by polynomial -size quantum circuits) are the main ones that will interest us in quantum computing.
 
@@ -3399,12 +3399,12 @@ The second principle is even more obvious and surprisingly useful!
 \begin{definition}
     Without loss of generality, any unterminated quantum wires (qubits which are not measured) at the end of a quantum circuit may be assumed to be measured.
 \end{definition}
-To understand why this is true, imagine you have a quantum circuit containing just two qubits, and only the first qubit is measured at the end of the circuit. Then the measured statistics observed at this time are completely determined by the reduced density matrix of the first qubit. However, if a measurement had also bee performed on the second qubit, then it would be highly surprising if that measurement could cahnge the statistics of the measurement on the first qubit. This is because the reduced density matrix of the first qubit is not affected by performing a measurement on the second.
+To understand why this is true, imagine you have a quantum circuit containing just two qubits, and only the first qubit is measured at the end of the circuit. Then the measured statistics observed at this time are completely determined by the reduced density matrix of the first qubit. However, if a measurement had also bee performed on the second qubit, then it would be highly surprising if that measurement could change the statistics of the measurement on the first qubit. This is because the reduced density matrix of the first qubit is not affected by performing a measurement on the second.
 
 As you consider the role of measurements in quantum circuits, it is important to keep in mind that in its role s an interface between the quantum and classical worlds, measurement is generally considered to be an irreversible operation, destroying quantum information and replacing it with classical information. In certain carefully designed cases however, this need not be true, as is vividly illustrated by teleportation and quantum error-correction. What teleportation and quantum-error correction have in common is that in neither instance does the measurement reveal any information about the identity of the quantum state being measured, Indeed, we will see in a later chapter that this is a more general feature of measurement - in order for a measurement to be reversible, it must reveal no information about the quantum state being measured!
 
 \begin{example}
-    Suppose $\rho$ is the denisty matrix describing a two qubit system. Suppose we perfomr a projective measurement in the computational basis of the second qubit. Let $P_0\ket{0}\bra{0}$ and $P_1=\ket{1}\bra{1}$ be the projectors onto the $\ket{0}$ and $\ket{1}$ states of the second qubit, respectively. Let $\rho'$ be the density matrix which would be assigned to the system after the measurement by an observed who did not learn measurement result. Show that
+    Suppose $\rho$ is the density matrix describing a two qubit system. Suppose we perform a projective measurement in the computational basis of the second qubit. Let $P_0\ket{0}\bra{0}$ and $P_1=\ket{1}\bra{1}$ be the projectors onto the $\ket{0}$ and $\ket{1}$ states of the second qubit, respectively. Let $\rho'$ be the density matrix which would be assigned to the system after the measurement by an observed who did not learn measurement result. Show that
     \[
     \rho'=P_0\rho P_0 + P_1 \rho P_1
     \]
@@ -3414,7 +3414,7 @@ As you consider the role of measurements in quantum circuits, it is important to
 \begin{example}
 \textbf{(Measurement in Bell basis)} The measurement model we have specified for the quantum circuit model is that measurements are performed only in the computational basis. However, often we want to perform a measurement in some other basis, defined by a complete set of orthonormal states. To perform this measurement, simply unitarily transform from the basis we wish to perform the measurement in to the computational basis, then measure, For example, show that the circuit
 
-performs a measurement in the basis of Bell states. More precisely, show that this circuit results in a measurement being performed with corresponding POVM elements the four projectors onto the Bell states. What are the correspodning measurement operators.
+performs a measurement in the basis of Bell states. More precisely, show that this circuit results in a measurement being performed with corresponding POVM elements the four projectors onto the Bell states. What are the corresponding measurement operators.
 \end{example}
 
 
