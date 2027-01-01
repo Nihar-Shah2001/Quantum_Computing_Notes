@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /notebooks
+    schedule:
+      interval: monthly
+    ignore:
+      # The notebooks need Qiskit 1.x: 2.0 removed APIs they use
+      - dependency-name: qiskit
+        update-types: ["version-update:semver-major"]

@@ -1,0 +1,14 @@
+name: Suggestion
+description: A topic, example, exercise or figure you would like to see
+labels: [enhancement]
+body:
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you add or change, and where?
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: How would it help readers?

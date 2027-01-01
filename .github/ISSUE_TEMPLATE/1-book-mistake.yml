@@ -1,0 +1,28 @@
+name: Mistake in the book
+description: A typo, a wrong equation, an unclear explanation or a missing reference
+labels: [documentation]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where is it?
+      description: Chapter and section, equation or figure number. Page numbers change between releases.
+      placeholder: Chapter 13, section 13.2, equation 13.5
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it say?
+      description: Leave this empty if you are not sure. LaTeX between dollar signs works here.
+  - type: input
+    id: release
+    attributes:
+      label: Which release of the PDF?
+      placeholder: "2027-01-01"

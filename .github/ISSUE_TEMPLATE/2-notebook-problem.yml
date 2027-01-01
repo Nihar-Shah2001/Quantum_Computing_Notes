@@ -1,0 +1,29 @@
+name: Problem with a notebook
+description: A companion notebook fails or gives a wrong result
+labels: [bug]
+body:
+  - type: input
+    id: notebook
+    attributes:
+      label: Which notebook?
+      placeholder: ch14_order_finding.ipynb
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+      description: Say which cell it was. Remove any IBM Quantum API token before you paste code or output.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message
+      render: text
+  - type: textarea
+    id: versions
+    attributes:
+      label: Python and package versions
+      description: Output of `python --version` and `pip list | grep qiskit`
+      render: text

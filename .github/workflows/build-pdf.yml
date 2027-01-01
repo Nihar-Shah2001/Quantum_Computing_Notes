@@ -6,7 +6,7 @@ on:
     paths: ["book/**", ".github/workflows/build-pdf.yml"]
     tags: ["20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]*"]  # releases are tagged by date, e.g. 2027-01-01
   pull_request:
-    paths: ["book/**"]
+    paths: ["book/**", ".github/workflows/build-pdf.yml"]
   workflow_dispatch:
 
 permissions:
