@@ -5,10 +5,18 @@ Deutsch–Jozsa, Simon, the Quantum Fourier Transform, phase estimation, Shor's 
 Grover's search / amplitude amplification. Every chapter favours intuition and complete
 derivations over compressed formalism, and is paired with runnable Qiskit code.
 
-It grew out of my own attempt to learn the subject from *Nielsen & Chuang*. These are the notes
-I wish I had while reading it.
+It grew out of my own attempt to learn the subject from *Nielsen & Chuang* and from various other books,
+lecture notes and YouTube lectures. Some of the most relevant ones:
 
-**Prerequisites:** basic linear algebra and probability. Appendix A covers the linear algebra you need.
+- Michael Nielsen and Isaac Chuang, *Quantum Computation and Quantum Information*
+- Eleanor Rieffel and Wolfgang Polak, *Quantum Computing: A Gentle Introduction*
+- Scott Aaronson, [*Introduction to Quantum Information Science*](https://www.scottaaronson.com/qclec.pdf)
+- Ronald de Wolf, [*Quantum Computing: Lecture Notes*](https://arxiv.org/abs/1907.09415)
+- Andrew Childs, [*Lecture Notes on Quantum Algorithms*](https://www.cs.umd.edu/~amchilds/qa/)
+- Lin Lin, [*Lecture Notes on Quantum Algorithms for Scientific Computation*](https://arxiv.org/abs/2201.08309)
+- John Watrous, [*Quantum Computation*](https://cs.uwaterloo.ca/~watrous/QC-notes/) lecture notes
+- Lecture notes by Richard Cleve, Richard Jozsa, Ashley Montanaro, John Preskill and Umesh Vazirani
+- The [Qiskit Textbook](https://github.com/Qiskit/textbook)
 
 ## Read the book
 
@@ -56,42 +64,6 @@ To check that every notebook runs without errors, as GitHub does on each change:
 ```sh
 pip install nbclient ipykernel
 python notebooks/run_notebooks.py
-```
-
-## Building the PDF yourself
-
-You need a TeX distribution (TeX Live or MacTeX) with `latexmk`:
-
-```sh
-cd book
-latexmk -pdf main.tex
-python3 check_warnings.py
-```
-
-`check_warnings.py` fails if the build logged any LaTeX, package or BibTeX warning, and CI runs it on every
-build. Overfull and underfull boxes are only counted; pass `--boxes` to list them and fail on them too.
-
-Quantum circuits are drawn in LaTeX with [quantikz](https://ctan.org/pkg/quantikz), so they are edited in the
-chapter source. Circuits too long for one line are in `book/circuits/`.
-
-In VS Code, install the LaTeX Workshop extension, open `book/main.tex` and press ⌘⌥B (Ctrl+Alt+B on Windows and Linux).
-
-## Repository layout
-
-```
-book/
-  main.tex            root file: parts, chapter order, appendices
-  preamble.tex        packages, colours, theorem environments, circuit gates
-  latexmkrc           gives TeX extra memory for the circuits
-  frontmatter/        title page, acknowledgements, preface
-  chapters/           one file per chapter
-  circuits/           long transpiled circuits, input by the chapters
-  appendices/         A: linear algebra, B: classical computation, C: Qiskit
-  check_warnings.py   fails if the last build logged any warning
-  Images/             figures
-  references.bib
-notebooks/            companion Qiskit notebooks, numbered by chapter
-  run_notebooks.py    runs every notebook and fails on any error
 ```
 
 ## Citing
